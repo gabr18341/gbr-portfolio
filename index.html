@@ -1,709 +1,1515 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gaber Ahmed | Frontend Developer &amp; Web Projects</title>
-    <meta name="description" content="Gaber Ahmed’s portfolio: websites, React applications, and business software. Explore PRSSO, PRSSO ERP, Saudi Flavor House, and more." />
-    <meta name="theme-color" content="#250821" />
-    <!-- box icons -->
-    <link
-      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
-      rel="stylesheet"
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Gaber Ahmed | Software Engineer · Business Systems &amp; Web Applications
+    </title>
+    <meta
+      name="description"
+      content="Gaber Ahmed builds business software and web experiences. Read the PRSSO ERP case study and explore selected projects, documented contributions, and technical skills."
     />
-
-    <!-- css -->
+    <meta name="theme-color" content="#250821" />
     <link rel="stylesheet" href="css/style.css" />
-    <noscript><style>
-      .filter-buttons { display: none; }
-      #menu-icon { display: none; }
-      .navlist { visibility: visible; pointer-events: auto; position: static; opacity: 1; transform: none; flex-direction: row; flex-wrap: wrap; padding: 0; }
-      header { flex-wrap: wrap; gap: .5rem; }
-    </style></noscript>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+    />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/skills.css" />
+    <noscript
+      ><style>
+        .filter-buttons,
+        #menu-icon {
+          display: none;
+        }
+        .navlist {
+          display: flex !important;
+          position: static !important;
+          flex-wrap: wrap;
+        }
+        header {
+          flex-wrap: wrap;
+        }
+      </style></noscript
+    >
+    <script src="js/script.js" defer></script>
+    <script src="js/hero.js" defer></script>
   </head>
-
   <body>
     <a class="skip-link" href="#home">Skip to content</a>
-    <!-- header design -->
     <header id="header">
-      <div class="logo"><span>G</span>a<span>B</span>e<span>R</span>.</div>
-      <ul class="navlist" id="primary-navigation" aria-label="Main navigation">
-        <li><a href="#home" style="--i: 1">Home</a></li>
-        <li><a href="#skills" style="--i: 2">Skills</a></li>
-        <li><a href="#portfolio" style="--i: 3">Portfolio</a></li>
-        <li><a href="#contact" style="--i: 4">Contact</a></li>
-      </ul>
-      <button id="menu-icon" class="bx bx-menu" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false"></button>
+      <a class="logo" href="#home" aria-label="Gaber Ahmed home"
+        ><span>G</span>a<span>B</span>e<span>R</span>.</a
+      >
+      <nav aria-label="Main navigation">
+        <button
+          id="menu-icon"
+          type="button"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+        >
+          Menu <span aria-hidden="true">＋</span>
+        </button>
+        <ul class="navlist" id="primary-navigation">
+          <li><a href="#prsso-case-study">Case Study</a></li>
+          <li><a href="#portfolio">Selected Work</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
     </header>
-
     <main>
-    <!-- home section design -->
-    <section class="home" id="home">
-      <div class="home-content scroll-scale">
-        <div class="profile-img">
-          <img src="images/profile.jpeg" alt="Gaber Ahmed" width="150" height="150" />
-        </div>
-        <h1>Hi! I'm Gaber Ahmed</h1>
-        <div class="change-text">
-          <h3>And I'm a</h3>
-          <h3>
-            <span class="word">Full-Stack Software Engineer</span>
-            <span class="word">ERP &amp; Business Systems Developer</span>
-            <span class="word">Software Solutions Engineer</span>
-          </h3>
-        </div>
-        <p>
-          I'm a Full-Stack Software Engineer who builds production-ready web applications and business platforms. My experience spans React, Next.js, TypeScript, Supabase, PostgreSQL, API integrations, authentication and authorization, and cloud deployment. I've worked on ERP systems and complex operational workflows, translating real business requirements into secure, scalable, and intuitive software.
-        </p>
-        <div class="info-box">
-          <div class="email-info">
-            <h5>Email :</h5>
-            <a href="mailto:gabr18341@gmail.com">gabr18341@gmail.com</a>
+      <section class="home" id="home">
+        <div class="home-content scroll-scale">
+          <div class="profile-img">
+            <img
+              src="images/profile.jpeg"
+              alt="Gaber Ahmed"
+              width="150"
+              height="150"
+            />
           </div>
-          <div class="email-info">
-            <h5>Phone :</h5>
-            <a href="tel:+966574479066">(+966) 574479066</a>
+          <h1>Hi! I'm Gaber Ahmed</h1>
+          <div class="change-text">
+            <h3>And I'm a</h3>
+            <h3>
+              <span class="word">Full-Stack Software Engineer</span>
+              <span class="word">ERP &amp; Business Systems Developer</span>
+              <span class="word">Software Solutions Engineer</span>
+            </h3>
+          </div>
+          <p>
+            I'm a Full-Stack Software Engineer who builds production-ready web
+            applications and business platforms. My experience spans React,
+            Next.js, TypeScript, Supabase, PostgreSQL, API integrations,
+            authentication and authorization, and cloud deployment. I've worked
+            on ERP systems and complex operational workflows, translating real
+            business requirements into secure, scalable, and intuitive software.
+          </p>
+          <div class="info-box">
+            <div class="email-info">
+              <h5>Email :</h5>
+              <a href="mailto:gabr18341@gmail.com">gabr18341@gmail.com</a>
+            </div>
+            <div class="email-info">
+              <h5>Phone :</h5>
+              <a href="tel:+966574479066">(+966) 574479066</a>
+            </div>
+          </div>
+          <div class="btn-box">
+            <a
+              href="https://api.whatsapp.com/qr/2EBU3QKE7OV2M1?autoload=1&app_absent=0"
+              class="btn"
+              >Let’s Talk</a
+            >
+          </div>
+          <div class="sociol-icon">
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://www.facebook.com/profile.php?id=100009253772783&mibextid=ZbWKwL"
+              aria-label="Facebook"
+              ><i class="bx bxl-facebook bx-tada"></i
+            ></a>
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://www.instagram.com/gaber_younes_5/"
+              aria-label="Instagram"
+              ><i class="bx bxl-instagram bx-tada"></i
+            ></a>
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://api.whatsapp.com/qr/2EBU3QKE7OV2M1?autoload=1&app_absent=0"
+              aria-label="WhatsApp"
+              ><i class="bx bxl-whatsapp bx-tada"></i
+            ></a>
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://www.linkedin.com/in/gaber-ahmed-228891280/?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+              aria-label="LinkedIn"
+              ><i class="bx bxl-linkedin bx-tada"></i
+            ></a>
           </div>
         </div>
-        <div class="btn-box">
-          <a
-            href="https://api.whatsapp.com/qr/2EBU3QKE7OV2M1?autoload=1&app_absent=0"
-            class="btn"
-            >Let’s Talk</a
+        <aside class="erp-showcase" aria-labelledby="erp-showcase-title">
+          <div class="showcase-heading">
+            <span class="showcase-eyebrow">Featured project</span>
+            <span class="showcase-type">Business software</span>
+          </div>
+          <div class="erp-browser">
+            <div class="erp-browser-bar" aria-hidden="true">
+              <div class="browser-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="browser-address">erp.prsso.com</span>
+              <span class="browser-external">↗</span>
+            </div>
+            <a
+              class="erp-preview"
+              href="https://erp.prsso.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Explore PRSSO ERP (opens in a new tab)"
+            >
+              <img
+                src="images/prsso-erp-dashboard.png"
+                width="1586"
+                height="992"
+                decoding="async"
+                alt="PRSSO ERP dashboard concept with sales, purchasing, manufacturing, and approval workflows."
+              />
+            </a>
+            <div class="showcase-details">
+              <div>
+                <h2 id="erp-showcase-title">PRSSO ERP</h2>
+                <p>One platform. Connected operations.</p>
+              </div>
+              <a
+                class="showcase-link"
+                href="https://erp.prsso.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Explore Project <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+          <p class="showcase-caption">
+            Sales &amp; purchasing <span aria-hidden="true">/</span> Inventory
+            <span aria-hidden="true">/</span> Manufacturing
+          </p>
+        </aside>
+      </section>
+      <section
+        id="prsso-case-study"
+        class="case-study section-shell"
+        aria-labelledby="case-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / Featured case study</p>
+            <h2 id="case-title">PRSSO ERP</h2>
+          </div>
+          <span class="section-note">Business Systems · In production</span>
+        </div>
+        <div class="case-lead">
+          <div>
+            <h3>Connecting the work<br />behind the business.</h3>
+            <p>
+              Sales, purchasing, stock, and manufacturing are connected
+              decisions. The operational challenge is keeping the records,
+              review steps, and approvals connected too—especially when
+              information arrives from another system.
+            </p>
+            <p>
+              PRSSO ERP brings these workflows into one operational portal, with
+              role-aware interfaces and review steps before consequential
+              actions.
+            </p>
+            <div class="case-tags">
+              <span>Next.js</span><span>React</span><span>TypeScript</span
+              ><span>Supabase</span><span>PostgreSQL</span>
+            </div>
+          </div>
+          <figure>
+            <img
+              src="images/prsso-erp-dashboard.png"
+              alt="PRSSO ERP dashboard concept with sales, purchasing, manufacturing, and approval workflows."
+              width="1586"
+              height="992"
+              decoding="async"
+            />
+          </figure>
+        </div>
+        <div class="case-grid">
+          <div>
+            <p class="eyebrow">The product</p>
+            <h3>A shared operational context</h3>
+            <ul class="scope-list">
+              <li>Sales orders and invoice printing</li>
+              <li>Purchasing and receiving</li>
+              <li>Inventory, warehouses, and batches</li>
+              <li>Manufacturing orders and completion</li>
+              <li>Role-based review and approvals</li>
+            </ul>
+          </div>
+          <div>
+            <p class="eyebrow">My contribution</p>
+            <h3>From workflow to interface</h3>
+            <p>
+              As Full-Stack Software Engineer at PRSSO, I lead the
+              requirements and development direction of PRSSO ERP, translating
+              day-to-day business needs into workflows across sales,
+              purchasing, inventory, manufacturing, and approvals. My
+              contribution includes defining business rules and access
+              requirements, prioritizing improvements, and reviewing changes
+              against operational scenarios. I have helped refine workflows
+              such as partial dispatch, returns and reshipment, manufacturing
+              costing, and task management. I also coordinate implementation
+              and validation, with particular attention to inventory
+              consistency, permission boundaries, and auditability.
+            </p>
+          </div>
+          <div>
+            <p class="eyebrow">The shipped outcome</p>
+            <h3>Review before action</h3>
+            <p>
+              The deployed portal supports reviewing imported records, approving
+              purchasing workflows, and printing linked invoices. Source or cost
+              changes require a fresh review instead of silently reusing an
+              earlier approval.
+            </p>
+            <p class="muted">
+              The focus is traceable decisions across connected workflows.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        id="portfolio"
+        class="portfolio section-shell"
+        aria-labelledby="work-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / Selected work</p>
+            <h2 id="work-title">Built around a purpose.</h2>
+          </div>
+          <p class="section-note">
+            Five projects, selected for<br />relevance and documented scope.
+          </p>
+        </div>
+        <div
+          class="filter-buttons"
+          role="group"
+          aria-label="Filter selected projects"
+        >
+          <button type="button" data-filter="all" aria-pressed="true">
+            All Selected Work</button
+          ><button
+            type="button"
+            data-filter="business-systems"
+            aria-pressed="false"
           >
+            Business Systems</button
+          ><button
+            type="button"
+            data-filter="company-websites"
+            aria-pressed="false"
+          >
+            Company Websites</button
+          ><button
+            type="button"
+            data-filter="web-applications"
+            aria-pressed="false"
+          >
+            Web Applications
+          </button>
         </div>
-        <div class="sociol-icon">
-          <a
-            target="_blank" rel="noopener noreferrer"
-            href="https://www.facebook.com/profile.php?id=100009253772783&mibextid=ZbWKwL"
-             aria-label="Facebook"><i class="bx bxl-facebook bx-tada"></i
-          ></a>
-          <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/gaber_younes_5/"
-             aria-label="Instagram"><i class="bx bxl-instagram bx-tada"></i
-          ></a>
-          <a
-            target="_blank" rel="noopener noreferrer"
-            href="https://api.whatsapp.com/qr/2EBU3QKE7OV2M1?autoload=1&app_absent=0"
-             aria-label="WhatsApp"><i class="bx bxl-whatsapp bx-tada"></i
-          ></a>
-          <a
-            target="_blank" rel="noopener noreferrer"
-            href="https://www.linkedin.com/in/gaber-ahmed-228891280/?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-             aria-label="LinkedIn"><i class="bx bxl-linkedin bx-tada"></i
-          ></a>
-        </div>
-      </div>
-      <aside class="erp-showcase" aria-labelledby="erp-showcase-title">
-        <div class="showcase-heading">
-          <span class="showcase-eyebrow">Featured project</span>
-          <span class="showcase-type">Business software</span>
-        </div>
-        <div class="erp-browser">
-          <div class="erp-browser-bar" aria-hidden="true">
-            <div class="browser-dots"><span></span><span></span><span></span></div>
-            <span class="browser-address">erp.prsso.com</span>
-            <span class="browser-external">↗</span>
-          </div>
-          <a class="erp-preview" href="https://erp.prsso.com/" target="_blank" rel="noopener noreferrer" aria-label="Explore PRSSO ERP (opens in a new tab)">
-            <img src="images/prsso-erp-preview.png" width="2134" height="1364" decoding="async" alt="PRSSO ERP operational portal, featuring sales and purchasing, inventory and warehouses, manufacturing, and approval workflows." />
-          </a>
-          <div class="showcase-details">
-            <div>
-              <h2 id="erp-showcase-title">PRSSO ERP</h2>
-              <p>One platform. Connected operations.</p>
-            </div>
-            <a class="showcase-link" href="https://erp.prsso.com/" target="_blank" rel="noopener noreferrer">Explore Project <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <p class="showcase-caption">Sales &amp; purchasing <span aria-hidden="true">/</span> Inventory <span aria-hidden="true">/</span> Manufacturing</p>
-      </aside>
-    </section>
-
-    <!-- skills section design -->
-    <section class="skills" id="skills">
-      <div class="main-text scroll-scale">
-        <span>Technical and Soft Skills</span>
-        <h2>My Skills</h2>
-      </div>
-      <div class="skill-main">
-        <div class="skill-left scroll-left">
-          <h3>Technical Skills</h3>
-          <div class="professional">
-            <div class="box">
-              <div class="circle" data-dots="50" data-percent="100"></div>
-              <div class="text">
-                <span class="big"><i class="bx bxl-html5 bx-tada"></i></span>
-                <small>HTML5</small>
+        <p class="project-count" role="status" aria-live="polite">
+          Showing 5 of 5 selected projects
+        </p>
+        <div class="portfolio-gallery" id="selected-projects">
+          <article
+            class="port-box featured-project"
+            data-category="business-systems"
+            tabindex="0"
+            aria-label="PRSSO ERP project"
+          >
+            <div class="port-image" aria-hidden="true">
+              <img
+                src="images/prsso-erp-dashboard.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="1586"
+                height="992"
+              />
+              <div class="cover-caption">
+                <span>Business Systems</span><strong>PRSSO ERP</strong
+                ><small>View case study ↗</small>
               </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="50" data-percent="100"></div>
-              <div class="text">
-                <span class="big"><i class="bx bxl-css3 bx-tada"></i></span>
-                <small>CSS3</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="50" data-percent="100"></div>
-              <div class="text">
-                <span class="big"
-                  ><i class="bx bxl-javascript bx-tada"></i
-                ></span>
-                <small>Javascript</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="50" data-percent="100"></div>
-              <div class="text">
-                <span class="big"
-                  ><i class="bx bxl-bootstrap bx-tada"></i
-                ></span>
-                <small>Bootstrap</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="50" data-percent="100"></div>
-              <div class="text">
-                <span class="big"><i class='bx bxl-javascript bx-tada'></i></span>
-                <small>Next js</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="50" data-percent="100"></div>
-              <div class="text">
-                <span class="big"><i class="bx bxl-react bx-tada"></i></span>
-                <small>React.js</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="50" data-percent="100"></div>
-              <div class="text">
-                <span class="big"><i class="bx bxl-sass bx-tada"></i></span>
-                <small>Sass</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="50" data-percent="100"></div>
-              <div class="text">
-                <span class="big"><i class="bx bxl-git bx-tada"></i></span>
-                <small>Git & Github</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="50" data-percent="100"></div>
-              <div class="text">
-                <span class="big"
-                  ><i class="bx bx-git-compare bx-tada"></i
-                ></span>
-                <small>REST API</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="50" data-percent="100"></div>
-              <div class="text">
-                <span class="big"><i class="bx bxl-redux bx-tada"></i></span>
-                <small>Redux.js</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="50" data-percent="100"></div>
-              <div class="text">
-                <span class="big"><i class="bx bx-desktop bx-tada"></i></span>
-                <small>Responsive Web Design</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="50" data-percent="100"></div>
-              <div class="text">
-                <span class="big"
-                  ><i class="bx bx-code-curly bx-tada"></i
-                ></span>
-                <small>OOP</small>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="skill-right scroll-right">
-          <h3>Soft Skills</h3>
-          <div class="professional">
-            <div class="box">
-              <div class="circle" data-dots="30" data-percent="100"></div>
-              <div class="text">
-                <span class="big"><i class="bx bxs-group bx-tada"></i></span>
-                <small>Team Work</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="30" data-percent="100"></div>
-              <div class="text">
-                <span class="big"><i class="bx bx-selection bx-tada"></i></span>
-                <small>collaboration</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="30" data-percent="100"></div>
-              <div class="text">
-                <span class="big"><i class="bx bx-share-alt bx-tada"></i></span>
-                <small>Communication</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="30" data-percent="100"></div>
-              <div class="text">
-                <span class="big"><i class="bx bx-customize bx-tada"></i></span>
-                <small>Adaptability</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="30" data-percent="100"></div>
-              <div class="text">
-                <span class="big"><i class="bx bx-timer bx-tada"></i></span>
-                <small>Time Management</small>
-              </div>
-            </div>
-            <div class="box">
-              <div class="circle" data-dots="30" data-percent="100"></div>
-              <div class="text">
-                <span class="big"><i class="bx bx-cog bx-tada"></i></span>
-                <small>Problem Solving</small>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- portfolio section design -->
-    <section class="portfolio" id="portfolio">
-      <div class="main-text scroll-scale">
-        <span>From idea to experience</span>
-        <h2>Projects I’ve Built</h2>
-        <p class="section-intro">Brand websites, business tools, and web applications.</p>
-      </div>
-      <div class="container">
-        <div class="filter-buttons scroll-scale" role="group" aria-label="Filter projects">
-          <button class="button" type="button" data-filter="all" aria-pressed="true">All projects</button>
-          <button class="button" type="button" data-filter=".latest" aria-pressed="false">NEXT &amp; SUBAPASE</button>
-          <button class="button" type="button" aria-pressed="false" data-filter=".react">React & MUI</button>
-          <button class="button" type="button" aria-pressed="false" data-filter=".js-pro">JavaScript</button>
-          <button class="button" type="button" aria-pressed="false" data-filter=".html-css">HTML & CSS</button>
-        </div>
-        <p class="project-count" role="status" aria-live="polite"></p>
-        <div class="portfolio-gallery">
-          <article class="port-box mix latest featured-project" tabindex="0">
-            <div class="project-cover cover-prsso" aria-hidden="true">
-              <span class="cover-category">Brand website</span>
-              <div class="cover-wordmark">PRSSO</div>
-              <span class="cover-domain">prsso.com</span>
             </div>
             <div class="port-content">
-              <span class="project-label">Latest work · Brand website</span>
-              <h3 class="port-title">PRSSO.com</h3>
-              <p class="port-desc">A brand website for PRSSO, showcasing its caffeine pouch range, retail locations, and wholesale enquiries.</p>
-              <span class="port-links"><a class="project-link" aria-label="Visit project: PRSSO.com" href="https://prsso.com/" target="_blank" rel="noopener noreferrer"><i class="bx bx-link" aria-hidden="true"></i></a></span>
-            </div>
-          </article>
-          <article class="port-box mix latest featured-project" tabindex="0">
-            <div class="project-cover cover-erp" aria-hidden="true">
-              <span class="cover-category">Business software</span>
-              <div class="cover-wordmark">PRSSO ERP</div>
-              <span class="cover-domain">erp.prsso.com</span>
-            </div>
-            <div class="port-content">
-              <span class="project-label">Latest work · Business software</span>
+              <span class="project-label">Business Systems</span>
               <h3 class="port-title">PRSSO ERP</h3>
-              <p class="port-desc">An enterprise resource planning application built for PRSSO.</p>
-              <span class="port-links"><a class="project-link" aria-label="Visit project: PRSSO ERP" href="https://erp.prsso.com/" target="_blank" rel="noopener noreferrer"><i class="bx bx-link" aria-hidden="true"></i></a></span>
+              <p class="port-desc">
+                An operational platform connecting sales, purchasing, inventory,
+                manufacturing, and approvals for PRSSO.
+              </p>
+              <p class="project-role">
+                <strong>My contribution</strong> Built and iterated on
+                operational interfaces, Daftara review workflows, approval
+                safeguards, and invoice printing.
+              </p>
+              <p class="project-tech">
+                <strong>Technologies</strong> Next.js · React · TypeScript ·
+                Supabase · PostgreSQL
+              </p>
+              <div class="port-links">
+                <a class="project-link" href="#prsso-case-study"
+                  >View Case Study <span aria-hidden="true">↗</span></a
+                >
+              </div>
             </div>
           </article>
-          <article class="port-box mix latest featured-project" tabindex="0">
-            <div class="project-cover cover-flavor" aria-hidden="true">
-              <span class="cover-category">Corporate website</span>
-              <div class="cover-wordmark">Saudi Flavor House</div>
-              <span class="cover-domain">saudi-flavor.sa</span>
+          <article
+            class="port-box"
+            data-category="company-websites"
+            tabindex="0"
+            aria-label="PRSSO.com project"
+          >
+            <div class="port-image" aria-hidden="true">
+              <div class="brand-cover brand-prsso">
+                <span>PRSSO.com</span><small>Company Websites</small>
+              </div>
+              <div class="cover-caption">
+                <span>Company Websites</span><strong>PRSSO.com</strong
+                ><small>Explore the project ↗</small>
+              </div>
             </div>
             <div class="port-content">
-              <span class="project-label">Latest work · Corporate website</span>
+              <span class="project-label">Company Websites</span>
+              <h3 class="port-title">PRSSO.com</h3>
+              <p class="port-desc">
+                A product and brand website helping visitors explore the range,
+                find retail locations, and make business enquiries.
+              </p>
+              <p class="project-role">
+                <strong>My contribution</strong> Developed and maintained the
+                website, including location and contact pages, delivery-app
+                links, and registration flows.
+              </p>
+              <p class="project-tech">
+                <strong>Technologies</strong> Nuxt · Vue · Supabase · Tailwind
+                CSS
+              </p>
+              <div class="port-links">
+                <a
+                  class="project-link"
+                  href="https://prsso.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit website: PRSSO.com"
+                  >Visit Website <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </div>
+          </article>
+          <article
+            class="port-box"
+            data-category="company-websites"
+            tabindex="0"
+            aria-label="Saudi Flavor House project"
+          >
+            <div class="port-image" aria-hidden="true">
+              <div class="brand-cover brand-flavor">
+                <span>Saudi Flavor House</span><small>Company Websites</small>
+              </div>
+              <div class="cover-caption">
+                <span>Company Websites</span><strong>Saudi Flavor House</strong
+                ><small>Explore the project ↗</small>
+              </div>
+            </div>
+            <div class="port-content">
+              <span class="project-label">Company Websites</span>
               <h3 class="port-title">Saudi Flavor House</h3>
-              <p class="port-desc">A website introducing Saudi Flavor House’s liquid flavor development, laboratory expertise, and solutions for food manufacturers.</p>
-              <span class="port-links"><a class="project-link" aria-label="Visit project: Saudi Flavor House" href="https://saudi-flavor.sa/" target="_blank" rel="noopener noreferrer"><i class="bx bx-link" aria-hidden="true"></i></a></span>
+              <p class="port-desc">
+                A bilingual website presenting flavor development, laboratory
+                capabilities, and solutions for food manufacturers.
+              </p>
+              <p class="project-role">
+                <strong>My contribution</strong> Built and refined the bilingual
+                site, including localized pages, contact access, and search
+                presentation.
+              </p>
+              <p class="project-tech">
+                <strong>Technologies</strong> Next.js · React · TypeScript ·
+                GSAP
+              </p>
+              <div class="port-links">
+                <a
+                  class="project-link"
+                  href="https://saudi-flavor.sa/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit website: Saudi Flavor House"
+                  >Visit Website <span aria-hidden="true">↗</span></a
+                >
+              </div>
             </div>
           </article>
-          <div class="port-box mix js-pro" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/dra.png" alt="DRA" />
+          <article
+            class="port-box"
+            data-category="web-applications"
+            tabindex="0"
+            aria-label="TRP.sa project"
+          >
+            <div class="port-image" aria-hidden="true">
+              <img
+                src="images/trp.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="1536"
+                height="1024"
+              />
+              <div class="cover-caption">
+                <span>Web Applications</span><strong>TRP.sa</strong
+                ><small>Explore the project ↗</small>
+              </div>
             </div>
             <div class="port-content">
-              <h3 class="port-title">DRA.sa</h3>
-              <p class="port-desc">A company website presenting web development, app development, and graphic design services.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: DRA.sa" target="_blank" rel="noopener noreferrer" href="https://dra.sa/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: DRA.sa" target="_blank" rel="noopener noreferrer" href="https://github.com/gabr18431/"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
-          </div>
-          <div class="port-box mix react" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/trp.png" alt="TRP" />
-            </div>
-            <div class="port-content">
+              <span class="project-label">Web Applications</span>
               <h3 class="port-title">TRP.sa</h3>
-              <p class="port-desc">A commerce platform for discovering products, services, and local stores.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: TRP.sa" target="_blank" rel="noopener noreferrer" href="https://trp.sa/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: TRP.sa" target="_blank" rel="noopener noreferrer" href="https://github.com/gabr18431/"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
+              <p class="port-desc">
+                A commerce platform for discovering products, services, and
+                local stores.
+              </p>
+              <p class="project-role">
+                <strong>My contribution</strong> Developed the customer-facing
+                web interface for discovering products, services, and stores.
+              </p>
+              <p class="project-tech">
+                <strong>Technologies</strong> Next.js · React · Tailwind CSS
+              </p>
+              <div class="port-links">
+                <a
+                  class="project-link"
+                  href="https://trp.sa/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit website: TRP.sa"
+                  >Visit Website <span aria-hidden="true">↗</span></a
+                ><span class="source-note">Private source code</span>
+              </div>
             </div>
-          </div>
-          <div class="port-box mix react" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/dra-events.png" alt="dra events" />
-            </div>
-            <div class="port-content">
-              <h3 class="port-title">DRA Events</h3>
-              <p class="port-desc">A company website presenting event planning, venue selection, and event management services.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: DRA Events" target="_blank" rel="noopener noreferrer" href="https://dra.agency"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: DRA Events" target="_blank" rel="noopener noreferrer" href="https://github.com/gabr18431/"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
-          </div>
-          <div class="port-box mix js-pro" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/qoon.jpeg" alt="Qoon Express preview" />
-            </div>
-            <div class="port-content">
-              <h3 class="port-title">Qoon Express</h3>
-              <p class="port-desc">A social commerce interface connecting shoppers with products and local stores.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: Qoon Express" target="_blank" rel="noopener noreferrer" href="https://jibler.app/expresstest/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: Qoon Express" target="_blank" rel="noopener noreferrer" href="https://github.com/gabr18431/"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
-          </div>
-          <div class="port-box mix js-pro" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/dragon.jpeg" alt="Dragon App preview" />
+          </article>
+          <article
+            class="port-box"
+            data-category="company-websites"
+            tabindex="0"
+            aria-label="Nufuz Al-Khaleej project"
+          >
+            <div class="port-image" aria-hidden="true">
+              <img
+                src="images/nufuz.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="1536"
+                height="1024"
+              />
+              <div class="cover-caption">
+                <span>Company Websites</span><strong>Nufuz Al-Khaleej</strong
+                ><small>Explore the project ↗</small>
+              </div>
             </div>
             <div class="port-content">
-              <h3 class="port-title">Dragon App</h3>
-              <p class="port-desc">A restaurant and café ordering interface for browsing meals, beverages, and local venues.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: Dragon App"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://engaztechnology.net/DragonAppUi/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: Dragon App" target="_blank" rel="noopener noreferrer" href="https://github.com/gabr18431/"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
-          </div>
-          <div class="port-box mix react" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/nufuz.png" alt="Nufuz Al-Khaleej Company preview" />
-            </div>
-            <div class="port-content">
+              <span class="project-label">Company Websites</span>
               <h3 class="port-title">Nufuz Al-Khaleej</h3>
-              <p class="port-desc">A React company website with an admin dashboard, authentication, user profiles, and API integration. Built with React Query, MUI, and Tailwind CSS.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: Nufuz Al-Khaleej" target="_blank" rel="noopener noreferrer" href="https://nufuzalkhaleej.com/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: Nufuz Al-Khaleej" target="_blank" rel="noopener noreferrer" href="https://github.com/gabr18431/"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
+              <p class="port-desc">
+                A React company website with an admin dashboard, authentication,
+                user profiles, and API integration. Built with React Query, MUI,
+                and Tailwind CSS.
+              </p>
+              <p class="project-role">
+                <strong>My contribution</strong> Developed the company website
+                and admin interface, including authentication, profiles, and
+                API-connected screens.
+              </p>
+              <p class="project-tech">
+                <strong>Technologies</strong> React · React Query · MUI ·
+                Tailwind CSS
+              </p>
+              <div class="port-links">
+                <a
+                  class="project-link"
+                  href="https://nufuzalkhaleej.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit website: Nufuz Al-Khaleej"
+                  >Visit Website <span aria-hidden="true">↗</span></a
+                ><span class="source-note">Private source code</span>
+              </div>
             </div>
+          </article>
+        </div>
+        <details class="work-archive">
+          <summary>
+            <span>More Client Projects</span
+            ><span class="archive-count">4 projects</span
+            ><span class="disclosure" aria-hidden="true">＋</span>
+          </summary>
+          <p class="archive-intro">
+            Additional company websites and customer-facing interfaces. Source
+            code is private; website links are retained.
+          </p>
+          <div class="archive-gallery">
+            <article
+              class="port-box"
+              data-category="company-websites"
+              tabindex="0"
+              aria-label="DRA.sa project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/dra.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Company Websites</span><strong>DRA.sa</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Company Websites</span>
+                <h3 class="port-title">DRA.sa</h3>
+                <p class="port-desc">
+                  A company website presenting web development, app development,
+                  and graphic design services.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Developed the company website
+                  interface for presenting digital services.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> HTML · CSS · JavaScript
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="https://dra.sa/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit website: DRA.sa"
+                    >Visit Website <span aria-hidden="true">↗</span></a
+                  ><span class="source-note">Private source code</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="port-box"
+              data-category="company-websites"
+              tabindex="0"
+              aria-label="DRA Events project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/dra-events.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Company Websites</span><strong>DRA Events</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Company Websites</span>
+                <h3 class="port-title">DRA Events</h3>
+                <p class="port-desc">
+                  A company website presenting event planning, venue selection,
+                  and event management services.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Developed the frontend
+                  presentation of event planning and management services.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> Next.js · React · Tailwind CSS
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="https://dra.agency"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit website: DRA Events"
+                    >Visit Website <span aria-hidden="true">↗</span></a
+                  ><span class="source-note">Private source code</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="port-box"
+              data-category="web-applications"
+              tabindex="0"
+              aria-label="Qoon Express project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/qoon.jpeg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Web Applications</span><strong>Qoon Express</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Web Applications</span>
+                <h3 class="port-title">Qoon Express</h3>
+                <p class="port-desc">
+                  A social commerce interface connecting shoppers with products
+                  and local stores.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Built the shopping interface
+                  for exploring products and local stores.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> JavaScript · HTML · CSS
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="https://jibler.app/expresstest/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit website: Qoon Express"
+                    >Visit Website <span aria-hidden="true">↗</span></a
+                  ><span class="source-note">Private source code</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="port-box"
+              data-category="web-applications"
+              tabindex="0"
+              aria-label="Dragon App project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/dragon.jpeg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Web Applications</span><strong>Dragon App</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Web Applications</span>
+                <h3 class="port-title">Dragon App</h3>
+                <p class="port-desc">
+                  A restaurant and café ordering interface for browsing meals,
+                  beverages, and local venues.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Built the restaurant and café
+                  browsing interface for meals, drinks, and venues.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> JavaScript · HTML · CSS
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="https://engaztechnology.net/DragonAppUi/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit website: Dragon App"
+                    >Visit Website <span aria-hidden="true">↗</span></a
+                  ><span class="source-note">Private source code</span>
+                </div>
+              </div>
+            </article>
           </div>
-          <div class="port-box mix react" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/Filmepire-dark.jpeg" alt="Filmpire – Powered Movie Web Application preview" />
-            </div>
-            <div class="port-content">
-              <h3 class="port-title">Filmpire</h3>
-              <p class="port-desc">A React movie discovery app with genre browsing, trailers, cast information, and authentication, styled with Material UI.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: Filmpire" target="_blank" rel="noopener noreferrer" href="https://filmepire-gbr.netlify.app/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: Filmpire"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://github.com/gabr18431/filmpire_gbr"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
+        </details>
+        <details class="work-archive">
+          <summary>
+            <span>Earlier Work &amp; Experiments</span
+            ><span class="archive-count">12 projects</span
+            ><span class="disclosure" aria-hidden="true">＋</span>
+          </summary>
+          <p class="archive-intro">
+            Earlier applications, templates, and games. These show my frontend
+            foundations. Where a current demo could not be established under my
+            GitHub account, the original project preview is preserved.
+          </p>
+          <div class="archive-gallery">
+            <article
+              class="port-box"
+              data-category="web-applications"
+              tabindex="0"
+              aria-label="Filmpire project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/Filmepire-dark.jpeg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Web Applications</span><strong>Filmpire</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Web Applications</span>
+                <h3 class="port-title">Filmpire</h3>
+                <p class="port-desc">
+                  A React movie discovery app with genre browsing, trailers,
+                  cast information, and authentication, styled with Material UI.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Built a movie-discovery
+                  frontend with browsing and detail views.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> React · JavaScript
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="https://filmepire-gbr.netlify.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit website: Filmpire"
+                    >Visit Website <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+            <article
+              class="port-box"
+              data-category="web-applications"
+              tabindex="0"
+              aria-label="Bazar E-Commerce project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/E-Commerce-dark.jpeg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Web Applications</span><strong>Bazar E-Commerce</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Web Applications</span>
+                <h3 class="port-title">Bazar E-Commerce</h3>
+                <p class="port-desc">
+                  A React storefront experiment with product search, filtering,
+                  cart management, and checkout screens.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Built the storefront
+                  interface with product filters, cart, and checkout screens.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> React · JavaScript
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="https://bazar-gbr.netlify.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit website: Bazar E-Commerce"
+                    >Visit Website <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+            <article
+              class="port-box"
+              data-category="web-applications"
+              tabindex="0"
+              aria-label="Fitness Exercises project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/fitnes-app.jpeg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Web Applications</span><strong>Fitness Exercises</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Web Applications</span>
+                <h3 class="port-title">Fitness Exercises</h3>
+                <p class="port-desc">
+                  A React exercise explorer with muscle-group filters, detailed
+                  instructions, related videos, and API integration.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Built an exercise explorer
+                  with filters and API-connected detail views.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> React · JavaScript
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="https://fitness-exercises-app-gbr.netlify.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit website: Fitness Exercises"
+                    >Visit Website <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+            <article
+              class="port-box"
+              data-category="web-applications"
+              tabindex="0"
+              aria-label="Hotel Booking Interface project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/booking.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Web Applications</span
+                  ><strong>Hotel Booking Interface</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Web Applications</span>
+                <h3 class="port-title">Hotel Booking Interface</h3>
+                <p class="port-desc">
+                  A React hotel reservation interface with search, sorting,
+                  filters, and responsive layouts.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Built the reservation
+                  frontend with search, sorting, and responsive layouts.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> React · JavaScript
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="https://boking-gbr.netlify.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit website: Hotel Booking Interface"
+                    >Visit Website <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+            <article
+              class="port-box"
+              data-category="web-applications"
+              tabindex="0"
+              aria-label="JavaScript E-Commerce project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/project-img2.jpeg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Web Applications</span
+                  ><strong>JavaScript E-Commerce</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Web Applications</span>
+                <h3 class="port-title">JavaScript E-Commerce</h3>
+                <p class="port-desc">
+                  A responsive, multi-page store with product search and
+                  shopping cart functionality, built with HTML, CSS, and
+                  JavaScript.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Implemented store pages,
+                  product search, and shopping cart interactions.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> HTML · CSS · JavaScript
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="images/project-img2.jpeg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View archived preview: JavaScript E-Commerce"
+                    >View Archived Preview <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+            <article
+              class="port-box"
+              data-category="web-applications"
+              tabindex="0"
+              aria-label="Responsive Storefront project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/store.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Web Applications</span
+                  ><strong>Responsive Storefront</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Web Applications</span>
+                <h3 class="port-title">Responsive Storefront</h3>
+                <p class="port-desc">
+                  A responsive storefront built with HTML, CSS, and JavaScript,
+                  using reusable layouts, Flexbox, and CSS Grid.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Built reusable storefront
+                  layouts with Flexbox and CSS Grid.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> HTML · CSS · JavaScript
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="images/store.png"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View archived preview: Responsive Storefront"
+                    >View Archived Preview <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+            <article
+              class="port-box"
+              data-category="web-applications"
+              tabindex="0"
+              aria-label="Product Management System project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/project-img3.jpeg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Web Applications</span
+                  ><strong>Product Management System</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Web Applications</span>
+                <h3 class="port-title">Product Management System</h3>
+                <p class="port-desc">
+                  A JavaScript product manager with create, edit, delete, and
+                  search features, price calculations, validation, and local
+                  storage.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Implemented product CRUD,
+                  validation, price calculations, and local storage.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> HTML · CSS · JavaScript
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="images/project-img3.jpeg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View archived preview: Product Management System"
+                    >View Archived Preview <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+            <article
+              class="port-box"
+              data-category="interface-experiments"
+              tabindex="0"
+              aria-label="CSS Animation Template project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/tem1.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Interface Experiments</span
+                  ><strong>CSS Animation Template</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Interface Experiments</span>
+                <h3 class="port-title">CSS Animation Template</h3>
+                <p class="port-desc">
+                  A responsive website template exploring CSS transforms,
+                  animations, and interactive effects.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Built a practice template to
+                  explore CSS layout and animation.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> HTML · CSS
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="images/tem1.png"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View archived preview: CSS Animation Template"
+                    >View Archived Preview <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+            <article
+              class="port-box"
+              data-category="interface-experiments"
+              tabindex="0"
+              aria-label="Modern Interface Template project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/tem2.jpg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Interface Experiments</span
+                  ><strong>Modern Interface Template</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Interface Experiments</span>
+                <h3 class="port-title">Modern Interface Template</h3>
+                <p class="port-desc">
+                  A responsive interface built with CSS Grid, Flexbox, and
+                  layouts that adapt to different screen sizes.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Implemented a practice
+                  interface with HTML and CSS.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> HTML · CSS
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="images/tem2.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View archived preview: Modern Interface Template"
+                    >View Archived Preview <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+            <article
+              class="port-box"
+              data-category="interface-experiments"
+              tabindex="0"
+              aria-label="Responsive Website Template project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/tem3.jpg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Interface Experiments</span
+                  ><strong>Responsive Website Template</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Interface Experiments</span>
+                <h3 class="port-title">Responsive Website Template</h3>
+                <p class="port-desc">
+                  A website template built with HTML and CSS, reusable sections,
+                  and responsive layouts.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Built a responsive website
+                  template to practice layout across screen sizes.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> HTML · CSS
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="images/tem3.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View archived preview: Responsive Website Template"
+                    >View Archived Preview <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+            <article
+              class="port-box"
+              data-category="web-applications"
+              tabindex="0"
+              aria-label="Memory Blocks project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/memory-game.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Web Applications</span><strong>Memory Blocks</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Web Applications</span>
+                <h3 class="port-title">Memory Blocks</h3>
+                <p class="port-desc">
+                  A browser-based memory matching game built with JavaScript.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Implemented matching
+                  interactions and game state in JavaScript.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> HTML · CSS · JavaScript
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="images/memory-game.png"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View archived preview: Memory Blocks"
+                    >View Archived Preview <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+            <article
+              class="port-box"
+              data-category="web-applications"
+              tabindex="0"
+              aria-label="Hangman project"
+            >
+              <div class="port-image" aria-hidden="true">
+                <img
+                  src="images/hang-game.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                />
+                <div class="cover-caption">
+                  <span>Web Applications</span><strong>Hangman</strong
+                  ><small>Explore the project ↗</small>
+                </div>
+              </div>
+              <div class="port-content">
+                <span class="project-label">Web Applications</span>
+                <h3 class="port-title">Hangman</h3>
+                <p class="port-desc">
+                  A word guessing game built with JavaScript.
+                </p>
+                <p class="project-role">
+                  <strong>My contribution</strong> Implemented word selection,
+                  guessing interactions, and game state in JavaScript.
+                </p>
+                <p class="project-tech">
+                  <strong>Technologies</strong> HTML · CSS · JavaScript
+                </p>
+                <div class="port-links">
+                  <a
+                    class="project-link"
+                    href="images/hang-game.png"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View archived preview: Hangman"
+                    >View Archived Preview <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
           </div>
-          <div class="port-box mix react" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/E-Commerce-dark.jpeg" alt="Powerful Full Stack E-Commerce Search and Filtering System with React preview" />
-            </div>
-            <div class="port-content">
-              <h3 class="port-title">Bazar E-Commerce</h3>
-              <p class="port-desc">A full-stack React store with product search, filtering, cart management, and checkout.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: Bazar E-Commerce" target="_blank" rel="noopener noreferrer" href="https://bazar-gbr.netlify.app/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: Bazar E-Commerce"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://github.com/gabr18431/complete_ecommerce_with_backend"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
-          </div>
-          <div class="port-box mix react" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/fitnes-app.jpeg" alt="Modern React Fitness Exercises App With APIs preview" />
-            </div>
-            <div class="port-content">
-              <h3 class="port-title">Fitness Exercises</h3>
-              <p class="port-desc">A React exercise explorer with muscle-group filters, detailed instructions, related videos, and API integration.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: Fitness Exercises"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://fitness-exercises-app-gbr.netlify.app/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: Fitness Exercises"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://fitness-exercises-app-gbr.netlify.app/"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
-          </div>
-          <div class="port-box mix react" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/booking.png" alt="React booking system design | React hotel reservation app preview" />
-            </div>
-            <div class="port-content">
-              <h3 class="port-title">Hotel Booking Interface</h3>
-              <p class="port-desc">A React hotel reservation interface with search, sorting, filters, and responsive layouts.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: Hotel Booking Interface" target="_blank" rel="noopener noreferrer" href="https://boking-gbr.netlify.app/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: Hotel Booking Interface"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://github.com/gabr18431/booking-app"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
-          </div>
-          <div class="port-box mix js-pro" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/project-img2.jpeg" alt="E-Commerce with pure HTML & CSS & JS preview" />
-            </div>
-            <div class="port-content">
-              <h3 class="port-title">JavaScript E-Commerce</h3>
-              <p class="port-desc">A responsive, multi-page store with product search and shopping cart functionality, built with HTML, CSS, and JavaScript.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: JavaScript E-Commerce"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://gabr18431.github.io/Ecommerce-Web-Site/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: JavaScript E-Commerce"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://github.com/gabr18431/Ecommerce-Web-Site"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
-          </div>
-          <div class="port-box mix js-pro" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/store.png" alt="Store Website with pure HTML & CSS & JS preview" />
-            </div>
-            <div class="port-content">
-              <h3 class="port-title">Responsive Storefront</h3>
-              <p class="port-desc">A responsive storefront built with HTML, CSS, and JavaScript, using reusable layouts, Flexbox, and CSS Grid.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: Responsive Storefront"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://gabr18431.github.io/Store/index.html"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: Responsive Storefront" target="_blank" rel="noopener noreferrer" href="https://github.com/gabr18431/Store"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
-          </div>
-          <div class="port-box mix js-pro" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/project-img3.jpeg" alt="PRODUCT MANAGEMENT SYSTEM (CRUDS) preview" />
-            </div>
-            <div class="port-content">
-              <h3 class="port-title">Product Management System</h3>
-              <p class="port-desc">A JavaScript product manager with create, edit, delete, and search features, price calculations, validation, and local storage.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: Product Management System"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://gabr18431.github.io/Full-products-management-system/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: Product Management System"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://github.com/gabr18431/Full-products-management-system"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
-          </div>
-
-          <div class="port-box mix html-css" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/tem1.png" alt="template (1) transform and animations width Css preview" />
-            </div>
-            <div class="port-content">
-              <h3 class="port-title">CSS Animation Template</h3>
-              <p class="port-desc">A responsive website template exploring CSS transforms, animations, and interactive effects.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: CSS Animation Template"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://gabr18431.github.io/transform-and-animation-Css/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: CSS Animation Template"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://github.com/gabr18431/transform-and-animation-Css"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
-          </div>
-          <div class="port-box mix html-css" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/tem2.jpg" alt="template (2) Beautiful User Interface preview" />
-            </div>
-            <div class="port-content">
-              <h3 class="port-title">Modern Interface Template</h3>
-              <p class="port-desc">A responsive interface built with CSS Grid, Flexbox, and layouts that adapt to different screen sizes.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: Modern Interface Template"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://gabr18431.github.io/Kasper_design/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: Modern Interface Template"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://github.com/gabr18431/Kasper_design"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
-          </div>
-          <div class="port-box mix html-css" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/tem3.jpg" alt="template (3) Responsive Website Using HTML & CSS preview" />
-            </div>
-            <div class="port-content">
-              <h3 class="port-title">Responsive Website Template</h3>
-              <p class="port-desc">A website template built with HTML and CSS, reusable sections, and responsive layouts.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: Responsive Website Template"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://gabr18431.github.io/Leon_design/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: Responsive Website Template"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://github.com/gabr18431/Leon_design"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
-          </div>
-          <div class="port-box mix js-pro" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/memory-game.png" alt="Memory Blocks Game with JS preview" />
-            </div>
-            <div class="port-content">
-              <h3 class="port-title">Memory Blocks</h3>
-              <p class="port-desc">A browser-based memory matching game built with JavaScript.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: Memory Blocks"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://gabr18431.github.io/memory-game/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: Memory Blocks"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://github.com/gabr18431/memory-game"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
-          </div>
-          <div class="port-box mix js-pro" tabindex="0">
-            <div class="port-image">
-              <img loading="lazy" decoding="async" src="images/hang-game.png" alt="Hangman Game with JS preview" />
-            </div>
-            <div class="port-content">
-              <h3 class="port-title">Hangman</h3>
-              <p class="port-desc">A word guessing game built with JavaScript.</p>
-              <span class="port-links">
-                <a class="project-link" aria-label="Visit project: Hangman"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://gabr18431.github.io/Hangman-Game/"
-                  ><i class="bx bx-link" aria-hidden="true"></i></a>
-                <a aria-label="View GitHub: Hangman"
-                  target="_blank" rel="noopener noreferrer"
-                  href="https://github.com/gabr18431/Hangman-Game"
-                  ><i class="bx bxl-github bx-tada"></i
-                ></a>
-              </span>
-            </div>
+        </details>
+      </section>
+      <section id="skills" class="skills" aria-labelledby="skills-title">
+        <div class="main-text">
+          <span>Technical toolkit</span>
+          <h2 id="skills-title">My Skills</h2>
+        </div>
+        <div class="skill-main">
+          <article class="skill-group">
+            <h3>Interfaces</h3>
+            <ul class="professional">
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span><i class="bx bxl-typescript"></i>
+                </div>
+                <span class="skill-label">TypeScript &amp; JavaScript</span>
+              </li>
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span><i class="bx bxl-react"></i>
+                </div>
+                <span class="skill-label">React &amp; Next.js</span>
+              </li>
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span><i class="bx bxl-vuejs"></i>
+                </div>
+                <span class="skill-label">Vue &amp; Nuxt</span>
+              </li>
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span><i class="bx bxl-html5"></i>
+                </div>
+                <span class="skill-label">HTML, CSS &amp; Tailwind CSS</span>
+              </li>
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span><i class="bx bx-devices"></i>
+                </div>
+                <span class="skill-label"
+                  >Responsive design &amp; keyboard access</span
+                >
+              </li>
+            </ul>
+          </article>
+          <article class="skill-group">
+            <h3>Data &amp; workflows</h3>
+            <ul class="professional">
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span><i class="bx bx-data"></i>
+                </div>
+                <span class="skill-label">Supabase &amp; PostgreSQL</span>
+              </li>
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span><i class="bx bx-git-compare"></i>
+                </div>
+                <span class="skill-label">REST APIs &amp; integrations</span>
+              </li>
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span
+                  ><i class="bx bx-shield-quarter"></i>
+                </div>
+                <span class="skill-label"
+                  >Authentication &amp; authorization</span
+                >
+              </li>
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span><i class="bx bx-check-shield"></i>
+                </div>
+                <span class="skill-label">Validation &amp; review states</span>
+              </li>
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span><i class="bx bx-calculator"></i>
+                </div>
+                <span class="skill-label">Exact-decimal data handling</span>
+              </li>
+            </ul>
+          </article>
+          <article class="skill-group">
+            <h3>Delivery</h3>
+            <ul class="professional">
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span><i class="bx bxl-git"></i>
+                </div>
+                <span class="skill-label">Git &amp; GitHub</span>
+              </li>
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span><i class="bx bx-cloud-upload"></i>
+                </div>
+                <span class="skill-label">Vercel deployment workflows</span>
+              </li>
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span><i class="bx bx-test-tube"></i>
+                </div>
+                <span class="skill-label"
+                  >TypeScript checks &amp; regression tests</span
+                >
+              </li>
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span><i class="bx bx-link"></i>
+                </div>
+                <span class="skill-label">API-connected user interfaces</span>
+              </li>
+              <li class="box">
+                <div class="skill-symbol" aria-hidden="true">
+                  <span class="circle"></span><i class="bx bx-revision"></i>
+                </div>
+                <span class="skill-label"
+                  >Requirements-to-interface iteration</span
+                >
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      <section
+        id="contact"
+        class="contact section-shell"
+        aria-labelledby="contact-title"
+      >
+        <div class="contact-copy">
+          <p class="eyebrow">04 / Start a conversation</p>
+          <h2 id="contact-title">Discuss a Role<br />or Project</h2>
+          <p>
+            Hiring for a software engineering role, or planning a web
+            application? Tell me about the team, the problem, and what you need
+            to build.
+          </p>
+          <a class="contact-email" href="mailto:gabr18341@gmail.com"
+            >gabr18341@gmail.com ↗</a
+          >
+          <div class="professional-links">
+            <a
+              href="https://www.linkedin.com/in/gaber-ahmed-228891280/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn ↗</a
+            ><a
+              href="https://github.com/gabr18341"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub ↗</a
+            ><a href="tel:+966574479066">Phone ↗</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- contact section design -->
-    <section id="contact" class="contact">
-      <div class="main-text scroll-scale">
-        <span>Have a project in mind?</span>
-        <h2>Let’s Build Something</h2>
-      </div>
-      <form id="contact-form" action="mailto:gabr18341@gmail.com" method="get" class="scroll-bottom">
-        <p class="contact-note">Tell me about your project. This form opens a draft in your email app.</p>
-        <label for="contact-name">Your name</label>
-        <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required maxlength="100" />
-        <label for="contact-email">Email address</label>
-        <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" />
-        <label for="contact-phone">Phone number <span>(optional)</span></label>
-        <input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="+966" maxlength="30" />
-        <label for="contact-message">Your message</label>
-        <textarea id="contact-message" name="message" rows="5" placeholder="What would you like to build?" required maxlength="2000"></textarea>
-        <div class="btn-box formBtn"><button type="submit" class="btn">Open email draft</button></div>
-        <p class="contact-note">Or email <a href="mailto:gabr18341@gmail.com">gabr18341@gmail.com</a> directly.</p>
-      </form>
-    </section>
-
+        <form
+          id="contact-form"
+          action="mailto:gabr18341@gmail.com"
+          method="get"
+        >
+          <p class="contact-note">
+            This form opens a draft in your email app. It does not send a
+            message automatically.
+          </p>
+          <label for="contact-name">Your name</label
+          ><input
+            id="contact-name"
+            name="name"
+            autocomplete="name"
+            required
+            maxlength="100"
+          /><label for="contact-email">Email address</label
+          ><input
+            id="contact-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            maxlength="254"
+          /><label for="contact-topic">I'd like to discuss</label
+          ><select id="contact-topic" name="topic">
+            <option>A role</option>
+            <option>A project</option>
+            <option>Something else</option></select
+          ><label for="contact-message">Your message</label
+          ><textarea
+            id="contact-message"
+            name="message"
+            rows="4"
+            placeholder="Tell me about the opportunity or the problem you’re solving."
+            required
+            maxlength="2000"
+          ></textarea
+          ><button class="btn" type="submit">
+            Open Email Draft <span aria-hidden="true">↗</span>
+          </button>
+        </form>
+      </section>
     </main>
-
-    <!-- footer design -->
     <footer>
-      <p class="scroll-scale">
-        &copy; <span id="copyright-year">2026</span> Gaber Ahmed. All rights reserved.
-      </p>
-      <a href="#home" class="scroll-scale" aria-label="Back to top"
-        ><i class="bx bx-up-arrow-alt"></i
-      ></a>
+      <p>© <span id="copyright-year">2026</span> Gaber Ahmed</p>
+      <p class="muted">Business systems. Web experiences.</p>
+      <a href="#home">Back to top ↑</a>
     </footer>
-
-    <!-- scroll reveal -->
-    <!-- <script src="https://unpkg.com/scrollreveal"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script> -->
-
-    <!-- custom js -->
-    <script src="js/mixitup.min.js"></script>
-    <script src="js/script.js"></script>
   </body>
 </html>

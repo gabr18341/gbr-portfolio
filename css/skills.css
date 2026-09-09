@@ -1,0 +1,96 @@
+/* Original circular skill presentation, with the current three content groups. */
+#skills {
+  background: #292e33;
+  padding: 100px 10%;
+  scroll-margin-top: 90px;
+  color: #f5f5f5;
+}
+#skills .main-text {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+#skills .main-text span {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+#skills .main-text h2 {
+  color: var(--accent);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  letter-spacing: normal;
+}
+#skills .skill-main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+#skills .skill-group {
+  min-width: 0;
+}
+#skills .skill-group h3 {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  margin-bottom: 2rem;
+}
+#skills .professional {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+#skills .box {
+  text-align: center;
+  min-width: 0;
+}
+#skills .skill-symbol {
+  position: relative;
+  height: 120px;
+  display: grid;
+  place-items: center;
+}
+#skills .circle {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    var(--accent) 0deg 2deg,
+    transparent 2deg 7.2deg
+  );
+  mask: radial-gradient(circle, transparent 58%, #000 60%);
+}
+#skills .skill-symbol i {
+  font-size: 2.1rem;
+}
+#skills .skill-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+@media (max-width: 1100px) {
+  #skills {
+    padding: 70px 5%;
+  }
+  #skills .skill-main {
+    gap: 28px;
+  }
+}
+@media (max-width: 800px) {
+  #skills .skill-main {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  #skills .professional {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  #skills .professional {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
