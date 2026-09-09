@@ -18,3 +18,5 @@ Limits: this is browser regression and visual verification, not a full assistive
 The user-supplied ERP dashboard image is now used in all three ERP image placements. The external concept caption, Operational Portal action, documented-experience section, and its navigation link have been removed. The skills section uses the original circular icon style and background while preserving all 15 current labels in the three requested groups. The original hero content and animation remain in place.
 
 After these changes: all 12 browser tests passed, both JavaScript syntax checks passed, and `git diff --check` passed. The updated skills layout was visually checked at desktop and phone widths. Changes remain local, with no push or deployment.
+
+The hero's right-hand ERP preview was subsequently replaced with a three-step “How I work” summary and internal links to selected work and contact, to avoid repeating the dedicated case study. The left-hand introduction remains unchanged. The desktop presentation was visually reviewed and the same 12 browser checks were rerun.

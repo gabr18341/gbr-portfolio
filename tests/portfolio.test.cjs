@@ -49,7 +49,9 @@ test("sections, five selected projects, case study and all 21 original projects 
     "Hi! I'm Gaber Ahmed",
   );
   assert.equal(await page.locator("#home .word").count(), 3);
-  assert.equal(await page.locator("#home .erp-showcase").count(), 1);
+  assert.equal(await page.locator("#home .work-approach").count(), 1);
+  assert.equal(await page.locator("#home .approach-steps li").count(), 3);
+  assert.equal(await page.locator("#home .erp-showcase").count(), 0);
   assert.equal(await page.locator("#home .btn").count(), 1);
   assert.match(
     await page.locator("#home .btn").getAttribute("href"),
