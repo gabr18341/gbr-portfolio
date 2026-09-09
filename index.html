@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GaBeR_Portfolio</title>
+    <title>Gaber Ahmed | Frontend Developer &amp; Web Projects</title>
+    <meta name="description" content="Gaber Ahmed’s portfolio: websites, React applications, and business software. Explore PRSSO, PRSSO ERP, Saudi Flavor House, and more." />
+    <meta name="theme-color" content="#250821" />
     <!-- box icons -->
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
@@ -13,57 +15,60 @@
 
     <!-- css -->
     <link rel="stylesheet" href="css/style.css" />
+    <noscript><style>
+      .filter-buttons { display: none; }
+      #menu-icon { display: none; }
+      .navlist { visibility: visible; pointer-events: auto; position: static; opacity: 1; transform: none; flex-direction: row; flex-wrap: wrap; padding: 0; }
+      header { flex-wrap: wrap; gap: .5rem; }
+    </style></noscript>
   </head>
 
-  <body class="">
+  <body>
+    <a class="skip-link" href="#home">Skip to content</a>
     <!-- header design -->
     <header id="header">
       <div class="logo"><span>G</span>a<span>B</span>e<span>R</span>.</div>
-      <ul class="navlist">
+      <ul class="navlist" id="primary-navigation" aria-label="Main navigation">
         <li><a href="#home" style="--i: 1">Home</a></li>
         <li><a href="#skills" style="--i: 2">Skills</a></li>
         <li><a href="#portfolio" style="--i: 3">Portfolio</a></li>
         <li><a href="#contact" style="--i: 4">Contact</a></li>
       </ul>
-      <div id="menu-icon" class="bx bx-menu"></div>
+      <button id="menu-icon" class="bx bx-menu" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false"></button>
     </header>
 
+    <main>
     <!-- home section design -->
     <section class="home" id="home">
       <div class="home-content scroll-scale">
         <div class="profile-img">
-          <img src="images/hom-img.jpeg" alt="" />
+          <img src="images/profile.jpeg" alt="Gaber Ahmed" width="150" height="150" />
         </div>
         <h1>Hi! I'm Gaber Ahmed</h1>
         <div class="change-text">
-          <h3>And I'm</h3>
+          <h3>And I'm a</h3>
           <h3>
-            <span class="word">FrontEnd&nbsp;Developer</span>
-            <span class="word">React&nbsp;Developer</span>
-            <span class="word">Web&nbsp;Developer</span>
+            <span class="word">Full-Stack Software Engineer</span>
+            <span class="word">ERP &amp; Business Systems Developer</span>
+            <span class="word">Software Solutions Engineer</span>
           </h3>
         </div>
         <p>
-          I'm a web developer who loves to create beautiful and functional
-          websites. I am seeking a Front End Developer position with a focus on
-          the React.js framework. I have experiencebuilding dynamic and
-          interactive user interfaces with this framework. I am familiar with
-          the principles of designing and developing attractive and
-          user-friendly websites.
+          I'm a Full-Stack Software Engineer who builds production-ready web applications and business platforms. My experience spans React, Next.js, TypeScript, Supabase, PostgreSQL, API integrations, authentication and authorization, and cloud deployment. I've worked on ERP systems and complex operational workflows, translating real business requirements into secure, scalable, and intuitive software.
         </p>
         <div class="info-box">
           <div class="email-info">
             <h5>Email :</h5>
-            <span>gabr18341@gmail.com</span>
+            <a href="mailto:gabr18341@gmail.com">gabr18341@gmail.com</a>
           </div>
           <div class="email-info">
             <h5>Phone :</h5>
-            <span>(+966) 574479066</span>
+            <a href="tel:+966574479066">(+966) 574479066</a>
           </div>
         </div>
         <div class="btn-box">
           <a
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             href="https://drive.google.com/file/d/1JphdA0vrmG5xv41X00evHFLL_a5GWbw5/view?usp=sharing"
             class="btn"
             >View CV</a
@@ -71,141 +76,54 @@
           <a
             href="https://api.whatsapp.com/qr/2EBU3QKE7OV2M1?autoload=1&app_absent=0"
             class="btn"
-            >Hire Me Now!</a
+            >Let’s Talk</a
           >
         </div>
         <div class="sociol-icon">
           <a
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             href="https://www.facebook.com/profile.php?id=100009253772783&mibextid=ZbWKwL"
-            ><i class="bx bxl-facebook bx-tada"></i
+             aria-label="Facebook"><i class="bx bxl-facebook bx-tada"></i
           ></a>
-          <a target="_blank" href="https://www.instagram.com/gaber_younes_5/"
-            ><i class="bx bxl-instagram bx-tada"></i
+          <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/gaber_younes_5/"
+             aria-label="Instagram"><i class="bx bxl-instagram bx-tada"></i
           ></a>
           <a
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             href="https://api.whatsapp.com/qr/2EBU3QKE7OV2M1?autoload=1&app_absent=0"
-            ><i class="bx bxl-whatsapp bx-tada"></i
+             aria-label="WhatsApp"><i class="bx bxl-whatsapp bx-tada"></i
           ></a>
           <a
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             href="https://www.linkedin.com/in/gaber-ahmed-228891280/?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-            ><i class="bx bxl-linkedin bx-tada"></i
+             aria-label="LinkedIn"><i class="bx bxl-linkedin bx-tada"></i
           ></a>
         </div>
       </div>
-      <div class="home-image scroll-right scroll-scale">
-        <div class="box-image">
-          <img src="images/laptop-removebg-preview.png" alt="" />
+      <aside class="erp-showcase" aria-labelledby="erp-showcase-title">
+        <div class="showcase-heading">
+          <span class="showcase-eyebrow">Featured project</span>
+          <span class="showcase-type">Business software</span>
         </div>
-        <div class="liquid-shaper">
-          <svg
-            viewBox="0 0 500 500"
-            xmlns="http://www.w3.org/2000/svg"
-            xmlns:xlink="http://www.w3.org/1999/xlink"
-            width="100%"
-            id="blobSvg"
-          >
-            <path id="blob" fill="#12f7ff">
-              <animate
-                attributeName="d"
-                dur="15000ms"
-                repeatCount="indefinite"
-                values="
-                  M456,298.5Q418,347,377.5,373.5Q337,400,293.5,436.5Q250,473,188,469Q126,
-                  465,105,405.5Q84,346,64.5,298Q45,250,70,205Q95,160,131.5,133.5Q168,107,
-                  209,98Q250,89,292.5,95.5Q335,102,372,130Q409,158,451.5,204Q494,250,456,298.5Z;
-
-                  M447.16702,303.86117Q436.2039,357.72234,404.54176,410.30098Q372.87961,462.87961,
-                  311.4398,468.97668Q250,475.07376,198.03688,452.72234Q146.07376,430.37092,134.02819,
-                  377.191002Q121.98262,324.02713,64.72234,287.01356Q7.46206,250,44.86498,201.41649Q82.26791,
-                  152.83298,110.69415,105.53688Q139.12039,58.24078,194.5602,74.48644Q250,90.73209,291.99512,
-                  97.45443Q333.99025,104.17677,380.94849,125.79229Q427.90674,147.4078,443.01844,
-                  198.7039Q458.13014,250,447.16702,303.86117Z;
-                  M437.5,308.5Q453,367,395,383.5Q337,400,293.5,412Q250,424,193.5,435Q137,446,117,
-                  392Q97,338,51.5,294Q6,250,43,201Q80,152,109,103.5Q138,55,194,67Q250,79,293.5,
-                  89.5Q337,100,382.5,123.5Q428,147,425,198.5Q422,250,437.5,308.5Z;
-                  M480,312.5Q466,375,419.5,419Q373,463,311.5,450.5Q250,438,194,441Q138,444,107,
-                  397Q76,350,61.5,300Q47,250,69.5,204.5Q92,159,112.5,103.5Q133,48,191.5,26Q250,
-                  4,288.5,60.5Q327,117,392.5,123.5Q458,130,476,190Q494,250,480,312.5Z;
-                  M438.53005,303.38251Q434.95777,356.76502,409.71982,419.2921Q384.48186,
-                  481.81917,317.24093,490.2921Q250,498.76502,210.9307,442.33135Q171.8614,
-                  385.89767,99.49404,382.09637Q27.12669,378.29507,35.20195,314.14754Q43.27721,
-                  250,80.6627,211.76205Q118.04819,173.52409,129.07228,116.85842Q140.09637,60.19275,
-                  195.04819,60.45479Q250,60.71684,310.71684,50.23498Q371.43368,39.75311,420.81321,
-                  81.06632Q470.19275,122.37953,456.14754,186.18977Q442.10233,250,438.53005,303.38251Z;
-                  M433.5,298.5Q419,347,372.5,364.5Q326,382,288,425.5Q250,469,208,432Q166,395,111,
-                  378.5Q56,362,48.5,306Q41,250,71,207Q101,164,122,114.5Q143,65,196.5,68Q250,71,
-                  308.5,59Q367,47,389.5,101.5Q412,156,430,203Q448,250,433.5,298.5Z;
-                  M446.50546,293.83876Q401.88189,337.67752,371.65066,373.06464Q341.41944,
-                  408.45176,295.70972,443.80109Q250,479.15043,201.1774,448.65589Q152.3548,
-                  418.16136,118.00535,382.16671Q83.65589,346.17205,51.45164,298.08603Q19.24739,
-                  250,42.22588,196.36561Q65.20437,142.73123,96.70972,91.05917Q128.21507,39.38712,
-                  189.10753,62.3655Q250,85.34387,307.63973,68.15589Q365.27947,50.96792,374.79575,
-                  111.53767Q384.31202,172.10742,437.72053,211.05371Q491.12904,250,446.50546,293.83876Z;
-                  M456,298.5Q418,347,377.5,373.5Q337,400,293.5,436.5Q250,473,188,469Q126,
-                  465,105,405.5Q84,346,64.5,298Q45,250,70,205Q95,160,131.5,133.5Q168,107,
-                  209,98Q250,89,292.5,95.5Q335,102,372,130Q409,158,451.5,204Q494,250,456,298.5Z;
-                "
-              ></animate>
-            </path>
-          </svg>
+        <div class="erp-browser">
+          <div class="erp-browser-bar" aria-hidden="true">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <span class="browser-address">erp.prsso.com</span>
+            <span class="browser-external">↗</span>
+          </div>
+          <a class="erp-preview" href="https://erp.prsso.com/" target="_blank" rel="noopener noreferrer" aria-label="Explore PRSSO ERP (opens in a new tab)">
+            <img src="images/prsso-erp-preview.png" width="2134" height="1364" decoding="async" alt="PRSSO ERP operational portal, featuring sales and purchasing, inventory and warehouses, manufacturing, and approval workflows." />
+          </a>
+          <div class="showcase-details">
+            <div>
+              <h2 id="erp-showcase-title">PRSSO ERP</h2>
+              <p>One platform. Connected operations.</p>
+            </div>
+            <a class="showcase-link" href="https://erp.prsso.com/" target="_blank" rel="noopener noreferrer">Explore Project <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <div class="liquid-shaper">
-          <svg
-            viewBox="0 0 500 500"
-            xmlns="http://www.w3.org/2000/svg"
-            xmlns:xlink="http://www.w3.org/1999/xlink"
-            width="100%"
-            id="blobSvg"
-          >
-            <path id="blob" fill="#12f7ff">
-              <animate
-                attributeName="d"
-                dur="15000ms"
-                repeatCount="indefinite"
-                values="
-                  M456,298.5Q418,347,377.5,373.5Q337,400,293.5,436.5Q250,473,188,469Q126,
-                  465,105,405.5Q84,346,64.5,298Q45,250,70,205Q95,160,131.5,133.5Q168,107,
-                  209,98Q250,89,292.5,95.5Q335,102,372,130Q409,158,451.5,204Q494,250,456,298.5Z;
-
-                  M447.16702,303.86117Q436.2039,357.72234,404.54176,410.30098Q372.87961,462.87961,
-                  311.4398,468.97668Q250,475.07376,198.03688,452.72234Q146.07376,430.37092,134.02819,
-                  377.19902Q121.98262,324.02713,64.72234,287.01356Q7.46206,250,44.86498,201.41649Q82.26791,
-                  152.83298,110.69415,105.53688Q139.12039,58.24078,194.5602,74.48644Q250,90.73209,291.99512,
-                  97.45443Q333.99025,104.17677,380.94849,125.79229Q427.90674,147.4078,443.01844,
-                  198.7039Q458.13014,250,447.16702,303.86117Z;
-                  M437.5,308.5Q453,367,395,383.5Q337,400,293.5,412Q250,424,193.5,435Q137,446,117,
-                  392Q97,338,51.5,294Q6,250,43,201Q80,152,109,103.5Q138,55,194,67Q250,79,293.5,
-                  89.5Q337,100,382.5,123.5Q428,147,425,198.5Q422,250,437.5,308.5Z;
-                  M480,312.5Q466,375,419.5,419Q373,463,311.5,450.5Q250,438,194,441Q138,444,107,
-                  397Q76,350,61.5,300Q47,250,69.5,204.5Q92,159,112.5,103.5Q133,48,191.5,26Q250,
-                  4,288.5,60.5Q327,117,392.5,123.5Q458,130,476,190Q494,250,480,312.5Z;
-                  M438.53005,303.38251Q434.95777,356.76502,409.71982,419.2921Q384.48186,
-                  481.81917,317.24093,490.2921Q250,498.76502,210.9307,442.33135Q171.8614,
-                  385.89767,99.49404,382.09637Q27.12669,378.29507,35.20195,314.14754Q43.27721,
-                  250,80.6627,211.76205Q118.04819,173.52409,129.07228,116.85842Q140.09637,60.19275,
-                  195.04819,60.45479Q250,60.71684,310.71684,50.23498Q371.43368,39.75311,420.81321,
-                  81.06632Q470.19275,122.37953,456.14754,186.18977Q442.10233,250,438.53005,303.38251Z;
-                  M433.5,298.5Q419,347,372.5,364.5Q326,382,288,425.5Q250,469,208,432Q166,395,111,
-                  378.5Q56,362,48.5,306Q41,250,71,207Q101,164,122,114.5Q143,65,196.5,68Q250,71,
-                  308.5,59Q367,47,389.5,101.5Q412,156,430,203Q448,250,433.5,298.5Z;
-                  M446.50546,293.83876Q401.88189,337.67752,371.65066,373.06464Q341.41944,
-                  408.45176,295.70972,443.80109Q250,479.15043,201.1774,448.65589Q152.3548,
-                  418.16136,118.00535,382.16671Q83.65589,346.17205,51.45164,298.08603Q19.24739,
-                  250,42.22588,196.36561Q65.20437,142.73123,96.70972,91.05917Q128.21507,39.38712,
-                  189.10753,62.3655Q250,85.34387,307.63973,68.15589Q365.27947,50.96792,374.79575,
-                  111.53767Q384.31202,172.10742,437.72053,211.05371Q491.12904,250,446.50546,293.83876Z;
-                  M456,298.5Q418,347,377.5,373.5Q337,400,293.5,436.5Q250,473,188,469Q126,
-                  465,105,405.5Q84,346,64.5,298Q45,250,70,205Q95,160,131.5,133.5Q168,107,
-                  209,98Q250,89,292.5,95.5Q335,102,372,130Q409,158,451.5,204Q494,250,456,298.5Z;
-                "
-              ></animate>
-            </path>
-          </svg>
-        </div>
-      </div>
+        <p class="showcase-caption">Sales &amp; purchasing <span aria-hidden="true">/</span> Inventory <span aria-hidden="true">/</span> Manufacturing</p>
+      </aside>
     </section>
 
     <!-- skills section design -->
@@ -365,355 +283,283 @@
     <!-- portfolio section design -->
     <section class="portfolio" id="portfolio">
       <div class="main-text scroll-scale">
-        <span>What i will do for you</span>
-        <h2>Personal Projects</h2>
+        <span>From idea to experience</span>
+        <h2>Projects I’ve Built</h2>
+        <p class="section-intro">Brand websites, business tools, and web applications.</p>
       </div>
       <div class="container">
-        <div class="filter-buttons scroll-scale">
-          <button class="button" data-filter="all">All</button>
-          <button class="button" data-filter=".react">React & MUI</button>
-          <button class="button" data-filter=".js-pro">Javascript</button>
-          <button class="button" data-filter=".html-css">HTML & CSS</button>
+        <div class="filter-buttons scroll-scale" role="group" aria-label="Filter projects">
+          <button class="button" type="button" data-filter="all" aria-pressed="true">All projects</button>
+          <button class="button" type="button" data-filter=".latest" aria-pressed="false">NEXT &amp; SUBAPASE</button>
+          <button class="button" type="button" aria-pressed="false" data-filter=".react">React & MUI</button>
+          <button class="button" type="button" aria-pressed="false" data-filter=".js-pro">JavaScript</button>
+          <button class="button" type="button" aria-pressed="false" data-filter=".html-css">HTML & CSS</button>
         </div>
-        <div class="portfolio-gallery scroll-bottom">
-          <div class="port-box mix js-pro">
-            <div class="port-image">
-              <img src="images/dra.png" alt="DRA" />
+        <p class="project-count" role="status" aria-live="polite"></p>
+        <div class="portfolio-gallery">
+          <article class="port-box mix latest featured-project" tabindex="0">
+            <div class="project-cover cover-prsso" aria-hidden="true">
+              <span class="cover-category">Brand website</span>
+              <div class="cover-wordmark">PRSSO</div>
+              <span class="cover-domain">prsso.com</span>
             </div>
             <div class="port-content">
-              <h3 class="port-title">DRA .SA</h3>
-              <p class="port-desc">
-                DRA is a design and development company that specializes in
-                creating visually stunning and user-friendly websites and
-                applications. They offer a wide range of services, including
-                website design and development, mobile app development, and
-                graphic design. DRA's team of experienced designers and developers
-                use the latest technologies and industry best practices to
-                deliver high-quality solutions that meet the needs of their
-                clients. They also provide ongoing support and maintenance to
-                ensure that their clients' websites and applications are always
-                up-to-date and secure.
-              </p>
+              <span class="project-label">Latest work · Brand website</span>
+              <h3 class="port-title">PRSSO.com</h3>
+              <p class="port-desc">A brand website for PRSSO, showcasing its caffeine pouch range, retail locations, and wholesale enquiries.</p>
+              <span class="port-links"><a class="project-link" aria-label="Visit project: PRSSO.com" href="https://prsso.com/" target="_blank" rel="noopener noreferrer"><i class="bx bx-link" aria-hidden="true"></i></a></span>
+            </div>
+          </article>
+          <article class="port-box mix latest featured-project" tabindex="0">
+            <div class="project-cover cover-erp" aria-hidden="true">
+              <span class="cover-category">Business software</span>
+              <div class="cover-wordmark">PRSSO ERP</div>
+              <span class="cover-domain">erp.prsso.com</span>
+            </div>
+            <div class="port-content">
+              <span class="project-label">Latest work · Business software</span>
+              <h3 class="port-title">PRSSO ERP</h3>
+              <p class="port-desc">An enterprise resource planning application built for PRSSO.</p>
+              <span class="port-links"><a class="project-link" aria-label="Visit project: PRSSO ERP" href="https://erp.prsso.com/" target="_blank" rel="noopener noreferrer"><i class="bx bx-link" aria-hidden="true"></i></a></span>
+            </div>
+          </article>
+          <article class="port-box mix latest featured-project" tabindex="0">
+            <div class="project-cover cover-flavor" aria-hidden="true">
+              <span class="cover-category">Corporate website</span>
+              <div class="cover-wordmark">Saudi Flavor House</div>
+              <span class="cover-domain">saudi-flavor.sa</span>
+            </div>
+            <div class="port-content">
+              <span class="project-label">Latest work · Corporate website</span>
+              <h3 class="port-title">Saudi Flavor House</h3>
+              <p class="port-desc">A website introducing Saudi Flavor House’s liquid flavor development, laboratory expertise, and solutions for food manufacturers.</p>
+              <span class="port-links"><a class="project-link" aria-label="Visit project: Saudi Flavor House" href="https://saudi-flavor.sa/" target="_blank" rel="noopener noreferrer"><i class="bx bx-link" aria-hidden="true"></i></a></span>
+            </div>
+          </article>
+          <div class="port-box mix js-pro" tabindex="0">
+            <div class="port-image">
+              <img loading="lazy" decoding="async" src="images/dra.png" alt="DRA" />
+            </div>
+            <div class="port-content">
+              <h3 class="port-title">DRA.sa</h3>
+              <p class="port-desc">A company website presenting web development, app development, and graphic design services.</p>
               <span class="port-links">
-                <a target="_blank" href="https://dra.sa/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a target="_blank" href="https://github.com/gabr18431/"
+                <a class="project-link" aria-label="Visit project: DRA.sa" target="_blank" rel="noopener noreferrer" href="https://dra.sa/"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: DRA.sa" target="_blank" rel="noopener noreferrer" href="https://github.com/gabr18431/"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix react">
+          <div class="port-box mix react" tabindex="0">
             <div class="port-image">
-              <img src="images/trp.png" alt="TRP" />
+              <img loading="lazy" decoding="async" src="images/trp.png" alt="TRP" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">TRP .SA</h3>
-              <p class="port-desc">
-                TRP is a Company that provides a platform for users to buy and
-                sell products and services. The platform allows users to
-                discover, interact with, and purchase from local stores,
-                offering features like personalized interactions, secure
-                transactions, and instant rewards. TRP leverages advanced
-                technologies such as artificial intelligence to provide tailored
-                offers and high-performance servers to ensure quick content
-                delivery.
-              </p>
+              <h3 class="port-title">TRP.sa</h3>
+              <p class="port-desc">A commerce platform for discovering products, services, and local stores.</p>
               <span class="port-links">
-                <a target="_blank" href="https://trp.sa/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a target="_blank" href="https://github.com/gabr18431/"
+                <a class="project-link" aria-label="Visit project: TRP.sa" target="_blank" rel="noopener noreferrer" href="https://trp.sa/"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: TRP.sa" target="_blank" rel="noopener noreferrer" href="https://github.com/gabr18431/"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix react">
+          <div class="port-box mix react" tabindex="0">
             <div class="port-image">
-              <img src="images/dra-events.png" alt="dra events" />
+              <img loading="lazy" decoding="async" src="images/dra-events.png" alt="dra events" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">DRA Events .Agency</h3>
-              <p class="port-desc">
-                DRA Events is a company that specializes in organizing and
-                hosting events. They offer a wide range of services, including
-                event planning, venue selection, and event management. DRA Events
-                works closely with clients to understand their needs and goals,
-                and then creates a customized event plan that meets their
-                specific requirements. They also provide ongoing support and
-                maintenance to ensure that their clients' events are always up-to-date and secure.
-              </p>
+              <h3 class="port-title">DRA Events</h3>
+              <p class="port-desc">A company website presenting event planning, venue selection, and event management services.</p>
               <span class="port-links">
-                <a target="_blank" href="https://dra.agency"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a target="_blank" href="https://github.com/gabr18431/"
+                <a class="project-link" aria-label="Visit project: DRA Events" target="_blank" rel="noopener noreferrer" href="https://dra.agency"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: DRA Events" target="_blank" rel="noopener noreferrer" href="https://github.com/gabr18431/"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix js-pro">
+          <div class="port-box mix js-pro" tabindex="0">
             <div class="port-image">
-              <img src="images/qoon.jpeg" alt="" />
+              <img loading="lazy" decoding="async" src="images/qoon.jpeg" alt="Qoon Express preview" />
             </div>
             <div class="port-content">
               <h3 class="port-title">Qoon Express</h3>
-              <p class="port-desc">
-                Qoon is a social commerce platform designed to streamline
-                shopping experiences by integrating various stores into a
-                single, user-friendly interface. The platform allows users to
-                discover, interact with, and purchase from local stores,
-                offering features like personalized interactions, secure
-                transactions, and instant rewards. Qoon leverages advanced
-                technologies such as artificial intelligence to provide tailored
-                offers and high-performance servers to ensure quick content
-                delivery​
-              </p>
+              <p class="port-desc">A social commerce interface connecting shoppers with products and local stores.</p>
               <span class="port-links">
-                <a target="_blank" href="https://jibler.app/expresstest/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a target="_blank" href="https://github.com/gabr18431/"
+                <a class="project-link" aria-label="Visit project: Qoon Express" target="_blank" rel="noopener noreferrer" href="https://jibler.app/expresstest/"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: Qoon Express" target="_blank" rel="noopener noreferrer" href="https://github.com/gabr18431/"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix js-pro">
+          <div class="port-box mix js-pro" tabindex="0">
             <div class="port-image">
-              <img src="images/dragon.jpeg" alt="" />
+              <img loading="lazy" decoding="async" src="images/dragon.jpeg" alt="Dragon App preview" />
             </div>
             <div class="port-content">
               <h3 class="port-title">Dragon App</h3>
-              <p class="port-desc">
-                Dragon App is an application that allows users to purchase meals
-                and beverages from a variety of restaurants and cafes through an
-                easy-to-use interface. The app aims to streamline the ordering
-                and delivery experience, enabling users to discover local spots,
-                interact with them, and place orders easily and securely. It
-                offers features such as personalized interactions, secure
-                transactions, and instant rewards.
-              </p>
+              <p class="port-desc">A restaurant and café ordering interface for browsing meals, beverages, and local venues.</p>
               <span class="port-links">
-                <a
-                  target="_blank"
+                <a class="project-link" aria-label="Visit project: Dragon App"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://engaztechnology.net/DragonAppUi/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a target="_blank" href="https://github.com/gabr18431/"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: Dragon App" target="_blank" rel="noopener noreferrer" href="https://github.com/gabr18431/"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix react">
+          <div class="port-box mix react" tabindex="0">
             <div class="port-image">
-              <img src="images/nufuz.png" alt="" />
+              <img loading="lazy" decoding="async" src="images/nufuz.png" alt="Nufuz Al-Khaleej Company preview" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">Nufuz Al-Khaleej Company</h3>
-              <p class="port-desc">
-                Create company website from scratch using React - React-Query -
-                MUI - Tailwind css <br />
-                (APIs - Admin Dashboard - Authentication - User Profile)
-              </p>
+              <h3 class="port-title">Nufuz Al-Khaleej</h3>
+              <p class="port-desc">A React company website with an admin dashboard, authentication, user profiles, and API integration. Built with React Query, MUI, and Tailwind CSS.</p>
               <span class="port-links">
-                <a target="_blank" href="https://nufuzalkhaleej.com/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a target="_blank" href="https://github.com/gabr18431/"
+                <a class="project-link" aria-label="Visit project: Nufuz Al-Khaleej" target="_blank" rel="noopener noreferrer" href="https://nufuzalkhaleej.com/"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: Nufuz Al-Khaleej" target="_blank" rel="noopener noreferrer" href="https://github.com/gabr18431/"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix react">
+          <div class="port-box mix react" tabindex="0">
             <div class="port-image">
-              <img src="images/Filmepire-dark.jpeg" alt="" />
+              <img loading="lazy" decoding="async" src="images/Filmepire-dark.jpeg" alt="Filmpire – Powered Movie Web Application preview" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">
-                Filmpire – Powered Movie Web Application
-              </h3>
-              <p class="port-desc">
-                that helps users discover movies within specific categories and
-                genres, view trailers for upcoming films, and access information
-                about the cast, synopsis, register and login authentication use
-                Material UI .
-              </p>
+              <h3 class="port-title">Filmpire</h3>
+              <p class="port-desc">A React movie discovery app with genre browsing, trailers, cast information, and authentication, styled with Material UI.</p>
               <span class="port-links">
-                <a target="_blank" href="https://filmepire-gbr.netlify.app/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a
-                  target="_blank"
+                <a class="project-link" aria-label="Visit project: Filmpire" target="_blank" rel="noopener noreferrer" href="https://filmepire-gbr.netlify.app/"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: Filmpire"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://github.com/gabr18431/filmpire_gbr"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix react">
+          <div class="port-box mix react" tabindex="0">
             <div class="port-image">
-              <img src="images/E-Commerce-dark.jpeg" alt="" />
+              <img loading="lazy" decoding="async" src="images/E-Commerce-dark.jpeg" alt="Powerful Full Stack E-Commerce Search and Filtering System with React preview" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">
-                Powerful Full Stack E-Commerce Search and Filtering System with
-                React
-              </h3>
-              <p class="port-desc">
-                modern design and animations, the ability to add and edit
-                products on the go all advanced cart, and checkout
-                functionalities, React functional components and their
-                reusability, the complete payment with payment so that cover
-                real payments.
-              </p>
+              <h3 class="port-title">Bazar E-Commerce</h3>
+              <p class="port-desc">A full-stack React store with product search, filtering, cart management, and checkout.</p>
               <span class="port-links">
-                <a target="_blank" href="https://bazar-gbr.netlify.app/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a
-                  target="_blank"
+                <a class="project-link" aria-label="Visit project: Bazar E-Commerce" target="_blank" rel="noopener noreferrer" href="https://bazar-gbr.netlify.app/"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: Bazar E-Commerce"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://github.com/gabr18431/complete_ecommerce_with_backend"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix react">
+          <div class="port-box mix react" tabindex="0">
             <div class="port-image">
-              <img src="images/fitnes-app.jpeg" alt="" />
+              <img loading="lazy" decoding="async" src="images/fitnes-app.jpeg" alt="Modern React Fitness Exercises App With APIs preview" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">
-                Modern React Fitness Exercises App With APIs
-              </h3>
-              <p class="port-desc">
-                functionality to choose exercise categories and specific muscle
-                groups, browse more than one thousand exercises with practical
-                examples, pagination, exercise details, pull related videos from
-                youtube, display similar exercises.
-              </p>
+              <h3 class="port-title">Fitness Exercises</h3>
+              <p class="port-desc">A React exercise explorer with muscle-group filters, detailed instructions, related videos, and API integration.</p>
               <span class="port-links">
-                <a
-                  target="_blank"
+                <a class="project-link" aria-label="Visit project: Fitness Exercises"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://fitness-exercises-app-gbr.netlify.app/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a
-                  target="_blank"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: Fitness Exercises"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://fitness-exercises-app-gbr.netlify.app/"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix react">
+          <div class="port-box mix react" tabindex="0">
             <div class="port-image">
-              <img src="images/booking.png" alt="" />
+              <img loading="lazy" decoding="async" src="images/booking.png" alt="React booking system design | React hotel reservation app preview" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">
-                React booking system design | React hotel reservation app
-              </h3>
-              <p class="port-desc">
-                Advanced React Best Practices such as folder and file structure,
-                Useing React hooks, React router, modern CSS, Enhance the user
-                experience with functionalities to search, sort, and filter
-                hotels, making it easy for users to find their perfect stay.
-                Display recently added hotels on the home page.
-              </p>
+              <h3 class="port-title">Hotel Booking Interface</h3>
+              <p class="port-desc">A React hotel reservation interface with search, sorting, filters, and responsive layouts.</p>
               <span class="port-links">
-                <a target="_blank" href="https://boking-gbr.netlify.app/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a
-                  target="_blank"
+                <a class="project-link" aria-label="Visit project: Hotel Booking Interface" target="_blank" rel="noopener noreferrer" href="https://boking-gbr.netlify.app/"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: Hotel Booking Interface"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://github.com/gabr18431/booking-app"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix js-pro">
+          <div class="port-box mix js-pro" tabindex="0">
             <div class="port-image">
-              <img src="images/project-img2.jpeg" alt="" />
+              <img loading="lazy" decoding="async" src="images/project-img2.jpeg" alt="E-Commerce with pure HTML & CSS & JS preview" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">E-Commerce with pure HTML & CSS & JS</h3>
-              <p class="port-desc">
-                All advanced cart functionalities, and Search on all products,
-                Full Responsive , Multipage Ecommerce Website Project, Modern
-                CSS, including flexbox and CSS Grid for layout, Modern CSS
-                techniques to create stunning designs and effects,
-              </p>
+              <h3 class="port-title">JavaScript E-Commerce</h3>
+              <p class="port-desc">A responsive, multi-page store with product search and shopping cart functionality, built with HTML, CSS, and JavaScript.</p>
               <span class="port-links">
-                <a
-                  target="_blank"
+                <a class="project-link" aria-label="Visit project: JavaScript E-Commerce"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://gabr18431.github.io/Ecommerce-Web-Site/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a
-                  target="_blank"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: JavaScript E-Commerce"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://github.com/gabr18431/Ecommerce-Web-Site"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix js-pro">
+          <div class="port-box mix js-pro" tabindex="0">
             <div class="port-image">
-              <img src="images/store.png" alt="" />
+              <img loading="lazy" decoding="async" src="images/store.png" alt="Store Website with pure HTML & CSS & JS preview" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">
-                Store Website with pure HTML & CSS & JS
-              </h3>
-              <p class="port-desc">
-                Useing common components and layout patterns for professional
-                website design and development , Advanced responsive design
-                using media queries, Modern CSS, including flexbox and CSS Grid
-                for layout. Modern CSS techniques to create stunning designs and
-                effects.
-              </p>
+              <h3 class="port-title">Responsive Storefront</h3>
+              <p class="port-desc">A responsive storefront built with HTML, CSS, and JavaScript, using reusable layouts, Flexbox, and CSS Grid.</p>
               <span class="port-links">
-                <a
-                  target="_blank"
+                <a class="project-link" aria-label="Visit project: Responsive Storefront"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://gabr18431.github.io/Store/index.html"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a target="_blank" href="https://github.com/gabr18431/Store"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: Responsive Storefront" target="_blank" rel="noopener noreferrer" href="https://github.com/gabr18431/Store"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix js-pro">
+          <div class="port-box mix js-pro" tabindex="0">
             <div class="port-image">
-              <img src="images/project-img3.jpeg" alt="" />
+              <img loading="lazy" decoding="async" src="images/project-img3.jpeg" alt="PRODUCT MANAGEMENT SYSTEM (CRUDS) preview" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">PRODUCT MANAGEMENT SYSTEM (CRUDS)</h3>
-              <p class="port-desc">
-                CRUDS System, Add a product Add any number of products with
-                click Reading and viewing the product Delete the product Delete
-                all products with a click Search for products by name and
-                classification Permanent save products in Local Storage Capable
-                of product tax and advertising expenses and find the final price
-                The data will not be added unless it is correct
-              </p>
+              <h3 class="port-title">Product Management System</h3>
+              <p class="port-desc">A JavaScript product manager with create, edit, delete, and search features, price calculations, validation, and local storage.</p>
               <span class="port-links">
-                <a
-                  target="_blank"
+                <a class="project-link" aria-label="Visit project: Product Management System"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://gabr18431.github.io/Full-products-management-system/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a
-                  target="_blank"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: Product Management System"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://github.com/gabr18431/Full-products-management-system"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
@@ -721,120 +567,100 @@
             </div>
           </div>
 
-          <div class="port-box mix html-css">
+          <div class="port-box mix html-css" tabindex="0">
             <div class="port-image">
-              <img src="images/tem1.png" alt="" />
+              <img loading="lazy" decoding="async" src="images/tem1.png" alt="template (1) transform and animations width Css preview" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">
-                template (1) transform and animations width Css
-              </h3>
-              <p class="port-desc">
-                Advanced responsive design using media queries, Modern CSS
-                techniques to create stunning designs and effects
-              </p>
+              <h3 class="port-title">CSS Animation Template</h3>
+              <p class="port-desc">A responsive website template exploring CSS transforms, animations, and interactive effects.</p>
               <span class="port-links">
-                <a
-                  target="_blank"
+                <a class="project-link" aria-label="Visit project: CSS Animation Template"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://gabr18431.github.io/transform-and-animation-Css/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a
-                  target="_blank"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: CSS Animation Template"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://github.com/gabr18431/transform-and-animation-Css"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix html-css">
+          <div class="port-box mix html-css" tabindex="0">
             <div class="port-image">
-              <img src="images/tem2.jpg" alt="" />
+              <img loading="lazy" decoding="async" src="images/tem2.jpg" alt="template (2) Beautiful User Interface preview" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">template (2) Beautiful User Interface</h3>
-              <p class="port-desc">
-                Modern CSS, including flexbox and CSS Grid for layout Advanced
-                responsive design using media queries
-              </p>
+              <h3 class="port-title">Modern Interface Template</h3>
+              <p class="port-desc">A responsive interface built with CSS Grid, Flexbox, and layouts that adapt to different screen sizes.</p>
               <span class="port-links">
-                <a
-                  target="_blank"
+                <a class="project-link" aria-label="Visit project: Modern Interface Template"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://gabr18431.github.io/Kasper_design/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a
-                  target="_blank"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: Modern Interface Template"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://github.com/gabr18431/Kasper_design"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix html-css">
+          <div class="port-box mix html-css" tabindex="0">
             <div class="port-image">
-              <img src="images/tem3.jpg" alt="" />
+              <img loading="lazy" decoding="async" src="images/tem3.jpg" alt="template (3) Responsive Website Using HTML & CSS preview" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">
-                template (3) Responsive Website Using HTML & CSS
-              </h3>
-              <p class="port-desc">
-                Useing common components and layout patterns for professional
-                website design and development Modern CSS, including flexbox and
-                CSS Grid for layout. - Modern CSS techniques to create stunning
-                designs and effects.
-              </p>
+              <h3 class="port-title">Responsive Website Template</h3>
+              <p class="port-desc">A website template built with HTML and CSS, reusable sections, and responsive layouts.</p>
               <span class="port-links">
-                <a
-                  target="_blank"
+                <a class="project-link" aria-label="Visit project: Responsive Website Template"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://gabr18431.github.io/Leon_design/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a
-                  target="_blank"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: Responsive Website Template"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://github.com/gabr18431/Leon_design"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix js-pro">
+          <div class="port-box mix js-pro" tabindex="0">
             <div class="port-image">
-              <img src="images/memory-game.png" alt="" />
+              <img loading="lazy" decoding="async" src="images/memory-game.png" alt="Memory Blocks Game with JS preview" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">Memory Blocks Game with JS</h3>
-              <p class="port-desc">Memory Blocks Game With Javascript.</p>
+              <h3 class="port-title">Memory Blocks</h3>
+              <p class="port-desc">A browser-based memory matching game built with JavaScript.</p>
               <span class="port-links">
-                <a
-                  target="_blank"
+                <a class="project-link" aria-label="Visit project: Memory Blocks"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://gabr18431.github.io/memory-game/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a
-                  target="_blank"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: Memory Blocks"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://github.com/gabr18431/memory-game"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
               </span>
             </div>
           </div>
-          <div class="port-box mix js-pro">
+          <div class="port-box mix js-pro" tabindex="0">
             <div class="port-image">
-              <img src="images/hang-game.png" alt="" />
+              <img loading="lazy" decoding="async" src="images/hang-game.png" alt="Hangman Game with JS preview" />
             </div>
             <div class="port-content">
-              <h3 class="port-title">Hangman Game with JS</h3>
-              <p class="port-desc">Hangman Game with JavaScript.</p>
+              <h3 class="port-title">Hangman</h3>
+              <p class="port-desc">A word guessing game built with JavaScript.</p>
               <span class="port-links">
-                <a
-                  target="_blank"
+                <a class="project-link" aria-label="Visit project: Hangman"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://gabr18431.github.io/Hangman-Game/"
-                  ><i class="bx bx-link bx-tada"></i
-                ></a>
-                <a
-                  target="_blank"
+                  ><i class="bx bx-link" aria-hidden="true"></i></a>
+                <a aria-label="View GitHub: Hangman"
+                  target="_blank" rel="noopener noreferrer"
                   href="https://github.com/gabr18431/Hangman-Game"
                   ><i class="bx bxl-github bx-tada"></i
                 ></a>
@@ -848,32 +674,32 @@
     <!-- contact section design -->
     <section id="contact" class="contact">
       <div class="main-text scroll-scale">
-        <span>ask me questions </span>
-        <h2>Contact Me!</h2>
+        <span>Have a project in mind?</span>
+        <h2>Let’s Build Something</h2>
       </div>
-      <form action="#" class="scroll-bottom">
-        <input type="text" placeholder="Your Name" />
-        <input type="text" placeholder="Your Email" />
-        <input type="text" placeholder="Phone Number" />
-        <textarea
-          name=""
-          id=""
-          cols="30"
-          rows="10"
-          placeholder="Your Massage"
-        ></textarea>
-        <div class="btn-box formBtn">
-          <button type="submit" class="btn">send massage</button>
-        </div>
+      <form id="contact-form" action="mailto:gabr18341@gmail.com" method="get" class="scroll-bottom">
+        <p class="contact-note">Tell me about your project. This form opens a draft in your email app.</p>
+        <label for="contact-name">Your name</label>
+        <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required maxlength="100" />
+        <label for="contact-email">Email address</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" />
+        <label for="contact-phone">Phone number <span>(optional)</span></label>
+        <input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="+966" maxlength="30" />
+        <label for="contact-message">Your message</label>
+        <textarea id="contact-message" name="message" rows="5" placeholder="What would you like to build?" required maxlength="2000"></textarea>
+        <div class="btn-box formBtn"><button type="submit" class="btn">Open email draft</button></div>
+        <p class="contact-note">Or email <a href="mailto:gabr18341@gmail.com">gabr18341@gmail.com</a> directly.</p>
       </form>
     </section>
+
+    </main>
 
     <!-- footer design -->
     <footer>
       <p class="scroll-scale">
-        Copyright &copy; 2023 by GaBeR || All Right Reserved.
+        &copy; <span id="copyright-year">2026</span> Gaber Ahmed. All rights reserved.
       </p>
-      <a href="#home" class="scroll-scale"
+      <a href="#home" class="scroll-scale" aria-label="Back to top"
         ><i class="bx bx-up-arrow-alt"></i
       ></a>
     </footer>
