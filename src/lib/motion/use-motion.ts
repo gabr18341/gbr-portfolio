@@ -39,6 +39,8 @@ function flush() {
     flushTimer = window.setTimeout(flush, 0);
   } else {
     ScrollTrigger.refresh();
+    // Every queued setup has run and layout is final (pins included). Tests wait on it.
+    document.documentElement.setAttribute("data-motion-ready", "");
     // Sections can hydrate in more than one pass: keep queueing until the page has
     // loaded, so a late pass is sliced too.
     if (document.readyState === "complete") initialLoad = false;

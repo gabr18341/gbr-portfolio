@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { waitForMotion } from "./helpers";
 import AxeBuilder from "@axe-core/playwright";
 
 const SECTION_IDS = ["home", "approach", "prsso-case-study", "portfolio", "skills", "contact"];
@@ -15,6 +16,7 @@ function collectConsole(page: Page) {
 async function open(page: Page) {
   await page.goto("/en");
   await page.evaluate(() => document.fonts.ready);
+  await waitForMotion(page);
 }
 
 test("root redirects to the default locale", async ({ page }) => {

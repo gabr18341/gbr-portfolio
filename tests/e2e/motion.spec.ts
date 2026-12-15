@@ -3,12 +3,14 @@
  * typed role, reading progress. Every check has a reduced-motion counterpart.
  */
 import { test, expect, type Browser, type Page } from "@playwright/test";
+import { waitForMotion } from "./helpers";
 
 const isReduced = (name: string) => name === "reduced-motion";
 
 async function open(page: Page) {
   await page.goto("/en");
   await page.evaluate(() => document.fonts.ready);
+  await waitForMotion(page);
 }
 
 test("section headings split into masked lines, keep their accessible name, or stay plain when reduced", async ({

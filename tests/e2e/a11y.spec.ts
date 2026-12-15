@@ -5,6 +5,7 @@
  * (2.5.8) for every control on both pages.
  */
 import { test, expect, type Page } from "@playwright/test";
+import { waitForMotion } from "./helpers";
 
 const PAGES = ["/en", "/en/work/prsso-erp"];
 // Safari on macOS moves focus only between form controls on Tab; Option+Tab reaches links too.
@@ -14,7 +15,7 @@ async function settle(page: Page, path: string) {
   await page.goto(path);
   await page.evaluate(() => document.fonts.ready);
   // GSAP arrives after hydration and the setups run in slices: wait for the pin.
-  await page.waitForTimeout(1200);
+  await waitForMotion(page);
 }
 
 for (const path of PAGES) {

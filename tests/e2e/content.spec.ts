@@ -2,6 +2,7 @@
  * Content parity with the legacy site (ported from legacy/tests/portfolio.test.cjs).
  */
 import { test, expect, type Page } from "@playwright/test";
+import { waitForMotion } from "./helpers";
 
 const SELECTED = ["Mizan ERP", "PRSSO ERP", "PRSSO.com", "Saudi Flavor House", "TRP.sa"];
 const PRIVATE = ["Mizan ERP", "DRA.sa", "TRP.sa", "DRA Events", "Qoon Express", "Dragon App"];
@@ -9,6 +10,7 @@ const PRIVATE = ["Mizan ERP", "DRA.sa", "TRP.sa", "DRA Events", "Qoon Express", 
 async function open(page: Page) {
   await page.goto("/en");
   await page.evaluate(() => document.fonts.ready);
+  await waitForMotion(page);
 }
 
 const isMobile = (name: string) => /mobile|small/.test(name);

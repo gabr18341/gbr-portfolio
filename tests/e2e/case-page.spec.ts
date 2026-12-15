@@ -4,6 +4,7 @@
  * View Transitions API exists, and navigation works the same without it or without JS.
  */
 import { test, expect, type Page } from "@playwright/test";
+import { waitForMotion } from "./helpers";
 import AxeBuilder from "@axe-core/playwright";
 
 const CASE = "/en/work/prsso-erp";
@@ -28,6 +29,7 @@ test("the case page only states what the home case study already states", async 
   await page.goto("/en");
   const home = (await page.locator("#prsso-case-study").innerText()).replace(/\s+/g, " ");
   await page.goto(CASE);
+  await waitForMotion(page);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("PRSSO ERP");
   await expect(page.locator("[data-case-hero] figcaption")).toHaveText(/Concept preview/i);
   const texts = await page
@@ -41,6 +43,7 @@ test("the case page only states what the home case study already states", async 
 
 test("case page metadata, sitemap entry and no-overflow layout", async ({ page, request }) => {
   await page.goto(CASE);
+  await waitForMotion(page);
   await expect(page).toHaveTitle("PRSSO ERP case study | Gaber Ahmed");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/en\/work\/prsso-erp$/);
   const sitemap = await (await request.get("/sitemap.xml")).text();
@@ -56,6 +59,7 @@ test("case page metadata, sitemap entry and no-overflow layout", async ({ page, 
 
 test("header links on the case page lead back to the home sections", async ({ page }) => {
   await page.goto(CASE);
+  await waitForMotion(page);
   const nav = page.getByRole("navigation", { name: "Main navigation" });
   await expect(nav.locator("a").first()).toHaveAttribute("href", "/en#approach");
   await expect(page.getByRole("link", { name: "Gaber Ahmed home" })).toHaveAttribute("href", "/en#home");
@@ -131,6 +135,7 @@ test("without the View Transitions API the same links simply navigate", async ({
 
 test("next project grows into place without sideways movement, and links out", async ({ page }, info) => {
   await page.goto(CASE);
+  await waitForMotion(page);
   const next = page.locator("[data-next-project]");
   await expect(next).toHaveAttribute("data-next-project", "prsso-com");
   await expect(next.getByRole("heading", { name: "PRSSO.com" })).toBeVisible();
@@ -155,6 +160,7 @@ test("next project grows into place without sideways movement, and links out", a
 
 test("case page: no critical or serious axe violations", async ({ page }) => {
   await page.goto(CASE);
+  await waitForMotion(page);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1200);
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();

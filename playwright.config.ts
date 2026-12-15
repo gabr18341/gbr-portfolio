@@ -16,6 +16,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   // 1 retry: the system Chrome occasionally fails to launch (dyld error while a Chrome update is pending).
   retries: 1,
+  // Shared CI runners are several times slower than a laptop: give assertions room.
+  expect: { timeout: process.env.CI ? 10_000 : 5_000 },
+  timeout: process.env.CI ? 60_000 : 30_000,
   reporter: process.env.CI ? "github" : "list",
   use: {
     baseURL,

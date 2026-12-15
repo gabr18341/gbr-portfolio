@@ -3,6 +3,7 @@
  * Each motion has its reduced-motion, touch and no-JS counterpart.
  */
 import { test, expect, type Page } from "@playwright/test";
+import { waitForMotion } from "./helpers";
 
 const isReduced = (name: string) => name === "reduced-motion";
 const width = (page: Page) => page.viewportSize()?.width ?? 1440;
@@ -10,6 +11,7 @@ const width = (page: Page) => page.viewportSize()?.width ?? 1440;
 async function open(page: Page) {
   await page.goto("/en");
   await page.evaluate(() => document.fonts.ready);
+  await waitForMotion(page);
 }
 
 /** Scroll in steps so scrubbed timelines and once-triggers see every position. */
