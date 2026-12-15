@@ -7,7 +7,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { waitForMotion } from "./helpers";
 
-const PAGES = ["/en", "/en/work/prsso-erp"];
+const PAGES = ["/en", "/en/work/prsso-erp", "/ar", "/ar/work/prsso-erp"];
 // Safari on macOS moves focus only between form controls on Tab; Option+Tab reaches links too.
 const tabKey = (browserName: string) => (browserName === "webkit" ? "Alt+Tab" : "Tab");
 

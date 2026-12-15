@@ -9,6 +9,7 @@
  * - Server-renders the first role in full, so there is no layout shift.
  */
 import { useEffect, useRef, useState } from "react";
+import { useUI } from "@/i18n/client-text";
 import { useReducedMotion } from "@/lib/motion/motion-prefs";
 
 const TYPE_MS = 45;
@@ -18,6 +19,7 @@ const START_DELAY_MS = 1600; // after the hero entrance settles
 
 export function TypedRole({ roles }: { roles: readonly string[] }) {
   const reduced = useReducedMotion();
+  const t = useUI();
   const [text, setText] = useState(roles[0]);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -83,8 +85,8 @@ export function TypedRole({ roles }: { roles: readonly string[] }) {
         data-testid="typed-toggle"
         className="ms-auto inline-flex min-h-6 min-w-6 items-center rounded-[4px] border border-ink-800 px-2 text-[0.6875rem] uppercase tracking-[0.14em] text-fg-muted transition-colors duration-[var(--duration-hover)] hover:border-ink-700 hover:text-fg"
       >
-        {paused ? "Play" : "Pause"}
-        <span className="sr-only"> role animation</span>
+        {paused ? t("play") : t("pause")}
+        <span className="sr-only">{t("roleAnimation")}</span>
       </button>
     </div>
   );

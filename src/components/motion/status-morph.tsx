@@ -113,14 +113,17 @@ export function StatusMorph({
     });
   }, [value, reduced, align, cells]);
 
+  const arabic = ARABIC.test(value);
   return (
     <span className={`status-morph ${className}`} style={{ "--cells": cells } as React.CSSProperties}>
       <span className="sr-only">{value}</span>
-      <span aria-hidden="true" dir="ltr" className="status-morph-track" style={{ textAlign: align }}>
+      <span aria-hidden="true" dir={arabic ? "rtl" : "ltr"} className="status-morph-track" style={{ textAlign: align }}>
         <span ref={live} className="status-morph-live">
-          {[...value].map((ch, i) => (
-            <span key={`${i}-${ch}`}>{ch}</span>
-          ))}
+          {arabic ? (
+            <span>{value}</span>
+          ) : (
+            [...value].map((ch, i) => <span key={`${i}-${ch}`}>{ch}</span>)
+          )}
         </span>
         <span ref={ghost} className="status-morph-ghosts" />
       </span>

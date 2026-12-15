@@ -27,11 +27,11 @@ async function scrollThrough(page: Page, to: number) {
 const topOf = (page: Page, selector: string) =>
   page.locator(selector).first().evaluate((el) => el.getBoundingClientRect().top + scrollY);
 
-test("case-study frame grows while its Concept preview caption stays readable", async ({ page }, info) => {
+test("case-study frame grows while its sample-data caption stays readable", async ({ page }, info) => {
   await open(page);
   const figure = page.locator("[data-case-image]");
   const caption = figure.locator("figcaption");
-  await expect(caption).toHaveText(/Concept preview/i);
+  await expect(caption).toHaveText(/sample data/i);
   const start = (await topOf(page, "[data-expand-frame]")) - (await page.evaluate(() => innerHeight));
   for (let i = 0; i <= 6; i++) {
     await scrollThrough(page, start + i * 120);
@@ -99,7 +99,7 @@ test("review gate: the record waits In review, then passes as Reviewed", async (
   await expect(gate).toHaveAttribute("data-open", "");
 });
 
-test("selected-work screenshots use next/image with sizes, and the Concept preview label is never clipped", async ({ page }) => {
+test("selected-work screenshots use next/image with sizes, and the PRSSO ERP frame label is never clipped", async ({ page }) => {
   await open(page);
   const imgs = page.locator("#selected-projects img");
   expect(await imgs.count()).toBeGreaterThanOrEqual(5);
@@ -110,7 +110,7 @@ test("selected-work screenshots use next/image with sizes, and the Concept previ
   const label = page.locator('[data-project="prsso-erp"] [data-frame] figcaption');
   await label.scrollIntoViewIfNeeded();
   await page.waitForTimeout(300); // mid-reveal
-  await expect(label).toHaveText(/Concept preview/);
+  await expect(label).toHaveText("PRSSO ERP");
   await expect(label).toBeVisible();
   expect(await label.evaluate((el) => getComputedStyle(el).clipPath)).toBe("none");
 });
@@ -224,7 +224,7 @@ test.describe("without JavaScript", () => {
 
   test("the case study, gate, filters and contact record read in their final state", async ({ page }) => {
     await page.goto("/en");
-    await expect(page.locator("[data-case-image] figcaption")).toHaveText(/Concept preview/);
+    await expect(page.locator("[data-case-image] figcaption")).toHaveText(/sample data/i);
     await expect(page.locator("[data-stack-card]")).toHaveCount(4);
     expect(await page.locator("[data-stack-card]").first().evaluate((el) => getComputedStyle(el).position)).not.toBe("sticky");
     await expect(page.locator("[data-review-gate]")).toHaveAttribute("data-open", "");

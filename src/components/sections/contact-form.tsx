@@ -5,8 +5,8 @@
  * claims delivery. Native validation (required, type=email) runs first.
  */
 import type { FormEvent } from "react";
-import { contact } from "@/content/en/contact";
-import { profile } from "@/content/en/profile";
+import { useUI } from "@/i18n/client-text";
+import type { Content } from "@/content";
 import { Magnetic } from "@/components/motion/magnetic";
 import { RecordToken } from "@/components/motion/record-token";
 
@@ -14,8 +14,9 @@ const fieldBase =
   "w-full rounded-xl border border-ink-800 bg-ink-950 px-4 py-3 text-fg placeholder:text-fg-muted/60 transition-colors duration-[var(--duration-hover)] hover:border-ink-700 focus:border-signal focus:outline-none";
 const field = `mt-2 ${fieldBase}`;
 
-export function ContactForm() {
-  const f = contact.form;
+/** Text and address come from the server parent, so only this page's language ships. */
+export function ContactForm({ form: f, email }: { form: Content["contact"]["form"]; email: string }) {
+  const t = useUI();
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -23,9 +24,9 @@ export function ContactForm() {
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     const name = String(data.get("name")).trim();
-    const subject = `${data.get("topic")}: portfolio enquiry from ${name}`;
-    const body = `${String(data.get("message")).trim()}\n\nName: ${name}\nEmail: ${String(data.get("email")).trim()}`;
-    const href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const subject = t("mailSubject", { topic: String(data.get("topic")), name });
+    const body = `${String(data.get("message")).trim()}\n\n${t("mailName")}: ${name}\n${t("mailEmail")}: ${String(data.get("email")).trim()}`;
+    const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     form.dataset.draft = href; // inspectable hook for tests
     // Tests set data-dry-run so the browser never hands the mailto: link to the OS mail app.
     if (!("dryRun" in form.dataset)) window.location.href = href;
@@ -34,7 +35,7 @@ export function ContactForm() {
   return (
     <form
       id="contact-form"
-      action={`mailto:${profile.email}`}
+      action={`mailto:${email}`}
       method="post"
       encType="text/plain"
       onSubmit={onSubmit}
@@ -46,7 +47,7 @@ export function ContactForm() {
         className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-800 bg-ink-900/60 px-6 py-3 md:px-8"
       >
         <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-fg-muted">
-          Next step
+          {t("nextStep")}
         </span>
         <RecordToken status="Ready to discuss" />
       </div>
@@ -113,7 +114,7 @@ export function ContactForm() {
             type="submit"
             className="inline-flex min-h-11 items-center gap-2 rounded-pill bg-signal px-6 font-medium text-ink-950 transition-colors duration-[var(--duration-hover)] hover:bg-signal-text"
           >
-            {f.submit} <span aria-hidden="true">↗</span>
+            {f.submit} <span aria-hidden="true" className="inline-block rtl:-scale-x-100">↗</span>
           </button>
         </Magnetic>
       </div>

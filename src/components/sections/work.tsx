@@ -1,4 +1,4 @@
-import { work } from "@/content/en/projects";
+import { useContent } from "@/content/use-content";
 import { FlowSegment } from "@/components/motion/flow-segment";
 import { RecordStation } from "@/components/motion/record-station";
 import { SectionHeading } from "@/components/ui/primitives";
@@ -6,6 +6,7 @@ import { SelectedWork } from "./selected-work";
 import { Archive } from "./archive";
 
 export function Work() {
+  const { work, selectedProjects, categoryLabels, linkLabels } = useContent();
   return (
     <section
       id="portfolio"
@@ -22,7 +23,12 @@ export function Work() {
           title={work.title}
           note={work.note}
         />
-        <SelectedWork />
+        <SelectedWork
+          selectedProjects={selectedProjects}
+          filters={work.filters}
+          categoryLabels={categoryLabels}
+          linkLabels={linkLabels}
+        />
         <Archive />
       </div>
     </section>

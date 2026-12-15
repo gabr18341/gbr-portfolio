@@ -1,11 +1,11 @@
 import { defineRouting } from "next-intl/routing";
 
 /**
- * English only for launch. Arabic ("ar", RTL) is added in phase 9 by
- * appending it here and adding messages/ar.json + src/content/ar.
+ * English and Arabic (phase 9). "/" goes to the visitor's language (Accept-Language,
+ * then the NEXT_LOCALE cookie set when they switch); anything else gets English.
  */
 export const routing = defineRouting({
-  locales: ["en"],
+  locales: ["en", "ar"],
   defaultLocale: "en",
   localePrefix: "always",
 });

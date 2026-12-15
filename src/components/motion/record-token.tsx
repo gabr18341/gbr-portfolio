@@ -5,7 +5,8 @@
  * Its status label morphs (StatusMorph) and keeps a fixed width.
  */
 import { forwardRef, type CSSProperties } from "react";
-import { RECORD_ID, STATUS_CELLS } from "@/lib/motion/record";
+import { useClientLocale as useLocale } from "@/i18n/client-text";
+import { RECORD_ID, statusCells, statusLabel } from "@/lib/motion/record";
 import { StatusMorph } from "./status-morph";
 
 type Props = {
@@ -20,6 +21,7 @@ export const RecordToken = forwardRef<HTMLSpanElement, Props>(function RecordTok
   { status, className = "", style, decorative = false },
   ref,
 ) {
+  const locale = useLocale();
   return (
     <span
       ref={ref}
@@ -30,7 +32,7 @@ export const RecordToken = forwardRef<HTMLSpanElement, Props>(function RecordTok
     >
       <span className="text-fg-muted">{RECORD_ID}</span>
       <span aria-hidden="true" className="h-3 w-px bg-ink-700" />
-      <StatusMorph value={status} cells={STATUS_CELLS} className="text-signal-text" />
+      <StatusMorph value={statusLabel(status, locale)} cells={statusCells(locale)} className="text-signal-text" />
     </span>
   );
 });

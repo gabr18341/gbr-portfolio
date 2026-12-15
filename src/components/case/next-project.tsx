@@ -13,11 +13,26 @@ import { useMotion } from "@/lib/motion/use-motion";
 import { scrub } from "@/lib/motion/tokens";
 import Link from "next/link";
 import { ArrowLink } from "@/components/ui/primitives";
-import { categoryLabels, linkLabels, projectHref, type Project } from "@/content/en/projects";
+import { useClientLocale as useLocale } from "@/i18n/client-text";
+import { projectHref, type Project } from "@/content/en/projects";
 import { NAV_BACK } from "@/components/motion/shared-frame";
 
-export function NextProject({ project, label, allWork }: { project: Project; label: string; allWork: string }) {
+export function NextProject({
+  project,
+  label,
+  allWork,
+  category,
+  action,
+}: {
+  project: Project;
+  label: string;
+  allWork: string;
+  /** This locale's words, passed from the page so no content map ships to the browser. */
+  category: string;
+  action: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
+  const locale = useLocale();
 
   useMotion(ref, ({ reduce, isDesktop }) => {
     const frame = ref.current?.querySelector("[data-next-frame]");
@@ -33,14 +48,13 @@ export function NextProject({ project, label, allWork }: { project: Project; lab
     );
   });
 
-  const action = linkLabels[project.link.kind];
   return (
     <section aria-labelledby="next-project" className="border-t border-ink-800 px-5 py-24 md:px-8 md:py-32">
       <div ref={ref} data-next-project={project.slug} className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted">
-              {label} <span className="ms-2 text-signal-text">{categoryLabels[project.category]}</span>
+              {label} <span className="ms-2 text-signal-text">{category}</span>
             </p>
             <h2 id="next-project" className="mt-4 text-4xl font-semibold tracking-tight md:text-6xl">
               {project.title}
@@ -51,7 +65,7 @@ export function NextProject({ project, label, allWork }: { project: Project; lab
               {action}
             </ArrowLink>
             <Link
-              href="/en#portfolio"
+              href={`/${locale}#portfolio`}
               transitionTypes={[NAV_BACK]}
               className="inline-flex min-h-11 items-center text-sm text-fg-muted transition-colors duration-[var(--duration-hover)] hover:text-fg"
             >

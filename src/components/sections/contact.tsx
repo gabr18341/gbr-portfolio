@@ -1,7 +1,8 @@
-import { contact } from "@/content/en/contact";
+import { useLocale, useTranslations } from "next-intl";
+import { useContent } from "@/content/use-content";
+import { statusLabel } from "@/lib/motion/status-labels";
 import { FlowSegment } from "@/components/motion/flow-segment";
 import { RecordStation } from "@/components/motion/record-station";
-import { profile } from "@/content/en/profile";
 import {
   ArrowLink,
   SectionHeading,
@@ -11,6 +12,9 @@ import { ContactForm } from "./contact-form";
 import { Reveal } from "@/components/motion/reveal";
 
 export function Contact() {
+  const { contact, profile } = useContent();
+  const locale = useLocale();
+  const t = useTranslations("UI");
   return (
     <section
       id="contact"
@@ -29,7 +33,7 @@ export function Contact() {
           />
           <Reveal y={20} delay={0.15}>
             <div className="mt-6">
-              <StatusBadge active>{contact.status}</StatusBadge>
+              <StatusBadge active>{statusLabel(contact.status, locale)}</StatusBadge>
             </div>
             <p className="mt-8 max-w-lg text-lg leading-relaxed text-fg-muted">
               {contact.body}
@@ -38,17 +42,17 @@ export function Contact() {
               href={`mailto:${profile.email}`}
               className="mt-8 inline-flex min-h-11 items-center gap-2 break-all text-2xl font-semibold tracking-tight hover:text-signal-text md:text-3xl"
             >
-              {profile.email} <span aria-hidden="true">↗</span>
+              {profile.email} <span aria-hidden="true" className="inline-block rtl:-scale-x-100">↗</span>
             </a>
             <div className="mt-6 flex flex-wrap gap-x-6">
               <ArrowLink href={profile.linkedin}>LinkedIn</ArrowLink>
               <ArrowLink href={profile.github}>GitHub</ArrowLink>
-              <ArrowLink href={profile.phone.href}>Phone</ArrowLink>
+              <ArrowLink href={profile.phone.href}>{t("phone")}</ArrowLink>
             </div>
           </Reveal>
         </div>
         <Reveal delay={0.1}>
-          <ContactForm />
+          <ContactForm form={contact.form} email={profile.email} />
         </Reveal>
       </div>
     </section>

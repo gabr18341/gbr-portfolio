@@ -78,10 +78,11 @@ export function SectionHeading({
 
 export function TechList({
   items,
-  label = "Technologies",
+  label,
 }: {
   items: readonly string[];
-  label?: string;
+  /** "Technologies" in the page's language (shared by server and client callers). */
+  label: string;
 }) {
   return (
     <ul aria-label={label} className="flex flex-wrap gap-2">
@@ -173,13 +174,13 @@ export function ArrowLink({
 }
 
 /** Noninteractive label for owner-confirmed private repositories. */
-export function PrivateSourceNote() {
+export function PrivateSourceNote({ label }: { label: string }) {
   return (
     <span
       data-source-note=""
       className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-fg-muted"
     >
-      Private source code
+      {label}
     </span>
   );
 }

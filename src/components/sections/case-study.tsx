@@ -4,7 +4,9 @@ import { RecordStation } from "@/components/motion/record-station";
 import { ExpandFrame } from "@/components/motion/expand-frame";
 import { CardStack } from "@/components/motion/card-stack";
 import { ReviewGate } from "@/components/motion/review-gate";
-import { caseStudy } from "@/content/en/case-study";
+import { useLocale, useTranslations } from "next-intl";
+import { useContent } from "@/content/use-content";
+import { statusLabel } from "@/lib/motion/status-labels";
 import { ArrowLink, SectionHeading, StatusBadge, TechList } from "@/components/ui/primitives";
 import { NAV_FORWARD } from "@/components/motion/shared-frame";
 import { Icon } from "@/components/icons/icons";
@@ -55,9 +57,13 @@ function StackCard({
 /**
  * PRSSO ERP case study (phase 6): the image frame grows to full width, then four cards
  * stack (lead, product, contribution, outcome) and the record passes the review gate.
- * The image's own "Concept preview" label stays visible throughout (scale, never clip).
+ * The image's own sample-data caption label stays visible throughout (scale, never clip).
  */
 export function CaseStudy() {
+  const { caseStudy } = useContent();
+  const locale = useLocale();
+  const t = useTranslations("UI");
+  const c = useTranslations("CasePage");
   const { lead, image, product, contribution, outcome } = caseStudy;
   return (
     <section
@@ -92,14 +98,14 @@ export function CaseStudy() {
         </ExpandFrame>
 
         <CardStack className="mt-20 space-y-6">
-          <StackCard index={0} eyebrow="The challenge" title={lead.title.join(" ")}>
+          <StackCard index={0} eyebrow={t("challenge")} title={lead.title.join(" ")}>
             {lead.paragraphs.map((p) => (
               <p key={p} className="mb-5 leading-relaxed text-fg-muted last:mb-0">
                 {p}
               </p>
             ))}
             <div className="mt-6">
-              <TechList items={lead.tags} />
+              <TechList items={lead.tags} label={t("technologies")} />
             </div>
           </StackCard>
 
@@ -123,18 +129,18 @@ export function CaseStudy() {
             gate
             eyebrow={outcome.eyebrow}
             title={outcome.title}
-            aside={<StatusBadge active>{outcome.status}</StatusBadge>}
+            aside={<StatusBadge active>{statusLabel(outcome.status, locale)}</StatusBadge>}
           >
             <RecordStation status="Reviewed" />
             <p className="leading-relaxed text-fg-muted">{outcome.body}</p>
             <p className="mt-5 text-sm text-fg">{outcome.muted}</p>
-            <ReviewGate label="Review gate" />
+            <ReviewGate label={c("reviewGate")} />
           </StackCard>
         </CardStack>
 
         <div className="mt-12">
-          <ArrowLink href="/en/work/prsso-erp" transitionTypes={[NAV_FORWARD]}>
-            Open the case study page
+          <ArrowLink href={`/${locale}/work/prsso-erp`} transitionTypes={[NAV_FORWARD]}>
+            {t("openCase")}
           </ArrowLink>
         </div>
       </div>

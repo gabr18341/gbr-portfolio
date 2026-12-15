@@ -24,3 +24,7 @@ Removed on 2026-12-14 at the owner's request: Nufuz Al-Khaleej (no longer listed
 Mizan ERP's repository was confirmed private by the owner on 2026-12-14: the card shows the noninteractive "Private source code" label and no source link.
 
 TRP.sa (2026-12-14): the live site now presents ERP services (Odoo, ERPNext); the owner first kept the legacy description. On 2026-12-15 the owner asked for the description to match the live site, so the card now describes the IT services company website. Its category stays "Web Applications" (it is the only selected project there; moving it would remove that filter).
+
+## Arabic version (phase 9, 2026-12-15)
+
+`src/content/ar/` is a translation of `src/content/en/`, drafted by Claude at the owner's request and awaiting the owner's review. It adds no claim: every sentence maps to the English sentence for the same project or section, under the same wording boundary above. Brand, product and technology names keep their own spelling; Saudi Flavor House is written "سعودي فليفر هاوس", the company's own Arabic name on saudi-flavor.sa. The literal "Private source code" label reads "الشيفرة المصدرية خاصة". The PRSSO ERP image caption reads "بيانات توضيحية" (Illustrative sample data); the "Concept preview" wording was removed in both languages at the owner's request on 2026-12-15.

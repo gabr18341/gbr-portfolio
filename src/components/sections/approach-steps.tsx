@@ -14,7 +14,8 @@ import { gsap, ScrollTrigger } from "@/lib/motion/gsap";
 import { useMotion } from "@/lib/motion/use-motion";
 import { dirSign } from "@/lib/motion/dir";
 import { ease, scrub } from "@/lib/motion/tokens";
-import { setRecordStatus, type RecordStatus } from "@/lib/motion/record";
+import { useClientLocale as useLocale } from "@/i18n/client-text";
+import { setRecordStatus, statusLabel, type RecordStatus } from "@/lib/motion/record";
 import { Icon, type IconName } from "@/components/icons/icons";
 import { RecordToken } from "@/components/motion/record-token";
 import { batchReveal } from "@/components/motion/reveal-batch";
@@ -52,6 +53,7 @@ function realignHashTarget(section: HTMLElement, once: { current: boolean }) {
 }
 
 export function ApproachSteps({ steps }: { steps: readonly Step[] }) {
+  const locale = useLocale();
   const root = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<RecordStatus>("Request");
   const realigned = useRef(false);
@@ -190,7 +192,7 @@ export function ApproachSteps({ steps }: { steps: readonly Step[] }) {
                 data-status=""
                 className="inline-flex items-center rounded-[4px] border border-ink-800 px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-fg-muted transition-colors duration-[var(--duration-hover)] group-data-on:border-signal/60 group-data-on:bg-signal-soft group-data-on:text-signal-text"
               >
-                {step.status}
+                {statusLabel(step.status, locale)}
               </span>
             </div>
             <Icon name={step.icon} className="mt-10 size-9 text-fg-muted transition-colors duration-[var(--duration-hover)] group-data-on:text-fg" />

@@ -2,7 +2,7 @@
 
 /**
  * The case-study image frame grows to full width as it enters (phase 6.1).
- * Scale, never clip: the image's own "Concept preview" / sample-data labels and the
+ * Scale, never clip: the image's own sample-data labels and the
  * caption below it stay fully visible through the whole movement.
  * Phones and reduced motion: the frame simply sits at its final size.
  */

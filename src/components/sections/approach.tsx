@@ -1,10 +1,11 @@
-import { approach } from "@/content/en/approach";
+import { useContent } from "@/content/use-content";
 import { ArrowLink, SectionHeading } from "@/components/ui/primitives";
 import { FlowSegment } from "@/components/motion/flow-segment";
 import { ApproachSteps } from "./approach-steps";
 
 /** "How I work" — the single pinned scene (desktop); see ApproachSteps. */
 export function Approach() {
+  const { approach } = useContent();
   return (
     <section
       id="approach"

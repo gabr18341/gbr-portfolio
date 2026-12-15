@@ -28,13 +28,14 @@ npm run test:e2e       # Playwright (installed Chrome), 320–1440px, touch, red
 
 ## Structure
 
-- `src/app/[locale]/`: routes. Only `en` for now; Arabic is added in phase 9.
+- `src/app/[locale]/`: routes for `en` and `ar` (right-to-left). `/` redirects by the browser's language; the header's language link switches the same page.
 - `src/i18n/`: next-intl routing, request config (locale from `next/root-params`) and navigation.
 - `src/proxy.ts`: locale redirect (Next 16's renamed middleware).
 - `src/lib/motion/`: GSAP registration, motion tokens, `useMotion` (scoped, responsive, reduced-motion aware) and direction helpers.
 - `src/providers/smooth-scroll.tsx`: a single root Lenis instance driven by the GSAP ticker. It is not mounted when motion is reduced.
 - `src/components/`: layout, motion primitives and (later) sections.
-- `src/content/en/`: evidence-backed content (see `docs/content-evidence.md`).
+- `src/content/en/`, `src/content/ar/`: evidence-backed content (see `docs/content-evidence.md`). `src/content/types.ts` makes the Arabic files match the English shape, keeping ids, statuses, links and slugs fixed; components read the current language through `useContent()`.
+- `src/lib/motion/status-labels.ts`: the record's statuses and their Arabic words.
 - `messages/`: UI strings.
 - `tests/e2e/`: Playwright suite.
 

@@ -1,3 +1,6 @@
+import { useLocale, useTranslations } from "next-intl";
+import { localeDir } from "@/i18n/routing";
+import { statusLabel } from "@/lib/motion/status-labels";
 import { IconPaths, type IconName } from "@/components/icons/icons";
 import { DiagramMotion } from "@/components/motion/diagram-motion";
 
@@ -54,7 +57,19 @@ function edgePath(layout: Layout, a: string, b: string) {
   return `M ${px} ${py} C ${mx} ${py}, ${mx} ${qy}, ${qx} ${qy}`;
 }
 
+const nodeKey = {
+  request: "nodeRequest",
+  workflow: "nodeWorkflow",
+  data: "nodeData",
+  interface: "nodeInterface",
+  review: "nodeReview",
+} as const;
+
 function Diagram({ variant, className }: { variant: "full"; className: string }) {
+  const t = useTranslations("UI");
+  const locale = useLocale();
+  // In RTL the text runs from its x leftwards, so the icon sits at the inline start (right).
+  const rtl = localeDir(locale) === "rtl";
   const layout = layouts[variant];
   const titleId = `system-diagram-title-${variant}`;
   return (
@@ -65,9 +80,7 @@ function Diagram({ variant, className }: { variant: "full"; className: string })
       data-diagram={variant}
       className={`h-auto w-full overflow-visible ${className}`}
     >
-      <title id={titleId}>
-        A request flowing through workflow, data, interface and review
-      </title>
+      <title id={titleId}>{t("diagramTitle")}</title>
 
       <g fill="none" strokeWidth="1.5" strokeLinecap="round">
         {layout.dashed && (
@@ -102,19 +115,19 @@ function Diagram({ variant, className }: { variant: "full"; className: string })
             />
             <IconPaths
               name={n.id}
-              transform={`translate(12 ${(H - 18) / 2}) scale(0.75)`}
+              transform={`translate(${rtl ? W - 30 : 12} ${(H - 18) / 2}) scale(0.75)`}
               strokeWidth={2}
               color={active ? "var(--color-signal-text)" : "var(--color-fg-muted)"}
             />
             <text
-              x="38"
+              x={rtl ? W - 38 : 38}
               y={H / 2 + 4}
               fill={active ? "var(--color-signal-text)" : "var(--color-fg-muted)"}
               fontFamily="var(--font-mono)"
               fontSize="12"
               letterSpacing="0.06em"
             >
-              {n.label.toUpperCase()}
+              {t(nodeKey[n.id as keyof typeof nodeKey]).toUpperCase()}
             </text>
           </g>
         );
@@ -125,14 +138,14 @@ function Diagram({ variant, className }: { variant: "full"; className: string })
         <g data-record-body="">
           <rect width="128" height="34" rx="6" fill="var(--color-ink-850)" stroke="var(--color-signal)" strokeWidth="1" />
           <text
-            x="12"
+            x={rtl ? 116 : 12}
             y="21"
             fill="var(--color-fg)"
             fontFamily="var(--font-mono)"
             fontSize="10.5"
             letterSpacing="0.08em"
           >
-            REC-001 · REQUEST
+            {`REC-001 · ${statusLabel("Request", locale).toUpperCase()}`}
           </text>
         </g>
       </g>

@@ -212,5 +212,5 @@ test("no decorative dots; custom icons and project frames are in place", async (
   await expect(page.locator("#home [data-node] [data-draw]").first()).toBeAttached();
   await expect(page.locator("#selected-projects [data-frame]")).toHaveCount(5);
   await expect(page.locator('[data-project="mizan-erp"] [data-frame] figcaption')).toHaveText("mizan-erp-sd.com");
-  await expect(page.locator('[data-project="prsso-erp"] [data-frame] figcaption')).toHaveText(/Concept preview/);
+  await expect(page.locator('[data-project="prsso-erp"] [data-frame] figcaption')).toHaveText("PRSSO ERP");
 });

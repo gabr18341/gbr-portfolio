@@ -75,10 +75,19 @@ html {
   border-radius: 4px;
 }
 
-/* Arabic (phase 9): never letter-space, roomier lines for diacritics. */
+/* Arabic (phase 9): Tajawal first (Latin words fall back to Plex), never letter-space
+   (it pulls joined letters apart), and lines tall enough for dots and diacritics. */
+html:lang(ar) {
+  --font-sans: var(--font-tajawal), var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Latin stays monospaced; Arabic in mono spots (status chips, roles) uses Tajawal. */
+  --font-mono: var(--font-jetbrains-mono), var(--font-tajawal), ui-monospace, monospace;
+  line-height: 1.8;
+}
 :lang(ar) {
   letter-spacing: 0 !important;
-  line-height: 1.8;
+}
+:lang(ar) :is(h1, h2, h3) {
+  line-height: 1.35;
 }
 
 /* Hero backdrop (phase 3.5): static palette glows over the page background, mirrored in RTL by the element. */

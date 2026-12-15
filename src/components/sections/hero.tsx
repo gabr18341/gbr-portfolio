@@ -1,4 +1,5 @@
-import { profile } from "@/content/en/profile";
+import { useTranslations } from "next-intl";
+import { useContent } from "@/content/use-content";
 import { ArrowLink, StatusBadge } from "@/components/ui/primitives";
 import { SystemDiagram } from "./system-diagram";
 import { RecordStation } from "@/components/motion/record-station";
@@ -14,6 +15,8 @@ const order = (i: number) => ({ "--i": i }) as CSSProperties;
  * into the typed role line.
  */
 export function Hero() {
+  const { profile } = useContent();
+  const t = useTranslations("UI");
   return (
     <section
       id="home"
@@ -30,7 +33,7 @@ export function Hero() {
       <div className="mx-auto grid min-h-svh max-w-7xl items-center gap-12 px-5 pb-20 pt-[calc(var(--header-height)+var(--status-strip)+3rem)] md:px-8 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <div data-hero-in="" style={order(0)}>
-            <StatusBadge active>Request received</StatusBadge>
+            <StatusBadge active>{t("requestReceived")}</StatusBadge>
           </div>
 
           <h1
@@ -74,7 +77,7 @@ export function Hero() {
             style={order(4)}
             className="mt-8 grid gap-x-10 gap-y-3 font-mono text-sm sm:grid-cols-[auto_1fr]"
           >
-            <dt className="text-fg-muted">Email</dt>
+            <dt className="text-fg-muted">{t("email")}</dt>
             <dd>
               <a
                 href={`mailto:${profile.email}`}
@@ -83,7 +86,7 @@ export function Hero() {
                 {profile.email}
               </a>
             </dd>
-            <dt className="text-fg-muted">Phone</dt>
+            <dt className="text-fg-muted">{t("phone")}</dt>
             <dd>
               <a
                 href={profile.phone.href}
@@ -106,16 +109,16 @@ export function Hero() {
                 variant="primary"
                 className="hero-cta"
               >
-                Let’s Talk
+                {t("letsTalk")}
               </ArrowLink>
             </Magnetic>
             <ArrowLink href="#portfolio" variant="outline">
-              View Selected Work
+              {t("viewWork")}
             </ArrowLink>
           </div>
 
           <ul
-            aria-label="Social profiles"
+            aria-label={t("socialProfiles")}
             className="mt-8 flex flex-wrap gap-x-5 gap-y-1"
           >
             {profile.socials.map((s) => (

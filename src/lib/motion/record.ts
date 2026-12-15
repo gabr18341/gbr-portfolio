@@ -8,24 +8,17 @@
  * reading line sets the current status. The mobile header badge reads it.
  */
 import { useSyncExternalStore } from "react";
+import {
+  RECORD_ID,
+  recordStatuses,
+  statusLabels,
+  statusLabel,
+  statusCells,
+  STATUS_CELLS,
+  type RecordStatus,
+} from "./status-labels";
 
-export const RECORD_ID = "REC-001";
-
-export const recordStatuses = [
-  "Request",
-  "Understood",
-  "Connected",
-  "Validated",
-  "In review",
-  "Reviewed",
-  "Delivered",
-  "Ready to discuss",
-] as const;
-
-export type RecordStatus = (typeof recordStatuses)[number];
-
-/** Widest status, in characters: StatusMorph keeps this fixed width. */
-export const STATUS_CELLS = Math.max(...recordStatuses.map((s) => s.length));
+export { RECORD_ID, recordStatuses, statusLabels, statusLabel, statusCells, STATUS_CELLS, type RecordStatus };
 
 let current: RecordStatus = "Request";
 const listeners = new Set<() => void>();

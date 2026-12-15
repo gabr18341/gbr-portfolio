@@ -25,7 +25,7 @@ export function GET() {
   const lines = [
     `# ${profile.name}`,
     "",
-    `> ${personSummary}`,
+    `> ${personSummary("en")}`,
     "",
     `Skills: ${skills.groups.flatMap((g) => g.items).join("; ")}.`,
     "",
@@ -34,6 +34,7 @@ export function GET() {
     "## Pages",
     `- [${profile.name}: portfolio](${siteUrl}/en): roles, approach, selected work, skills and contact`,
     `- [${caseStudy.title} case study](${siteUrl}/en/work/prsso-erp): ${caseStudy.lead.paragraphs[1]}`,
+    `- [${profile.name}: Arabic version](${siteUrl}/ar): the same portfolio and case study in Arabic`,
     "",
     "## Selected work",
     ...work,

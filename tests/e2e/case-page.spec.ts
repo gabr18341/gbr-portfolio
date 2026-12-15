@@ -31,7 +31,7 @@ test("the case page only states what the home case study already states", async 
   await page.goto(CASE);
   await waitForMotion(page);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("PRSSO ERP");
-  await expect(page.locator("[data-case-hero] figcaption")).toHaveText(/Concept preview/i);
+  await expect(page.locator("[data-case-hero] figcaption")).toHaveText(/sample data/i);
   const texts = await page
     .locator("main > section:not(:has([data-next-project])) :is(p, li, h2, h1)")
     .evaluateAll((els) => els.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, " ").trim()).filter(Boolean));

@@ -1,12 +1,9 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { SharedFrame, NAV_FORWARD } from "@/components/motion/shared-frame";
-import {
-  categoryLabels,
-  linkLabels,
-  projectHref,
-  type Project,
-} from "@/content/en/projects";
+import { useUI } from "@/i18n/client-text";
+// Not "@/content": that index holds both languages and this card ships to the browser.
+import { projectHref, type Project } from "@/content/en/projects";
 import {
   ArrowLink,
   PrivateSourceNote,
@@ -31,9 +28,9 @@ function BrandCover({ title, category }: { title: string; category: string }) {
   );
 }
 
-/** Browser-style frame label: the live domain, or "Concept preview" for the illustrative ERP image. */
+/** Browser-style frame label: the live domain, or the product name for the case-study image. */
 function frameLabel(project: Project): string {
-  if (project.link.kind === "case-study") return "PRSSO ERP · Concept preview";
+  if (project.link.kind === "case-study") return project.title;
   if (project.link.kind === "website")
     return new URL(project.link.href).hostname.replace(/^www\./, "");
   return project.title;
@@ -56,14 +53,18 @@ function Shared({
 
 export function ProjectCard({
   project,
+  category,
+  label,
   hidden = false,
 }: {
   project: Project;
+  /** This locale's category and link words, passed down so no content map ships twice. */
+  category: string;
+  label: string;
   hidden?: boolean;
 }) {
-  const category = categoryLabels[project.category];
+  const t = useUI();
   const href = projectHref(project);
-  const label = linkLabels[project.link.kind];
 
   return (
     <article
@@ -120,11 +121,11 @@ export function ProjectCard({
           {project.description}
         </p>
         <p className="mt-4 text-sm leading-relaxed text-fg-muted">
-          <strong className="me-1 font-medium text-fg">My contribution</strong>
+          <strong className="me-1 font-medium text-fg">{t("myContribution")}</strong>
           {project.contribution}
         </p>
         <div className="mt-6">
-          <TechList items={project.tech} />
+          <TechList items={project.tech} label={t("technologies")} />
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
           <ArrowLink
@@ -140,7 +141,7 @@ export function ProjectCard({
           >
             {label}
           </ArrowLink>
-          {project.privateSource && <PrivateSourceNote />}
+          {project.privateSource && <PrivateSourceNote label={t("privateSource")} />}
         </div>
       </div>
     </article>

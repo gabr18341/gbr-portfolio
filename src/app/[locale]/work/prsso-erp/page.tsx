@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { caseStudy } from "@/content/en/case-study";
-import { selectedProjects } from "@/content/en/projects";
+import { getContent } from "@/content";
+import { statusLabel } from "@/lib/motion/status-labels";
 import {
   Eyebrow,
   SectionHeading,
@@ -19,30 +19,33 @@ import { SharedFrame, NAV_BACK } from "@/components/motion/shared-frame";
 import { NextProject } from "@/components/case/next-project";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { caseStudyJsonLd } from "@/lib/seo";
+import { caseStudyJsonLd, languageAlternates, ogLocale } from "@/lib/seo";
 
 /**
- * PRSSO ERP case page (phase 7.1). Text comes only from content/en/case-study.ts, the
+ * PRSSO ERP case page (phase 7.1). Text comes only from content/<locale>/case-study.ts, the
  * wording already bound by docs/content-evidence.md: modules, personal contribution,
  * review-bound approval and shipped workflows. No metrics, no new claims.
  * The hero frame is the destination of the shared morph from the home page card.
  */
 const SLUG = "prsso-erp";
-const PATH = "/en/work/prsso-erp";
+const SUBPATH = "/work/prsso-erp";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
   const t = await getTranslations("CasePage");
+  const { caseStudy } = getContent(locale);
+  const PATH = `/${locale}${SUBPATH}`;
   const description = caseStudy.lead.paragraphs[1];
   return {
     title: t("metaTitle"),
     description,
-    alternates: { canonical: PATH, languages: { en: PATH, "x-default": PATH } },
+    alternates: { canonical: PATH, languages: languageAlternates(SUBPATH) },
     openGraph: {
       type: "article",
       url: PATH,
       title: t("metaTitle"),
       description,
-      locale: "en",
+      locale: ogLocale(locale),
     },
     twitter: {
       card: "summary_large_image",
@@ -53,7 +56,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PrssoErpCasePage() {
+  const locale = await getLocale();
   const t = await getTranslations("CasePage");
+  const ui = await getTranslations("UI");
+  const { caseStudy, selectedProjects, categoryLabels, linkLabels } = getContent(locale);
+  const PATH = `/${locale}${SUBPATH}`;
   const { lead, image, product, contribution, outcome } = caseStudy;
   const index = selectedProjects.findIndex((p) => p.slug === SLUG);
   const next = selectedProjects[(index + 1) % selectedProjects.length];
@@ -63,10 +70,10 @@ export default async function PrssoErpCasePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(caseStudyJsonLd(PATH, lead.paragraphs[1])).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(caseStudyJsonLd(locale, PATH, lead.paragraphs[1])).replace(/</g, "\\u003c"),
         }}
       />
-      <SiteHeader home={false} skipTo="case-top" />
+      <SiteHeader home={false} skipTo="case-top" path={SUBPATH} />
       <main id="case-main">
         <section
           id="case-top"
@@ -76,7 +83,7 @@ export default async function PrssoErpCasePage() {
           <RecordStation status="In review" />
           <div className="mx-auto max-w-7xl">
             <Link
-              href="/en#portfolio"
+              href={`/${locale}#portfolio`}
               transitionTypes={[NAV_BACK]}
               aria-label={t("backLabel")}
               className="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-fg-muted transition-colors duration-[var(--duration-hover)] hover:text-fg"
@@ -132,7 +139,7 @@ export default async function PrssoErpCasePage() {
 
             <div className="mt-14 grid gap-10 md:grid-cols-[1fr_1.35fr] md:gap-16">
               <Reveal y={16}>
-                <TechList items={lead.tags} />
+                <TechList items={lead.tags} label={ui("technologies")} />
               </Reveal>
               <Reveal y={20}>
                 {lead.paragraphs.map((p) => (
@@ -214,7 +221,7 @@ export default async function PrssoErpCasePage() {
               className="mt-14 rounded-card border border-signal/40 bg-ink-850/60 p-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] md:gap-12 md:p-10"
             >
               <div>
-                <StatusBadge active>{outcome.status}</StatusBadge>
+                <StatusBadge active>{statusLabel(outcome.status, locale)}</StatusBadge>
               </div>
               <div className="mt-6 md:mt-0">
                 <p className="text-lg leading-relaxed text-fg-muted">
@@ -227,7 +234,13 @@ export default async function PrssoErpCasePage() {
           </div>
         </section>
 
-        <NextProject project={next} label={t("next")} allWork={t("allWork")} />
+        <NextProject
+          project={next}
+          label={t("next")}
+          allWork={t("allWork")}
+          category={categoryLabels[next.category]}
+          action={linkLabels[next.link.kind]}
+        />
       </main>
       <SiteFooter top="case-top" />
     </>

@@ -7,7 +7,7 @@
  *
  * Motion, desktop with full motion only:
  * - each screenshot is uncovered top to bottom as its row enters (the frame's label bar
- *   above it is never clipped, so "Concept preview" stays readable);
+ *   above it is never clipped, so sample-data caption stays readable);
  * - a slow parallax inside the frame while the row crosses the screen;
  * - with a fine pointer, the frame tilts a few degrees towards the cursor.
  * Filtering uses Flip; under reduced motion (or before Flip has loaded) it is instant.
@@ -19,12 +19,25 @@ import { useReducedMotion } from "@/lib/motion/motion-prefs";
 import { flipToggle, preloadFlip } from "@/lib/motion/flip";
 import { ease, revealStart, scrub } from "@/lib/motion/tokens";
 import { RevealBatch, settleReveal } from "@/components/motion/reveal-batch";
-import { selectedProjects, work } from "@/content/en/projects";
+import { useUI } from "@/i18n/client-text";
+import type { Content, Project } from "@/content";
 import { ProjectCard } from "./project-card";
 
 const TILT = 3; // degrees, at the frame's edge
 
-export function SelectedWork() {
+/** Content comes from the server parent (one language only), never from @/content here. */
+export function SelectedWork({
+  selectedProjects,
+  filters,
+  categoryLabels,
+  linkLabels,
+}: {
+  selectedProjects: Project[];
+  filters: Content["work"]["filters"];
+  categoryLabels: Content["categoryLabels"];
+  linkLabels: Content["linkLabels"];
+}) {
+  const t = useUI();
   const [filter, setFilter] = useState<string>("all");
   const root = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -112,10 +125,10 @@ export function SelectedWork() {
     <div ref={root}>
       <div
         role="group"
-        aria-label="Filter selected projects"
+        aria-label={t("filterProjects")}
         className="js-only mt-12 flex flex-wrap gap-2"
       >
-        {work.filters.map((f) => (
+        {filters.map((f) => (
           <button
             key={f.value}
             type="button"
@@ -135,14 +148,18 @@ export function SelectedWork() {
         aria-live="polite"
         className="mt-5 font-mono text-xs text-fg-muted"
       >
-        Showing {visible} of {total} selected{" "}
-        {total === 1 ? "project" : "projects"}
+        {t("showingSelected", { v: visible, t: total })}
       </p>
 
       <RevealBatch id="selected-projects" className="relative mt-6">
         {selectedProjects.map((project) => (
           // `hidden` is owned by flipToggle (DOM), so React never hides a card mid-fade.
-          <ProjectCard key={project.slug} project={project} />
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            category={categoryLabels[project.category]}
+            label={linkLabels[project.link.kind]}
+          />
         ))}
       </RevealBatch>
     </div>

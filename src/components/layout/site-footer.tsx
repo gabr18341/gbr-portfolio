@@ -1,9 +1,10 @@
-import { getTranslations } from "next-intl/server";
-import { profile } from "@/content/en/profile";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getContent } from "@/content";
 
 /** Rendered by each page; `top` is that page's own first section. */
 export async function SiteFooter({ top }: { top: string }) {
   const t = await getTranslations("Common");
+  const { profile } = getContent(await getLocale());
 
   return (
     <footer className="border-t border-ink-800 px-5 py-10 md:px-8">

@@ -19,14 +19,19 @@ const linkKeys = [
 export async function SiteHeader({
   home,
   skipTo,
+  path = "",
 }: {
   home: boolean;
   skipTo: string;
+  /** This page's path after the locale ("" or "/work/prsso-erp"), for the language link. */
+  path?: string;
 }) {
   const t = await getTranslations("Nav");
   const m = await getTranslations("Motion");
   const c = await getTranslations("Common");
   const homePath = `/${await getLocale()}`;
+  const lang = await getTranslations("Lang");
+  const other = lang("otherLocale");
   const links = linkKeys.map((l) => ({ href: l.href, label: t(l.key) }));
 
   return (
@@ -59,6 +64,18 @@ export async function SiteHeader({
             home={home}
             homePath={homePath}
           />
+
+          {/* Plain link, so the other language loads whole (its own lang, dir and font). */}
+          <a
+            href={`/${other}${path}`}
+            hrefLang={other}
+            lang={other}
+            aria-label={lang("otherLabel")}
+            data-lang-switch=""
+            className="inline-flex min-h-11 shrink-0 items-center px-1 text-sm text-fg-muted transition-colors hover:text-fg"
+          >
+            {lang("other")}
+          </a>
 
           <MotionToggle
             label={m("reduce")}

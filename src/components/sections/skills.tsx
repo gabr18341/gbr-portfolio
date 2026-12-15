@@ -1,4 +1,4 @@
-import { skills } from "@/content/en/skills";
+import { useContent } from "@/content/use-content";
 import { RecordStation } from "@/components/motion/record-station";
 import { SectionHeading } from "@/components/ui/primitives";
 import { Icon } from "@/components/icons/icons";
@@ -7,6 +7,7 @@ import { SkillModules } from "@/components/motion/skill-modules";
 
 /** Three skill "modules": icons draw in, edge light on hover (<SkillModules>, phase 6.7). */
 export function Skills() {
+  const { skills } = useContent();
   return (
     <section
       id="skills"

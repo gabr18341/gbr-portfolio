@@ -1,0 +1,79 @@
+{
+  "Meta": {
+    "title": "جابر أحمد | مهندس برمجيات · أنظمة الأعمال وتطبيقات الويب",
+    "description": "يبني جابر أحمد برمجيات الأعمال وتجارب الويب. اقرأ دراسة حالة PRSSO ERP، واستكشف مشاريع مختارة ومساهمات موثّقة ومهارات تقنية."
+  },
+  "Nav": {
+    "label": "التنقل الرئيسي",
+    "home": "الصفحة الرئيسية لجابر أحمد",
+    "approach": "طريقتي",
+    "caseStudy": "دراسة الحالة",
+    "work": "الأعمال المختارة",
+    "skills": "المهارات",
+    "contact": "التواصل",
+    "menu": "القائمة"
+  },
+  "Common": {
+    "skipLink": "انتقل إلى المحتوى",
+    "backToTop": "العودة إلى الأعلى"
+  },
+  "Motion": {
+    "reduce": "تقليل الحركة",
+    "reduceOn": "الحركة مقلّلة",
+    "hint": "يوقف التمرير الناعم وحركات التمرير"
+  },
+  "CasePage": {
+    "metaTitle": "دراسة حالة PRSSO ERP | جابر أحمد",
+    "back": "الأعمال المختارة",
+    "backLabel": "العودة إلى الأعمال المختارة",
+    "next": "المشروع التالي",
+    "allWork": "كل الأعمال المختارة",
+    "reviewGate": "بوابة المراجعة",
+    "productIndex": "المنتج",
+    "contributionIndex": "مساهمتي",
+    "outcomeIndex": "النتيجة المنشورة"
+  },
+  "Lang": {
+    "other": "English",
+    "otherLabel": "Read the site in English",
+    "otherLocale": "en"
+  },
+  "UI": {
+    "requestReceived": "تم استلام الطلب",
+    "email": "البريد",
+    "phone": "الهاتف",
+    "letsTalk": "لنتحدث",
+    "viewWork": "استعرض الأعمال المختارة",
+    "socialProfiles": "الحسابات الاجتماعية",
+    "play": "تشغيل",
+    "pause": "إيقاف مؤقت",
+    "diagramTitle": "طلب يمرّ عبر سير العمل والبيانات والواجهة والمراجعة",
+    "nodeRequest": "الطلب",
+    "nodeWorkflow": "سير العمل",
+    "nodeData": "البيانات",
+    "nodeInterface": "الواجهة",
+    "nodeReview": "المراجعة",
+    "challenge": "التحدي",
+    "openCase": "افتح صفحة دراسة الحالة",
+    "filterProjects": "تصفية المشاريع المختارة",
+    "privateSource": "الشيفرة المصدرية خاصة",
+    "technologies": "التقنيات",
+    "colProject": "المشروع",
+    "colType": "النوع",
+    "colStack": "التقنيات",
+    "allTypes": "كل الأنواع",
+    "filterByType": "تصفية {group} حسب النوع",
+    "nextStep": "الخطوة التالية",
+    "myContribution": "مساهمتي",
+    "colLink": "الرابط",
+    "typePrefix": "النوع: ",
+    "techPrefix": "التقنيات: ",
+    "projectCount": "{count, plural, zero {لا مشاريع} one {مشروع واحد} two {مشروعان} few {{n} مشاريع} many {{n} مشروعاً} other {{n} مشروع}}",
+    "mailSubject": "{topic}: استفسار عبر الموقع من {name}",
+    "mailName": "الاسم",
+    "mailEmail": "البريد",
+    "roleAnimation": " حركة الأدوار",
+    "showingSelected": "يُعرض {v} من {t} من المشاريع المختارة",
+    "showing": "يُعرض {v} من {t}"
+  }
+}

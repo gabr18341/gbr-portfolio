@@ -2,7 +2,7 @@
  * PRSSO ERP case study. Wording boundary (docs/content-evidence.md): operational modules,
  * personal contributions, review-bound approval and shipped workflows only —
  * no throughput, revenue, time-saving or adoption estimates.
- * The dashboard image is an illustrative concept preview (docs/image-provenance.md).
+ * The dashboard image is illustrative, with sample data (docs/image-provenance.md).
  */
 import erpDashboard from "@/assets/images/prsso-erp-dashboard.png";
 
@@ -21,7 +21,7 @@ export const caseStudy = {
   image: {
     src: erpDashboard,
     alt: "PRSSO ERP dashboard concept with sales, purchasing, manufacturing, and approval workflows.",
-    caption: "Concept preview · illustrative sample data",
+    caption: "Illustrative sample data",
   },
   product: {
     eyebrow: "The product",

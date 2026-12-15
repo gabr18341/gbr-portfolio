@@ -10,6 +10,7 @@
  */
 import Image, { type StaticImageData } from "next/image";
 import { useRef, useState, type ReactNode } from "react";
+import { useUI } from "@/i18n/client-text";
 import { gsap, ScrollTrigger, motionLibReady } from "@/lib/motion/gsap";
 import { useMotion } from "@/lib/motion/use-motion";
 import { useReducedMotion } from "@/lib/motion/motion-prefs";
@@ -21,17 +22,20 @@ type Preview = { slug: string; image: StaticImageData };
 
 export function ArchiveRecords({
   label,
+  allLabel,
   chips,
   previews,
   children,
 }: {
   label: string;
+  allLabel: string;
   chips: Chip[];
   previews: Preview[];
   children: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const t = useUI();
   const [filter, setFilter] = useState("all");
   const [active, setActive] = useState<string | null>(null);
   const total = chips.reduce((n, c) => n + c.count, 0);
@@ -99,7 +103,7 @@ export function ArchiveRecords({
       {chips.length > 1 && (
         <div className="js-only mt-6 flex flex-wrap items-center gap-2">
           <div role="group" aria-label={label} className="flex flex-wrap gap-2">
-            {[{ value: "all", label: "All types", count: total }, ...chips].map((c) => (
+            {[{ value: "all", label: allLabel, count: total }, ...chips].map((c) => (
               <button
                 key={c.value}
                 type="button"
@@ -116,7 +120,7 @@ export function ArchiveRecords({
             ))}
           </div>
           <p aria-live="polite" data-archive-count="" className="ms-auto font-mono text-xs text-fg-muted">
-            Showing {shown} of {total}
+            {t("showing", { v: String(shown), t: String(total) })}
           </p>
         </div>
       )}
