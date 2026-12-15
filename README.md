@@ -23,8 +23,8 @@ npm run test:e2e       # Playwright (installed Chrome), 320–1440px, touch, red
 
 | Variable | Purpose |
 |---|---|
-| `SITE_URL` | Production origin (e.g. `https://example.com`) used for canonical URLs, Open Graph, JSON-LD, `sitemap.xml` and `robots.txt`. Required for a real deployment. |
-| `NOINDEX=1` | Set on preview deployments: adds `noindex` and makes `robots.txt` disallow everything. |
+| `SITE_URL` | Production origin (e.g. `https://example.com`) used for canonical URLs, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt` and `llms.txt`. On Vercel it falls back to the project's production domain (`VERCEL_PROJECT_PRODUCTION_URL`); set it once a custom domain is attached. |
+| `NOINDEX=1` | Adds `noindex` and makes `robots.txt` disallow everything. Vercel preview deployments (`VERCEL_ENV=preview`) get this automatically. |
 
 ## Structure
 

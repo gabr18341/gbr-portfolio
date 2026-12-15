@@ -9,26 +9,38 @@ import { personSummary, siteUrl } from "@/lib/seo";
  * Google Search ignores this file; it is generated from the same content as the
  * pages, so it can never say more than the site does.
  */
+/** Absolute address for a project card's link; projects without one are left out. */
+function projectUrl(link: (typeof selectedProjects)[number]["link"]) {
+  if (link.kind === "website") return link.href;
+  if (link.kind === "case-study") return `${siteUrl}${link.href}`;
+  return null;
+}
+
 export function GET() {
+  // llmstxt.org layout: title, summary, free text, then H2 sections that list links.
+  const work = selectedProjects.flatMap((p) => {
+    const url = projectUrl(p.link);
+    return url ? [`- [${p.title}](${url}): ${p.description} Contribution: ${p.contribution}`] : [];
+  });
   const lines = [
     `# ${profile.name}`,
     "",
     `> ${personSummary}`,
+    "",
+    `Skills: ${skills.groups.flatMap((g) => g.items).join("; ")}.`,
+    "",
+    `Contact: ${profile.email}`,
     "",
     "## Pages",
     `- [${profile.name}: portfolio](${siteUrl}/en): roles, approach, selected work, skills and contact`,
     `- [${caseStudy.title} case study](${siteUrl}/en/work/prsso-erp): ${caseStudy.lead.paragraphs[1]}`,
     "",
     "## Selected work",
-    ...selectedProjects.map((p) => `- ${p.title}: ${p.description} Contribution: ${p.contribution}`),
+    ...work,
     "",
-    "## Skills",
-    ...skills.groups.map((g) => `- ${g.title}: ${g.items.join(", ")}`),
-    "",
-    "## Contact",
-    `- Email: ${profile.email}`,
-    `- GitHub: ${profile.github}`,
-    `- LinkedIn: ${profile.linkedin}`,
+    "## Profiles",
+    `- [GitHub](${profile.github}): source and contributions`,
+    `- [LinkedIn](${profile.linkedin}): professional profile`,
     "",
   ];
   return new Response(lines.join("\n"), {

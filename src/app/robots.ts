@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/seo";
+import { noIndex, siteUrl } from "@/lib/seo";
 
-/** Preview deployments set NOINDEX=1 so they stay out of search results. */
+/** Preview deployments (NOINDEX=1 or a Vercel preview) stay out of search results. */
 export default function robots(): MetadataRoute.Robots {
-  if (process.env.NOINDEX === "1") {
+  if (noIndex) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {

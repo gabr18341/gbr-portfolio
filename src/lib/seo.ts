@@ -3,10 +3,20 @@ import { skills } from "@/content/en/skills";
 import { caseStudy } from "@/content/en/case-study";
 
 /**
- * Canonical site origin. Set SITE_URL at build time (e.g. https://example.com)
- * once the production domain is known; the fallback is only for local builds.
+ * Canonical site origin, read at build time:
+ * 1. SITE_URL, when set (a custom domain);
+ * 2. on Vercel, the project's production domain, which Vercel exposes to every
+ *    build (previews included), so canonical links always name production;
+ * 3. the local test server.
  */
-export const siteUrl = (process.env.SITE_URL ?? "http://localhost:4318").replace(/\/$/, "");
+const vercelProduction = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const siteUrl = (
+  process.env.SITE_URL ||
+  (vercelProduction ? `https://${vercelProduction}` : "http://localhost:4318")
+).replace(/\/$/, "");
+
+/** Keep previews out of search: NOINDEX=1, or any Vercel preview deployment. */
+export const noIndex = process.env.NOINDEX === "1" || process.env.VERCEL_ENV === "preview";
 
 /** Stable entity ids, so every page points at the same Person and WebSite. */
 export const ids = {

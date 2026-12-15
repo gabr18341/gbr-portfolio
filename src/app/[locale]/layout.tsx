@@ -6,7 +6,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { routing, localeDir } from "@/i18n/routing";
 import { motionBootScript } from "@/lib/motion/motion-prefs";
-import { siteUrl } from "@/lib/seo";
+import { noIndex, siteUrl } from "@/lib/seo";
 import { SmoothScroll } from "@/providers/smooth-scroll";
 import "../globals.css";
 
@@ -50,8 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: t("title"),
       description: t("description"),
     },
-    robots:
-      process.env.NOINDEX === "1" ? { index: false, follow: false } : undefined,
+    robots: noIndex ? { index: false, follow: false } : undefined,
   };
 }
 
