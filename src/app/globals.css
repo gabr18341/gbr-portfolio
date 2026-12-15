@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — "The Traveling Record" direction.
+ * Owner palette (2026-12-14): #0A0F14 · #0F3D3E · #2E6F73 · #7FB3B8 · #EADCC8 · #C6601F.
+ * Dark only; deep teals for structure, cream for text, burnt orange as the single accent.
+ * Use logical properties only (ps/pe/ms/me/start/end) so the layout mirrors for Arabic later.
+ * Contrast ratios below are measured against ink-950 unless noted.
+ */
+@theme {
+  --color-ink-950: #0a0f14; /* palette · page background */
+  --color-ink-900: #0c1c20; /* derived · alternate sections */
+  --color-ink-850: #0f2a2d; /* derived · cards / surfaces */
+  --color-ink-800: #0f3d3e; /* palette · lines, borders, connectors */
+  --color-ink-700: #2e6f73; /* palette · strong borders, inactive nodes (3.3:1, graphics only) */
+  --color-fg: #eadcc8; /* palette · primary text (14.3:1) */
+  --color-fg-muted: #7fb3b8; /* palette · secondary text (8.3:1; 5.2:1 on ink-800) */
+  --color-signal: #c6601f; /* palette · accent: record, active edges, focus, fills (4.7:1) */
+  --color-signal-text: #e08a4f; /* derived · accent for small text on any surface (≥ 4.5:1 up to ink-800) */
+  --color-signal-soft: #c6601f26; /* accent at 15% for glows/fills */
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --radius-card: 1rem;
+  --radius-pill: 999px;
+
+  /* Motion tokens (mirrored in src/lib/motion/tokens.ts) */
+  --ease-out-3: cubic-bezier(0.215, 0.61, 0.355, 1); /* ≈ power3.out */
+  --ease-out-4: cubic-bezier(0.165, 0.84, 0.44, 1); /* ≈ power4.out */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1); /* ≈ expo.out */
+  --duration-hover: 0.45s;
+  --duration-reveal: 0.9s;
+}
+
+:root {
+  --header-height: 4.5rem;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink-950);
+  color: var(--color-fg);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100svh;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Nothing may hide behind the fixed header (+ the phone status strip): WCAG 2.4.11.
+   Native scrolling (focus moves, anchors) and Lenis anchors both read scroll-padding. */
+html {
+  scroll-padding-top: calc(var(--header-height) + var(--status-strip) + 0.5rem);
+  /* WebKit does not scroll a focused control that is already partly in view; this
+     margin makes it bring a control cut off at the bottom fully into view. */
+  scroll-padding-bottom: 1.5rem;
+}
+:where(section[id], [id].anchor-target) {
+  scroll-margin-top: 0.5rem;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-ink-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Arabic (phase 9): never letter-space, roomier lines for diacritics. */
+:lang(ar) {
+  letter-spacing: 0 !important;
+  line-height: 1.8;
+}
+
+/* Hero backdrop (phase 3.5): static palette glows over the page background, mirrored in RTL by the element. */
+.hero-glow {
+  background:
+    radial-gradient(55% 60% at 100% 0%, color-mix(in oklab, var(--color-ink-700) 38%, transparent), transparent 70%),
+    radial-gradient(45% 45% at 0% 100%, color-mix(in oklab, var(--color-signal) 16%, transparent), transparent 70%),
+    linear-gradient(to bottom, transparent 70%, var(--color-ink-950));
+}
+
+/* Static grain overlay — a texture, not an animation (WCAG 2.2.2). */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/*
+ * Progressive enhancement / FOUC guard.
+ * `html.js` is written by an inline head script before first paint.
+ * Content marked [data-reveal] is only hidden when JS runs AND motion is allowed,
+ * and a CSS safety timeout reveals it anyway if JS never takes over.
+ */
+@keyframes reveal-safety {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Opacity only, never visibility: hidden content would drop out of the accessibility
+   tree (heading lists, find-in-page) until scrolled to. Focus still reaches it, and
+   focusing scrolls it into view, which reveals it. */
+html.js:not(.reduced-motion) :is([data-reveal], [data-reveal-item]):not([data-revealed], [data-settled]) {
+  opacity: 0;
+  animation: reveal-safety 0s linear 3s forwards;
+}
+
+/* SplitHeading: room for ascenders/descenders inside the line masks (tight leading). */
+.split-line-mask {
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+}
+
+/* Hero entrance (phase 4.2): pure CSS, runs before hydration. Starts at opacity 0.1
+   so the LCP element is painted (and counted) on the first frame. */
+@keyframes hero-in {
+  from {
+    opacity: 0.1;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+html.js:not(.reduced-motion) [data-hero-in] {
+  animation: hero-in 0.9s var(--ease-out-4) both;
+  animation-delay: calc(var(--i, 0) * 80ms + 60ms);
+}
+
+/* Typed role (phase 4.4): the typed line replaces the visible list only when motion runs;
+   the list stays available to screen readers. */
+.typed-line {
+  display: none;
+}
+html.js:not(.reduced-motion) .typed-line {
+  display: flex;
+}
+html.js:not(.reduced-motion) [data-roles] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.typed-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-inline-start: 3px;
+  vertical-align: -0.2em;
+  background: var(--color-signal);
+  animation: caret-blink 1s steps(1) infinite;
+}
+.typed-caret.is-paused {
+  animation: none;
+}
+
+/* Reading progress (phase 4.5): CSS scroll-driven, no JS. Hidden under reduced motion. */
+.scroll-progress {
+  display: none;
+}
+@keyframes progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@supports (animation-timeline: scroll()) {
+  html.js:not(.reduced-motion) .scroll-progress {
+    display: block;
+    transform-origin: 0 50%;
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+  html[dir="rtl"].js:not(.reduced-motion) .scroll-progress {
+    transform-origin: 100% 50%;
+  }
+}
+
+/* Link underline (phase 4.6): grows from the inline start on hover/focus. */
+.link-underline {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 1px;
+  transition: background-size var(--duration-hover) var(--ease-out-3);
+}
+:dir(rtl) .link-underline {
+  background-position: 100% 100%;
+}
+a:hover .link-underline,
+a:focus-visible .link-underline {
+  background-size: 100% 1px;
+}
+
+/* StatusMorph (phase 5.3): fixed-width monospaced cells, clipped so letters rise in
+   and out of the label. Width = widest status, never the current one. */
+.status-morph {
+  display: inline-block;
+  letter-spacing: var(--ls, 0.12em);
+}
+.status-morph-track {
+  position: relative;
+  display: inline-block;
+  inline-size: calc(var(--cells) * (1ch + var(--ls, 0.12em)));
+  overflow: clip;
+  white-space: pre;
+  vertical-align: bottom;
+}
+.status-morph-live > span {
+  display: inline-block;
+  white-space: pre;
+}
+.status-morph-ghosts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.status-morph-ghost {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  white-space: pre;
+}
+
+/* Pinned-scene decorations: only when JS runs with full motion. */
+html:not(.js) .scene-only,
+html.reduced-motion .scene-only {
+  display: none !important;
+}
+
+/* Case-study card stack (phase 6.2). CardStack sets [data-stacked] only when every card
+   fits on screen below the header, so a stuck card never hides its own last lines. */
+[data-stacked] > [data-stack-card] {
+  position: sticky;
+  inset-block-start: calc(var(--header-height) + 1.5rem + var(--i, 0) * 1rem);
+}
+
+/* Skill modules: a light along the card edge under a fine pointer (phase 6.7). */
+[data-spotlight-on] [data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    220px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    var(--color-signal),
+    transparent 70%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--duration-hover) ease-out;
+  pointer-events: none;
+}
+[data-spotlight-on] [data-spotlight]:hover::before {
+  opacity: 1;
+}
+
+/* Phones: the record's status rides in a strip under the header (phase 5.7). */
+:root {
+  --status-strip: 0px;
+}
+@media (max-width: 767.98px) {
+  html.js {
+    --status-strip: 1.75rem;
+  }
+}
+
+/* No-JS fallbacks: hide JS-only controls, keep the nav list visible. */
+html:not(.js) .js-only {
+  display: none !important;
+}
+html:not(.js) .nav-list {
+  display: flex !important;
+}
+
+/* Reduced motion. `html.reduced-motion` follows the system setting unless the on-site
+   toggle overrides it (boot script), so it is the single switch when JS runs. */
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Without JS the class never exists: fall back to the system setting. */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.js) *,
+  html:not(.js) *::before,
+  html:not(.js) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Page transitions (phase 7.2): React <ViewTransition> on the View Transitions API.
+   One shared element per navigation (the project frame, class .morph); the rest of
+   the page crossfades. Unsupported browsers simply navigate. */
+::view-transition {
+  pointer-events: none; /* clicks during a transition reach the live page */
+}
+::view-transition-group(.morph) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  35% {
+    filter: blur(2px);
+  }
+}
+::view-transition-old(root) {
+  animation: 0.2s ease-in both vt-fade-out;
+}
+::view-transition-new(root) {
+  animation: 0.3s ease-out 0.1s both vt-fade-in;
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+/* The header is the fixed reference: it neither moves nor crossfades. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* Reduced motion (system setting or the site's toggle): swap instantly. */
+html.reduced-motion::view-transition-group(*),
+html.reduced-motion::view-transition-image-pair(*),
+html.reduced-motion::view-transition-old(*),
+html.reduced-motion::view-transition-new(*) {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

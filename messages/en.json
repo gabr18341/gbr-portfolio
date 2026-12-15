@@ -1,0 +1,36 @@
+{
+  "Meta": {
+    "title": "Gaber Ahmed | Software Engineer · Business Systems & Web Applications",
+    "description": "Gaber Ahmed builds business software and web experiences. Read the PRSSO ERP case study and explore selected projects, documented contributions, and technical skills."
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "home": "Gaber Ahmed home",
+    "approach": "Approach",
+    "caseStudy": "Case Study",
+    "work": "Selected Work",
+    "skills": "Skills",
+    "contact": "Contact",
+    "menu": "Menu"
+  },
+  "Common": {
+    "skipLink": "Skip to content",
+    "backToTop": "Back to top"
+  },
+  "Motion": {
+    "reduce": "Reduce motion",
+    "reduceOn": "Motion reduced",
+    "hint": "Turns off smooth scrolling and scroll animations"
+  },
+  "CasePage": {
+    "metaTitle": "PRSSO ERP case study | Gaber Ahmed",
+    "back": "Selected work",
+    "backLabel": "Back to selected work",
+    "next": "Next project",
+    "allWork": "All selected work",
+    "reviewGate": "Review gate",
+    "productIndex": "The product",
+    "contributionIndex": "My contribution",
+    "outcomeIndex": "The shipped outcome"
+  }
+}

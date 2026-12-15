@@ -1,0 +1,38 @@
+# Phase 8.2: every push and pull request runs the same gates as local work.
+name: Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run lint:logical
+      - run: npm run build
+      # The Playwright projects use the installed Google Chrome (channel: chrome).
+      - run: npx playwright install --with-deps chrome webkit
+      - run: npx playwright test
+      - run: npm run lhci
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            test-results/
+            .lighthouseci/
+          retention-days: 7
