@@ -23,7 +23,11 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run lint:logical
+      # Canonical and hreflang URLs must name the host Lighthouse CI audits (lighthouserc.cjs),
+      # or its canonical audit sees them as pointing elsewhere. Production uses the real domain.
       - run: npm run build
+        env:
+          SITE_URL: http://127.0.0.1:4319
       # The Playwright projects use the installed Google Chrome (channel: chrome).
       - run: npx playwright install --with-deps chrome webkit
       - run: npx playwright test
