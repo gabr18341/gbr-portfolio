@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { waitForMotion } from "./helpers";
+import { waitForHeroConsole, waitForMotion } from "./helpers";
 import AxeBuilder from "@axe-core/playwright";
 
 const SECTION_IDS = ["home", "approach", "prsso-case-study", "portfolio", "skills", "contact"];
@@ -150,6 +150,7 @@ test("no critical or serious axe violations", async ({ page }) => {
         .map((a) => a.finished),
     ),
   );
+  await waitForHeroConsole(page);
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
   const serious = results.violations.filter((v) => v.impact === "critical" || v.impact === "serious");
   expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);

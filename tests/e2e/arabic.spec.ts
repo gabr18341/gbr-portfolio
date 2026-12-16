@@ -5,7 +5,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, type Page } from "@playwright/test";
-import { waitForMotion } from "./helpers";
+import { waitForHeroConsole, waitForMotion } from "./helpers";
 
 const PAGES = ["/ar", "/ar/work/prsso-erp"];
 const width = (page: Page) => page.viewportSize()?.width ?? 1440;
@@ -163,6 +163,7 @@ test("Arabic pages: no critical or serious axe violations", async ({ page }, inf
   for (const path of PAGES) {
     await open(page, path);
     await page.waitForTimeout(800);
+    await waitForHeroConsole(page);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
     const serious = results.violations.filter((v) => v.impact === "critical" || v.impact === "serious");
     expect(serious.map((v) => `${v.id}: ${v.nodes.length}`), path).toEqual([]);
