@@ -22,20 +22,29 @@ This is a checklist heuristic for setting priorities. It is not a predicted cita
 - **ChatGPT Search / Claude search / Perplexity:** their search crawlers are allowed. These systems lean on entity signals (LinkedIn, GitHub, mentions), which are thin today.
 - **Bing / Copilot:** submit the sitemap in Bing Webmaster Tools after launch.
 
-## 3. Search and entity grounding check
+## 3. Search and entity grounding check (WebSearch proxy)
 
-**Not run.** The site has no public URL yet, so any result would describe the old site. The check would also send the owner's name to outside search services, which needs the owner's go-ahead.
+Run on 2026-12-16 with the owner's go-ahead, one day after the Arabic version went live. A point-in-time snapshot from one web search tool (US results), not a measure of what ChatGPT, Gemini or Perplexity answer.
 
-After deploy, run these 6 queries and log: Appeared? / Domain cited? / Sources cited / Factual errors.
+| # | Query | Site appeared? | Domain cited? | What came back | Factual errors about the owner |
+|---|---|---|---|---|---|
+| 1 | `Gaber Ahmed software engineer` | No | No | Other people named Ahmed Gaber (LinkedIn, theorg.com, dev.to) | None (owner not identified) |
+| 2 | `Gaber Ahmed ERP developer` | No | No | Other ERP developers with similar names (Upwork, Fiverr, LinkedIn) | None |
+| 3 | `ERP developer Saudi Arabia Next.js Supabase` | No | No | Saudi job ads and freelance listings | None |
+| 4 | `freelance business systems developer Gulf` | No | No | Marketplace hiring pages | None |
+| 5 | `who built PRSSO ERP` | No | No | Generic ERP vendor pages; no PRSSO mention | None |
+| 6 | `Mizan ERP Sudan supermarket ERP` | No | No | An unrelated Odoo-based "Mizan" vendor (mizan-ct.odoo.com) | None, but a name clash |
+| 7 | `"gaber-ahmed.vercel.app"` | No | No | mostafa-gaber.vercel.app and other similar names | None |
 
-1. `Gaber Ahmed software engineer`
-2. `Gaber Ahmed ERP developer`
-3. `ERP developer Saudi Arabia Next.js Supabase`
-4. `freelance business systems developer Gulf`
-5. `who built PRSSO ERP`
-6. `Mizan ERP Sudan supermarket ERP`
+**Reading.** The site is not in this index yet: it is new, on a `vercel.app` subdomain, with no links pointing to it. Nothing wrong is said about the owner because nothing is said at all. Two entity risks show up: "Ahmed Gaber" (reversed order) belongs to several better-known engineers, and "Mizan ERP" is also an Odoo vendor's product name.
 
-Recheck 30 days after launch.
+**Next steps (owner's actions, outside the code):**
+1. Add the site to Google Search Console and Bing Webmaster Tools and submit `/sitemap.xml` (Bing feeds Copilot and ChatGPT search).
+2. Link the site from the GitHub profile (website field and profile README) and from LinkedIn, using the exact name "Gaber Ahmed" and the same headline.
+3. Write "Gaber Ahmed" in that order everywhere, and pair "Mizan ERP" with "Sudan" or the client's name to separate it from the Odoo vendor.
+4. A custom domain is optional; it helps memorability more than ranking.
+
+Recheck on 2027-01-15 (30 days), with the same 7 queries.
 
 ## 4. AI crawler access (robots.txt: `User-Agent: * / Allow: /`)
 

@@ -31,20 +31,20 @@ async function scrollToSection(page: Page, id: string, offset = 0) {
   await scrollThrough(page, y);
 }
 
-test("hero diagram: shown from tablet up, absent on phones, readable, opening ends within 1.6s of LCP", async ({ page }, info) => {
+test("hero console: shown from tablet up, absent on phones, readable, opening ends within 1.6s of LCP", async ({ page }, info) => {
   await open(page);
-  const full = page.locator('[data-diagram="full"]');
+  const full = page.locator("[data-console]");
   if (isPhone(page)) {
-    // Owner decision: no hero diagram on phones.
+    // Owner decision: no hero visual on phones.
     await expect(full).toBeHidden();
-    await expect(page.locator('[data-diagram="compact"]')).toHaveCount(0);
     return;
   }
   await expect(full).toBeVisible();
-  await expect(full.locator("[data-node]")).toHaveCount(5);
-  await expect(page.getByRole("img", { name: /A request flowing through/ })).toHaveCount(1);
+  await expect(full.locator("[data-stage]")).toHaveCount(5);
+  await expect(full.locator("[data-record]")).toContainText("REC-001");
+  await expect(page.getByRole("img", { name: /A request arriving in a business system/ })).toHaveCount(1);
 
-  const motion = page.locator("[data-diagram-motion]");
+  const motion = page.locator("[data-console-motion]");
   if (isReduced(info.project.name)) {
     await page.waitForTimeout(1800);
     await expect(motion).not.toHaveAttribute("data-opened");
@@ -226,6 +226,6 @@ test.describe("without JavaScript", () => {
       const [, to] = (await seg.getAttribute("data-flow-segment"))!.split("->");
       await expect(seg.locator("[data-record-token] .sr-only")).toHaveText(to);
     }
-    await expect(page.locator('[data-diagram] [data-edge]').first()).toBeAttached();
+    await expect(page.locator("[data-console] [data-stage]").first()).toBeAttached();
   });
 });

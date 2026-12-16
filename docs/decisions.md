@@ -6,7 +6,7 @@ Owner decisions for the Next.js rebuild. The full research and plan are in the r
 |---|----------|--------|------|
 | 1 | Language | English first. Arabic (RTL) after launch (phase 9), with `app/[locale]` and logical CSS from day one. | 2026-12-14 |
 | 2 | Color mode | Dark only. | 2026-12-14 |
-| 3 | WebGL | None at launch. An animated SVG system diagram is the hero. | 2026-12-14 |
+| 3 | WebGL | None at launch. The hero visual is HTML/CSS: first an SVG system diagram, since 2026-12-16 a business-system console (see Hero console). | 2026-12-14 |
 | 4 | Metrics | None. The story is told through record stages, and `content-evidence.md` forbids invented ERP numbers. | 2026-12-14 |
 | 5 | Creative direction | "The Traveling Record": a status card travels across sections on DrawSVG connectors (Request → Understood → Connected → Validated → Reviewed → Delivered → Ready to discuss). | 2026-12-14 |
 
@@ -38,7 +38,7 @@ Rules:
 | Split headings | `components/motion/split-heading.tsx` | Section h2s rise line by line from a mask (SplitText, `type: "lines"` only, `autoSplit`, `aria: "auto"`). Never characters, so Arabic stays shaped. Not used on the hero h1. |
 | Hero entrance | `globals.css` `hero-in` | Pure CSS before hydration, transform + opacity from 0.1, staggered with `--i`. LCP measured equal with and without motion (e2e). |
 | Card reveals | `components/motion/reveal-batch.tsx` | `ScrollTrigger.batch` at `top 82%`, stagger 0.08s. Items opt in with `data-reveal-item`. |
-| Typed role | `components/motion/typed-role.tsx` | Visual line is `aria-hidden`; the full role list stays for screen readers and is what no-JS / reduced-motion visitors see. Visible Pause control (WCAG 2.2.2); stops off screen and in background tabs. |
+| Typed role | `components/motion/typed-role.tsx` | Visual line is `aria-hidden`; the full role list stays for screen readers and is what no-JS / reduced-motion visitors see. Since 2026-12-16 no Pause button in the hero (owner request); the header's "Reduce motion" switch, on every page, is the WCAG 2.2.2 stop mechanism. Stops off screen and in background tabs. |
 | Reading progress | header `.scroll-progress` | CSS `animation-timeline: scroll(root block)` under `@supports`; hidden under reduced motion. |
 | Micro-interactions | `.link-underline`, `components/motion/magnetic.tsx` | Underline grows from the inline start (0.45s). Magnetic pull on "Let’s Talk" and the form submit, fine pointer only, capped at 10px. |
 
@@ -54,7 +54,7 @@ The record (`REC-001`) follows the story: Request → Understood → Connected �
 
 | Piece | Where | Behaviour |
 |-------|-------|-----------|
-| Hero diagram | `sections/system-diagram.tsx`, `motion/diagram-motion.tsx` | Five nodes from `md`, three on phones; both server-rendered and readable without JS. Edges draw (DrawSVG), the record is born at Request; the opening ends ~1.45s after LCP (budget 1.6s, e2e). On scroll it drifts and fades as it leaves. |
+| Hero console | `sections/record-console.tsx`, `motion/console-motion.tsx` | Replaced the node diagram on 2026-12-16 at the owner's request ("weak and seen on most sites"). A small business-system window with illustrative records (no sample-data chip since 2026-12-16, owner request): module rail, an approvals inbox where REC-001 arrives on top, and REC-001's five-stage route. A floating card, "Requested by: You", lifts out past the window's outer corner and is the record that leaves on scroll. `md` and up only; one `role="img"` with the window `aria-hidden`. Opening ends ~1.15s after first paint (budget 1.6s after LCP, e2e); a mouse tilts the window under 4°. |
 | StatusMorph | `motion/status-morph.tsx` | Shared letters slide, others leave up / arrive from below. Fixed width (monospaced cells for the widest status). Arabic crossfades instead (never split). One sr-only copy, not a live region. |
 | Approach scene | `sections/approach-steps.tsx` | The page's only pin (≥ 768px, full motion), 200% of the viewport, scrub 1. Cards arrive scattered (transforms only), a line grows along their top edge and the record stops at each card. Phones: no pin, cards switch on at the reading line. Reduced / no JS: all cards on. |
 | Flow segments | `motion/flow-segment.tsx` | One leg per section along its top border, alternating direction, status changes halfway. Approach, case study, selected work, contact. Phones: line only. |

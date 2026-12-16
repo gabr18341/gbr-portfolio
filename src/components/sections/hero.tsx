@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { useContent } from "@/content/use-content";
 import { ArrowLink, StatusBadge } from "@/components/ui/primitives";
-import { SystemDiagram } from "./system-diagram";
+import { RecordConsole } from "./record-console";
 import { RecordStation } from "@/components/motion/record-station";
 import { TypedRole } from "@/components/motion/typed-role";
 import { Magnetic } from "@/components/motion/magnetic";
@@ -24,13 +24,7 @@ export function Hero() {
       className="relative isolate overflow-clip"
     >
       <RecordStation status="Request" />
-      {/* Static backdrop: palette glows (teal at the top end, ember at the bottom start). No motion, no image request. */}
-      <div
-        aria-hidden="true"
-        data-hero-glow=""
-        className="hero-glow pointer-events-none absolute inset-0 -z-10 rtl:-scale-x-100"
-      />
-      <div className="mx-auto grid min-h-svh max-w-7xl items-center gap-12 px-5 pb-20 pt-[calc(var(--header-height)+var(--status-strip)+3rem)] md:px-8 lg:grid-cols-[1.15fr_1fr]">
+      <div className="mx-auto grid min-h-svh max-w-7xl items-center gap-12 px-5 pb-20 pt-[calc(var(--header-height)+var(--status-strip)+3rem)] md:px-8 lg:grid-cols-[1fr_1.05fr]">
         <div>
           <div data-hero-in="" style={order(0)}>
             <StatusBadge active>{t("requestReceived")}</StatusBadge>
@@ -137,9 +131,9 @@ export function Hero() {
         <div
           data-hero-in=""
           style={order(3)}
-          className="mx-auto hidden w-full max-w-md md:block lg:max-w-none"
+          className="mx-auto hidden w-full max-w-lg md:block lg:max-w-none"
         >
-          <SystemDiagram />
+          <RecordConsole />
         </div>
       </div>
     </section>

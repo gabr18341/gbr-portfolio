@@ -45,7 +45,7 @@ test("every revealed card ends fully visible after scrolling through the page", 
     .toBe(true);
 });
 
-test("typed role: animated with a pause control, roles always available to assistive tech", async ({ page }, info) => {
+test("typed role: animated, stopped by the Reduce motion switch, roles always available to assistive tech", async ({ page }, info) => {
   await open(page);
   const typed = page.locator("[data-typed]");
   const roles = page.locator("#home [data-role]");
@@ -66,14 +66,13 @@ test("typed role: animated with a pause control, roles always available to assis
   const first = await text.textContent();
   await expect.poll(() => text.textContent(), { timeout: 6000 }).not.toBe(first); // it types
 
-  const toggle = page.getByTestId("typed-toggle");
-  await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  const frozen = await text.textContent();
-  await page.waitForTimeout(600);
-  await expect(text).toHaveText(frozen ?? "");
-  const box = await toggle.boundingBox();
-  expect(box!.height).toBeGreaterThanOrEqual(24);
+  // No pause button in the hero (owner decision): the header switch stops it (WCAG 2.2.2).
+  await expect(page.getByTestId("typed-toggle")).toHaveCount(0);
+  const motionSwitch = page.getByTestId("motion-toggle");
+  if (!(await motionSwitch.isVisible())) await page.getByRole("button", { name: /menu/i }).click();
+  await motionSwitch.click();
+  await expect(typed).toBeHidden();
+  await expect(roles.first()).toBeVisible();
 });
 
 test("reading progress follows the scroll and is absent under reduced motion", async ({ page }, info) => {

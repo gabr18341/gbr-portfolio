@@ -27,6 +27,23 @@ for (const path of PAGES) {
     for (let i = 0; i < 160; i++) {
       await page.keyboard.press(tabKey(browserName));
       await page.waitForTimeout(60);
+      // Focus scrolling may still be running on a slow machine: wait until scrollY holds
+      // for a few frames (at most 1s) before measuring.
+      await page.evaluate(
+        () =>
+          new Promise<void>((done) => {
+            let last = scrollY;
+            let still = 0;
+            const end = performance.now() + 1000;
+            const tick = () => {
+              still = scrollY === last ? still + 1 : 0;
+              last = scrollY;
+              if (still >= 3 || performance.now() > end) done();
+              else requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }),
+      );
       const stop = await page.evaluate(() => {
         const el = document.activeElement as HTMLElement | null;
         if (!el || el === document.body) return null;

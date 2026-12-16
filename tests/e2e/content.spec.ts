@@ -209,7 +209,7 @@ test("no decorative dots; custom icons and project frames are in place", async (
   await expect(page.locator("#approach [data-step] svg[data-icon]")).toHaveCount(3);
   await expect(page.locator("#prsso-case-study li svg[data-icon]")).toHaveCount(5);
   await expect(page.locator("#skills [data-skill-group] svg[data-icon]")).toHaveCount(3);
-  await expect(page.locator("#home [data-node] [data-draw]").first()).toBeAttached();
+  await expect(page.locator("#home [data-console] [data-draw]").first()).toBeAttached();
   await expect(page.locator("#selected-projects [data-frame]")).toHaveCount(5);
   await expect(page.locator('[data-project="mizan-erp"] [data-frame] figcaption')).toHaveText("mizan-erp-sd.com");
   await expect(page.locator('[data-project="prsso-erp"] [data-frame] figcaption')).toHaveText("PRSSO ERP");
