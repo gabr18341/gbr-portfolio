@@ -80,13 +80,15 @@ test("status morph keeps a fixed width and one readable copy of the status", asy
   await expect(strip.locator(".sr-only")).toHaveText("Request");
 
   const seen = new Set<string>();
-  for (const [id, status] of [
-    ["prsso-case-study", "In review"],
-    ["gate", "Reviewed"],
-    ["portfolio", "Delivered"],
-    ["contact", "Ready to discuss"],
-  ] as const) {
-    await scrollToSection(page, id, 120);
+  for (const status of ["In review", "Reviewed", "Delivered", "Ready to discuss"] as const) {
+    // Put the element the station watches just past its trigger line (60% down), measured
+    // from the live layout: a fixed offset from the section top missed it on a slow
+    // WebKit runner, where text wraps differently.
+    const y = await page
+      .locator(`[data-station="${status}"]`)
+      .first()
+      .evaluate((el) => el.parentElement!.getBoundingClientRect().top + scrollY - innerHeight * 0.5);
+    await scrollThrough(page, y);
     await expect(strip.locator(".sr-only")).toHaveText(status);
     await page.waitForTimeout(700); // morph settles
     expect(await width()).toBe(first);
