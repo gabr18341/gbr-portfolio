@@ -10,8 +10,16 @@ const scope = self as unknown as {
 let world: World | null = null;
 const early: WorkerRequest[] = [];
 
+/** Some Safari versions give a page WebGL but not its workers. */
+function canDraw() {
+  const gl = new OffscreenCanvas(1, 1).getContext("webgl2");
+  gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  return !!gl;
+}
+
 function handle(request: WorkerRequest) {
   if (request.type === "init") {
+    if (!canDraw()) return scope.postMessage("fail"); // the page shows its pictures
     createWorld({ ...request.options, onEvent: (event) => scope.postMessage(event) }).then(
       (created) => {
         world = created;

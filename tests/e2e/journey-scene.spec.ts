@@ -8,6 +8,8 @@ import { test, expect as baseExpect, type Page } from "@playwright/test";
 // so every wait is long; what must come true is the same.
 const expect = baseExpect.configure({ timeout: 25_000 });
 
+// The flags are Chrome's own: another engine does not start with them.
+test.skip(({ browserName }) => browserName !== "chromium", "needs Chrome to draw on the processor");
 test.use({ launchOptions: { args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] } });
 
 const CHAPTERS = ["home", "approach", "prsso-case-study", "mizan", "company-websites", "delivery"];
