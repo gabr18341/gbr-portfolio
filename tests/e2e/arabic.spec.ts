@@ -5,7 +5,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, type Page } from "@playwright/test";
-import { waitForHeroConsole, waitForMotion } from "./helpers";
+import { waitForMotion } from "./helpers";
 
 const PAGES = ["/ar", "/ar/work/prsso-erp"];
 const width = (page: Page) => page.viewportSize()?.width ?? 1440;
@@ -124,6 +124,8 @@ test("'/' follows the browser's language; the switch keeps the page and remember
 test("the record reads in Arabic, and the review gate runs right to left", async ({ page }, info) => {
   await open(page);
   await expect(page.locator("[data-contact-record]")).toContainText("جاهز للنقاش");
+  await expect(page.locator("#delivery [data-stamp]")).toHaveText("تم التسليم");
+  await open(page, "/ar/work/prsso-erp");
   await expect(page.locator("[data-gate]")).toContainText("تمت المراجعة");
   // Arabic statuses are drawn whole, never split into letters.
   const split = await page.locator(".status-morph-live").evaluateAll((els) =>
@@ -152,9 +154,9 @@ test("the record reads in Arabic, and the review gate runs right to left", async
 test("Arabic headings split only into lines, never letters", async ({ page }, info) => {
   test.skip(info.project.name === "reduced-motion", "reduced motion keeps headings whole");
   await open(page);
-  const heading = page.locator("#approach-title");
+  const heading = page.locator("#portfolio-title");
   await heading.scrollIntoViewIfNeeded();
-  await expect(heading).toHaveAccessibleName(/من احتياجات العمل/);
+  await expect(heading).toHaveAccessibleName(/مبنيّة حول غاية/);
   expect(await heading.locator(".split-char, [class*='char']").count()).toBe(0);
 });
 
@@ -163,7 +165,6 @@ test("Arabic pages: no critical or serious axe violations", async ({ page }, inf
   for (const path of PAGES) {
     await open(page, path);
     await page.waitForTimeout(800);
-    await waitForHeroConsole(page);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
     const serious = results.violations.filter((v) => v.impact === "critical" || v.impact === "serious");
     expect(serious.map((v) => `${v.id}: ${v.nodes.length}`), path).toEqual([]);
@@ -176,10 +177,10 @@ test.describe("without JavaScript", () => {
   test("Arabic pages read completely, with the record's final status in words", async ({ page }) => {
     await page.goto("/ar");
     await expect(page.locator("#selected-projects [data-project]:visible")).toHaveCount(5);
-    await expect(page.locator("[data-review-gate] .sr-only")).toHaveText("تمت المراجعة");
     await expect(page.locator('[data-project="prsso-erp"] a').first()).toHaveAttribute("href", "/ar/work/prsso-erp");
     await page.goto("/ar/work/prsso-erp");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("PRSSO ERP");
+    await expect(page.locator("[data-review-gate] .sr-only")).toHaveText("تمت المراجعة");
   });
 });
 

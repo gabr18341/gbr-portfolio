@@ -5,8 +5,8 @@ Owner decisions for the Next.js rebuild. The full research and plan are in the r
 | # | Decision | Choice | Date |
 |---|----------|--------|------|
 | 1 | Language | English first. Arabic (RTL) after launch (phase 9), with `app/[locale]` and logical CSS from day one. | 2026-12-14 |
-| 2 | Color mode | Dark only. | 2026-12-14 |
-| 3 | WebGL | None at launch. The hero visual is HTML/CSS: first an SVG system diagram, since 2026-12-16 a business-system console (see Hero console). | 2026-12-14 |
+| 2 | Color mode | One mode: the journey starts at night and ends in the morning, and the pages after it stay in that daylight (phase 10). Before: dark only. | 2026-12-14 |
+| 3 | WebGL | Since 2026-12-25 the home page is a 3D journey (phase 10). Before: none at launch. The hero visual is HTML/CSS: first an SVG system diagram, since 2026-12-16 a business-system console (see Hero console). | 2026-12-14 |
 | 4 | Metrics | None. The story is told through record stages, and `content-evidence.md` forbids invented ERP numbers. | 2026-12-14 |
 | 5 | Creative direction | "The Traveling Record": a status card travels across sections on DrawSVG connectors (Request → Understood → Connected → Validated → Reviewed → Delivered → Ready to discuss). | 2026-12-14 |
 
@@ -136,3 +136,24 @@ Owner decisions: Claude drafts the Arabic text and the owner reviews it before l
 - **Search.** Every page lists `en`, `ar` and `x-default` (English) alternates; canonicals and `og:locale` (`en_US` / `ar_SA`) follow the page; the sitemap lists both languages with their alternates; JSON-LD keeps one Person (`/en#person`) with the other-language name as `alternateName`; `llms.txt` stays English and links to `/ar`.
 - **Not done.** The Open Graph cards are still the English ones on Arabic pages: Satori's shaping of Arabic was not verified, so an Arabic card would need a static PNG. Real-device Safari on iPhone was not checked.
 - **Tests.** `tests/e2e/arabic.spec.ts`: lang/dir, Tajawal in use, no letter-spacing on Arabic, no untranslated English in text or accessible names (allowlist of technology and brand names), reciprocal hreflang and canonicals, language choice on `/` and the switch, record and review gate in RTL, axe on both pages, no-JS reading and the Arabic email draft. The keyboard walk and target-size checks (`a11y.spec.ts`) now include both Arabic pages.
+
+## Phase 10 — The journey (2026-12-25, branch `journey-3d`)
+
+Owner request: a 3D site that tells a story and takes the visitor on a journey. One order, `REC-001`, leaves the client's shop at night on a delivery bike, stops at the work on the way and reaches the client's door in the morning.
+
+| Stop | Chapter (`id`) | What the scene shows | Record |
+|------|----------------|----------------------|--------|
+| 1 | `home` | The shop; the order goes over the counter onto the bike | Request |
+| 2 | `approach` | Loose notes settle on a board: requirements, business rules, permissions | Understood |
+| 3 | `prsso-case-study` | A building cut open: five departments light up along one line, then the PRSSO ERP dashboard | Connected |
+| 4 | `mizan` | A supermarket keeps selling offline; its invoices sync once the tower is back | Validated |
+| 5 | `company-websites` | Three shop windows with the real sites | Reviewed |
+| 6 | `delivery` | The box is opened and a working system comes out, beside a blank request form | Delivered |
+
+- **Structure.** `components/journey/journey.tsx` is ordinary server HTML: six sections with their own headings, links and anchors (the old ids still work). Behind it sits one sticky stage. The hero, the pinned Approach scene and the home copy of the case study were replaced; the full case study stays at `/work/prsso-erp`, and the introduction, roles and contact details moved to `about`.
+- **Renderer.** `lib/journey/` uses three.js alone (React Three Fiber would add a second React renderer for a scene that React never changes). It runs in a worker on an OffscreenCanvas, or on the page where that is missing. `route.ts` holds the road and every camera framing.
+- **Light.** Modelled and lit in Blender (Cycles), then baked: one texture per stop, so there are no real-time lights or shadows. The moving parts have one texture per stop and cross-fade.
+- **Weight.** Nothing of the scene is in the initial JavaScript. After the page has loaded: three.js in the worker, then about 1.4 MB for the first stop on a phone; the other stops follow in the background, nearest first (6.7 MB for the whole road). Files in `public/journey/<version>/` are cached for a year: put changed files in a new version folder and update `lib/journey/assets.ts`.
+- **Pictures instead of the scene** (`data-mode="still"`): reduced motion, no JavaScript, data saver, no graphics chip, a scene that fails or takes over 30 s, or one that stays under about 8 frames a second at its lowest resolution. One framed picture per stop with a written description. `?scene=3d` forces the scene and `?scene=pictures` the pictures, for tests.
+- **English.** The road was built right to left. The English canvas is mirrored as a whole, and its signs, notes and screens were made mirrored so they read correctly.
+- **Daylight.** `.daylight` in `app/journey.css` gives the same colour tokens morning values, so no component changed. Contrast is noted there.

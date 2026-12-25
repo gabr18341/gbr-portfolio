@@ -17,19 +17,21 @@ const isMobile = (name: string) => /mobile|small/.test(name);
 
 test("all 21 projects, the case study, roles and 15 skills are preserved", async ({ page }) => {
   await open(page);
-  await expect(page.locator("#home h1")).toHaveText("Hi! I'm Gaber Ahmed");
-  await expect(page.locator("#home [data-role]")).toHaveCount(3);
+  await expect(page.locator("#home h1")).toHaveText("Every order has a journey");
+  await expect(page.locator("#about h2")).toHaveText("Hi! I'm Gaber Ahmed");
+  await expect(page.locator("#about [data-role]")).toHaveCount(3);
   await expect(page.locator("#approach [data-step]")).toHaveCount(3);
   await expect(page.locator("#selected-projects h3")).toHaveText(SELECTED);
   await expect(page.locator("[data-project]")).toHaveCount(21);
   await expect(page.locator("details[open]")).toHaveCount(0);
   await expect(page.locator("#skills [data-skill]")).toHaveCount(15);
-  await expect(page.locator("#prsso-case-study img")).toHaveAttribute("alt", /PRSSO ERP dashboard concept/);
+  await expect(page.locator("[data-chapter]")).toHaveCount(6);
+  await expect(page.locator("#prsso-case-study img")).toHaveAttribute("alt", /five departments.*PRSSO ERP dashboard/);
   expect(await page.locator("main").textContent()).not.toMatch(/AI-generated concept|Operational Portal · Login required/);
   await expect(page.locator('[data-project="prsso-erp"] a')).toHaveAttribute("href", "/en/work/prsso-erp");
   await expect(page.locator('[data-project="mizan-erp"] a')).toHaveAttribute("href", "https://mizan-erp-sd.com/");
   await expect(page.getByText("Nufuz Al-Khaleej")).toHaveCount(0);
-  await expect(page.locator("#home a.hero-cta")).toHaveAttribute("href", /api\.whatsapp\.com/);
+  await expect(page.locator("#about a.hero-cta")).toHaveAttribute("href", /api\.whatsapp\.com/);
 });
 
 test("the six private projects keep one website link and a noninteractive source label", async ({ page }) => {
@@ -207,9 +209,7 @@ test("no decorative dots; custom icons and project frames are in place", async (
   );
   expect(dots).toEqual([]);
   await expect(page.locator("#approach [data-step] svg[data-icon]")).toHaveCount(3);
-  await expect(page.locator("#prsso-case-study li svg[data-icon]")).toHaveCount(5);
   await expect(page.locator("#skills [data-skill-group] svg[data-icon]")).toHaveCount(3);
-  await expect(page.locator("#home [data-console] [data-draw]").first()).toBeAttached();
   await expect(page.locator("#selected-projects [data-frame]")).toHaveCount(5);
   await expect(page.locator('[data-project="mizan-erp"] [data-frame] figcaption')).toHaveText("mizan-erp-sd.com");
   await expect(page.locator('[data-project="prsso-erp"] [data-frame] figcaption')).toHaveText("PRSSO ERP");

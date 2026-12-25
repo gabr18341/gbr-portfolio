@@ -44,9 +44,9 @@ export async function SiteHeader({
       </a>
       <header
         style={{ viewTransitionName: "site-header" }}
-        className="fixed inset-x-0 top-0 z-50 border-b border-ink-800/60 bg-ink-950/80 backdrop-blur-md"
+        className="fixed inset-x-0 top-0 z-50 border-b border-ink-800/60 bg-ink-950/90 backdrop-blur-md"
       >
-        <div className="relative mx-auto flex h-[var(--header-height)] max-w-7xl items-center gap-3 px-5 md:px-8">
+        <div className="relative mx-auto flex h-[var(--header-height)] max-w-7xl items-center gap-2 px-4 min-[360px]:gap-3 min-[360px]:px-5 md:px-8">
           <SectionLink
             hash="#home"
             home={home}
@@ -83,7 +83,7 @@ export async function SiteHeader({
             hint={m("hint")}
           />
         </div>
-        <HeaderRecord />
+        <HeaderRecord journey={home} />
         {/* Reading progress: CSS scroll-driven animation; hidden under reduced motion. */}
         <div
           aria-hidden="true"

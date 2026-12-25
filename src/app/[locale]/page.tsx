@@ -1,6 +1,5 @@
-import { Hero } from "@/components/sections/hero";
-import { Approach } from "@/components/sections/approach";
-import { CaseStudy } from "@/components/sections/case-study";
+import { Journey } from "@/components/journey/journey";
+import { About } from "@/components/sections/about";
 import { Work } from "@/components/sections/work";
 import { Skills } from "@/components/sections/skills";
 import { Contact } from "@/components/sections/contact";
@@ -10,8 +9,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 
 /**
- * Home: Request → Understood → Connected → Validated → Reviewed → Delivered → Ready to discuss.
- * Phase 2 = full content, no motion beyond basic heading reveals.
+ * Home. The journey carries the record from Request to Delivered; it ends in the morning,
+ * and the rest of the page (about, all work, skills, contact) stays in that daylight.
  */
 export default function HomePage() {
   const locale = useLocale();
@@ -25,12 +24,13 @@ export default function HomePage() {
       />
       <SiteHeader home skipTo="home" />
       <main id="main">
-        <Hero />
-        <Approach />
-        <CaseStudy />
-        <Work />
-        <Skills />
-        <Contact />
+        <Journey />
+        <div className="daylight">
+          <About />
+          <Work />
+          <Skills />
+          <Contact />
+        </div>
       </main>
       <SiteFooter top="home" />
     </>

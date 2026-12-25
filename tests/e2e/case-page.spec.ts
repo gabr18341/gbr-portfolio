@@ -3,6 +3,7 @@
  * Content stays inside the evidenced wording; the card → hero morph runs where the
  * View Transitions API exists, and navigation works the same without it or without JS.
  */
+import { readFileSync } from "node:fs";
 import { test, expect, type Page } from "@playwright/test";
 import { waitForMotion } from "./helpers";
 import AxeBuilder from "@axe-core/playwright";
@@ -25,13 +26,16 @@ async function watchTransitions(page: Page) {
   });
 }
 
-test("the case page only states what the home case study already states", async ({ page }) => {
-  await page.goto("/en");
-  const home = (await page.locator("#prsso-case-study").innerText()).replace(/\s+/g, " ");
+test("the case page only states what the evidenced case study states", async ({ page }) => {
+  // docs/content-evidence.md bounds this file, and the page may add nothing to it.
+  const source = readFileSync("src/content/en/case-study.ts", "utf8");
+  const evidenced = [...source.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
+  const home = `${evidenced.join(" ")} ${evidenced.join("")}`.replace(/\s+/g, " ");
   await page.goto(CASE);
   await waitForMotion(page);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("PRSSO ERP");
   await expect(page.locator("[data-case-hero] figcaption")).toHaveText(/sample data/i);
+  await expect(page.locator("#case-main li svg[data-icon]")).toHaveCount(5);
   const texts = await page
     .locator("main > section:not(:has([data-next-project])) :is(p, li, h2, h1)")
     .evaluateAll((els) => els.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, " ").trim()).filter(Boolean));

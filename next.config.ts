@@ -16,6 +16,15 @@ const nextConfig: NextConfig = {
       { source: "/en/index.html", destination: "/en", permanent: true },
     ];
   },
+  // The journey's baked scenes: versioned folder (src/lib/journey/assets.ts), so they never change.
+  async headers() {
+    return [
+      {
+        source: "/journey/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },

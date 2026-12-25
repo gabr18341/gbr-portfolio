@@ -74,7 +74,7 @@ export default async function PrssoErpCasePage() {
         }}
       />
       <SiteHeader home={false} skipTo="case-top" path={SUBPATH} />
-      <main id="case-main">
+      <main id="case-main" className="daylight">
         <section
           id="case-top"
           aria-labelledby="case-title"
@@ -99,7 +99,7 @@ export default async function PrssoErpCasePage() {
 
             <div className="mt-10 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-end">
               <div>
-                <Eyebrow index="02">{caseStudy.eyebrow}</Eyebrow>
+                <Eyebrow>{caseStudy.eyebrow}</Eyebrow>
                 <h1
                   id="case-title"
                   className="mt-4 text-5xl font-semibold leading-[1.04] tracking-tight md:text-7xl"

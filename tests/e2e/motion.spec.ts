@@ -1,6 +1,5 @@
 /**
- * Phase 4 — core motion system: split headings, hero entrance, card reveals,
- * typed role, reading progress. Every check has a reduced-motion counterpart.
+ * Phase 4 — core motion system: split headings, card reveals, reading progress. Every check has a reduced-motion counterpart.
  */
 import { test, expect, type Browser, type Page } from "@playwright/test";
 import { waitForMotion } from "./helpers";
@@ -17,16 +16,16 @@ test("section headings split into masked lines, keep their accessible name, or s
   page,
 }, info) => {
   await open(page);
-  const heading = page.locator("#approach-title");
+  const heading = page.locator("#portfolio-title");
   await heading.scrollIntoViewIfNeeded();
   if (isReduced(info.project.name)) {
     await expect(heading.locator(".split-line")).toHaveCount(0);
-    await expect(heading).toHaveText(/From business needs\s*to working software\./);
+    await expect(heading).toHaveText(/Built around a purpose\./);
     return;
   }
   await expect(heading.locator(".split-line").first()).toBeAttached();
-  await expect(heading).toHaveAttribute("aria-label", /From business needs\s*to working software\./);
-  await expect(page.getByRole("heading", { level: 2, name: /From business needs/ })).toBeVisible();
+  await expect(heading).toHaveAttribute("aria-label", /Built around a purpose\./);
+  await expect(page.getByRole("heading", { level: 2, name: /Built around a purpose/ })).toBeVisible();
 });
 
 test("every revealed card ends fully visible after scrolling through the page", async ({ page }) => {
@@ -43,36 +42,6 @@ test("every revealed card ends fully visible after scrolling through the page", 
       ),
     )
     .toBe(true);
-});
-
-test("typed role: animated, stopped by the Reduce motion switch, roles always available to assistive tech", async ({ page }, info) => {
-  await open(page);
-  const typed = page.locator("[data-typed]");
-  const roles = page.locator("#home [data-role]");
-  await expect(roles).toHaveCount(3);
-  // The role list is in the accessibility tree in every mode.
-  await expect(page.getByRole("listitem").filter({ hasText: "ERP & Business Systems Developer" })).toHaveCount(1);
-
-  if (isReduced(info.project.name)) {
-    await expect(typed).toBeHidden();
-    await expect(roles.first()).toBeVisible();
-    return;
-  }
-  await expect(typed).toBeVisible();
-  // The visual list collapses to a screen-reader-only box.
-  expect((await page.locator("[data-roles]").boundingBox())?.height ?? 0).toBeLessThanOrEqual(1);
-
-  const text = typed.locator("span[aria-hidden]").first();
-  const first = await text.textContent();
-  await expect.poll(() => text.textContent(), { timeout: 6000 }).not.toBe(first); // it types
-
-  // No pause button in the hero (owner decision): the header switch stops it (WCAG 2.2.2).
-  await expect(page.getByTestId("typed-toggle")).toHaveCount(0);
-  const motionSwitch = page.getByTestId("motion-toggle");
-  if (!(await motionSwitch.isVisible())) await page.getByRole("button", { name: /menu/i }).click();
-  await motionSwitch.click();
-  await expect(typed).toBeHidden();
-  await expect(roles.first()).toBeVisible();
 });
 
 test("reading progress follows the scroll and is absent under reduced motion", async ({ page }, info) => {
@@ -93,7 +62,7 @@ test("reading progress follows the scroll and is absent under reduced motion", a
   await expect.poll(scaleX).toBeGreaterThan(0.95);
 });
 
-test("the hero entrance does not delay LCP compared with the static page", async ({ browser }, info) => {
+test("the journey does not delay LCP compared with its still pictures", async ({ browser }, info) => {
   test.skip(info.project.name !== "desktop-1440", "one measurement is enough");
 
   async function measure(b: Browser, reducedMotion: "reduce" | "no-preference") {
@@ -155,8 +124,19 @@ test("scrolling before GSAP and Lenis arrive is never reset to the top", async (
   test.skip(isReduced(info.project.name), "Lenis is not mounted under reduced motion");
   await page.goto("/en", { waitUntil: "commit" });
   await page.waitForLoadState("domcontentloaded");
-  await page.evaluate(() => window.scrollTo({ top: 2400, behavior: "instant" }));
+  // Pictures make the chapters shorter than the scene does, so the pixel value may change:
+  // what must hold is the chapter the visitor is reading (or the start of the next one).
+  const chapter = () =>
+    page.evaluate(() => {
+      const tops = [...document.querySelectorAll("[data-chapter]")].map((el) => el.getBoundingClientRect().top);
+      return tops.filter((top) => top <= 2).length - 1;
+    });
+  await page.evaluate(() => window.scrollTo({ top: 4200, behavior: "instant" }));
+  const before = await chapter();
+  expect(before).toBeGreaterThan(0);
   await page.waitForFunction(() => document.documentElement.classList.contains("lenis"), null, { timeout: 8000 });
   await page.waitForTimeout(800);
-  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(2000);
+  const after = await chapter();
+  expect(after).toBeGreaterThanOrEqual(before);
+  expect(after).toBeLessThanOrEqual(before + 1);
 });

@@ -27,7 +27,7 @@ export function Contact() {
         <div>
           <SectionHeading
             id="contact-title"
-            index="05"
+            index="03"
             eyebrow={contact.eyebrow}
             title={contact.title}
           />

@@ -82,7 +82,7 @@ export function SiteNav({
         aria-controls={listId}
         onClick={() => setOpen((o) => !o)}
         data-testid="menu-button"
-        className="js-only inline-flex min-h-11 items-center gap-2 rounded-pill border border-ink-800 px-4 font-mono text-xs text-fg md:hidden"
+        className="js-only inline-flex min-h-11 items-center gap-2 rounded-pill border border-ink-800 px-3 font-mono text-xs min-[360px]:px-4 text-fg md:hidden"
       >
         {menuLabel}
         <span

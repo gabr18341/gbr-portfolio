@@ -1,5 +1,5 @@
 /**
- * Phase 6 — case study, selected work, archive, skills and contact.
+ * Phase 6 — review gate, selected work, archive, skills and contact.
  * Each motion has its reduced-motion, touch and no-JS counterpart.
  */
 import { test, expect, type Page } from "@playwright/test";
@@ -8,8 +8,8 @@ import { waitForMotion } from "./helpers";
 const isReduced = (name: string) => name === "reduced-motion";
 const width = (page: Page) => page.viewportSize()?.width ?? 1440;
 
-async function open(page: Page) {
-  await page.goto("/en");
+async function open(page: Page, path = "/en") {
+  await page.goto(path);
   await page.evaluate(() => document.fonts.ready);
   await waitForMotion(page);
 }
@@ -27,52 +27,8 @@ async function scrollThrough(page: Page, to: number) {
 const topOf = (page: Page, selector: string) =>
   page.locator(selector).first().evaluate((el) => el.getBoundingClientRect().top + scrollY);
 
-test("case-study frame grows while its sample-data caption stays readable", async ({ page }, info) => {
-  await open(page);
-  const figure = page.locator("[data-case-image]");
-  const caption = figure.locator("figcaption");
-  await expect(caption).toHaveText(/sample data/i);
-  const start = (await topOf(page, "[data-expand-frame]")) - (await page.evaluate(() => innerHeight));
-  for (let i = 0; i <= 6; i++) {
-    await scrollThrough(page, start + i * 120);
-    await expect(caption).toBeVisible();
-    const box = await caption.evaluate((el) => {
-      const r = el.getBoundingClientRect();
-      const fig = el.closest("figure")!.getBoundingClientRect();
-      return { inFrame: r.bottom <= fig.bottom + 1 && r.top >= fig.top - 1, opacity: +getComputedStyle(el).opacity };
-    });
-    expect(box.inFrame).toBe(true);
-    expect(box.opacity).toBe(1);
-  }
-  await scrollThrough(page, (await topOf(page, "[data-stack-card]")) - 100);
-  const scale = await figure.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
-  expect(scale).toBeCloseTo(1, 2);
-  if (isReduced(info.project.name) || width(page) < 768) expect(scale).toBe(1);
-});
-
-test("case-study cards stack with sticky on large screens only; no ancestor hides overflow", async ({ page }, info) => {
-  await open(page);
-  await scrollThrough(page, (await topOf(page, "[data-card-stack]")) - 200);
-  const stack = await page.locator("[data-stack-card]").first().evaluate((el) => {
-    const bad: string[] = [];
-    for (let a = el.parentElement; a; a = a.parentElement) {
-      const s = getComputedStyle(a);
-      for (const o of [s.overflowX, s.overflowY]) if (/hidden|auto|scroll/.test(o)) bad.push(`${a.tagName}.${a.className}:${o}`);
-    }
-    return { position: getComputedStyle(el).position, bad };
-  });
-  expect(stack.bad).toEqual([]);
-  const big = width(page) >= 768 && (page.viewportSize()?.height ?? 0) >= 720 && !isReduced(info.project.name);
-  expect(stack.position === "sticky").toBe(big);
-  // Every card's text is readable once reached, whatever the layout.
-  for (const card of await page.locator("[data-stack-card]").all()) {
-    await card.scrollIntoViewIfNeeded();
-    await expect(card.locator("h3")).toBeVisible();
-  }
-});
-
 test("review gate: the record waits In review, then passes as Reviewed", async ({ page }, info) => {
-  await open(page);
+  await open(page, "/en/work/prsso-erp");
   const gate = page.locator("[data-review-gate]");
   const card = page.locator("[data-gate]");
   const motion = width(page) >= 768 && !isReduced(info.project.name);
@@ -222,13 +178,11 @@ test("skill icons end fully drawn; the edge light is only wired for a fine point
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("the case study, gate, filters and contact record read in their final state", async ({ page }) => {
-    await page.goto("/en");
-    await expect(page.locator("[data-case-image] figcaption")).toHaveText(/sample data/i);
-    await expect(page.locator("[data-stack-card]")).toHaveCount(4);
-    expect(await page.locator("[data-stack-card]").first().evaluate((el) => getComputedStyle(el).position)).not.toBe("sticky");
+  test("the gate, filters and contact record read in their final state", async ({ page }) => {
+    await page.goto("/en/work/prsso-erp");
     await expect(page.locator("[data-review-gate]")).toHaveAttribute("data-open", "");
     await expect(page.locator("[data-review-gate] .sr-only")).toHaveText("Reviewed");
+    await page.goto("/en");
     await expect(page.locator("#selected-projects [data-project]:visible")).toHaveCount(5);
     await expect(page.locator("[data-archive-filter]").first()).toBeHidden();
     await expect(page.locator("[data-contact-record]")).toContainText("Ready to discuss");

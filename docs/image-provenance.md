@@ -20,3 +20,7 @@
 - **Project frames**: selected projects sit in a CSS browser frame whose bar shows the live domain; the PRSSO ERP card's bar reads “PRSSO ERP” (the “Concept preview” wording was removed at the owner's request on 2026-12-15). The frame has no traffic-light dots, by owner request.
 - **Hero backdrop**: none since 2026-12-16; the two palette glows (teal and ember) were removed at the owner's request. The static grain remains an inline SVG noise layer (well under 30 KB).
 - Screenshots supplied by the owner (Mizan ERP, PRSSO.com, Saudi Flavor House) and the PRSSO ERP concept image were not recaptured. Archive images are not shown on the page yet, so they were not recaptured either.
+
+## Journey scenes (`public/journey/1/`, 2026-12-25)
+
+Modelled for this site in Blender and rendered with its Cycles engine; no third-party models or photographs. The screens inside the scenes are the project screenshots listed above. The lettering on signs uses Alexandria and Lalezar (both SIL Open Font License), converted to geometry. The people, shop and buildings are illustrations, not real clients.

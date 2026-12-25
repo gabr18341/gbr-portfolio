@@ -39,19 +39,11 @@
     "otherLocale": "en"
   },
   "UI": {
-    "requestReceived": "تم استلام الطلب",
     "email": "البريد",
     "phone": "الهاتف",
     "letsTalk": "لنتحدث",
     "viewWork": "استعرض الأعمال المختارة",
     "socialProfiles": "الحسابات الاجتماعية",
-    "diagramTitle": "طلب يصل إلى نظام أعمال، ومساره عبر سير العمل والبيانات والواجهة والمراجعة",
-    "nodeRequest": "الطلب",
-    "nodeWorkflow": "سير العمل",
-    "nodeData": "البيانات",
-    "nodeInterface": "الواجهة",
-    "nodeReview": "المراجعة",
-    "challenge": "التحدي",
     "openCase": "افتح صفحة دراسة الحالة",
     "filterProjects": "تصفية المشاريع المختارة",
     "privateSource": "الشيفرة المصدرية خاصة",
@@ -71,20 +63,6 @@
     "mailName": "الاسم",
     "mailEmail": "البريد",
     "showingSelected": "يُعرض {v} من {t} من المشاريع المختارة",
-    "showing": "يُعرض {v} من {t}",
-    "consoleWorkspace": "العمليات",
-    "consoleInbox": "الطلبات الواردة",
-    "consoleRoute": "المسار",
-    "consoleNext": "التالي: {stage}",
-    "modSales": "المبيعات",
-    "modPurchasing": "المشتريات",
-    "modInventory": "المخزون",
-    "modManufacturing": "التصنيع",
-    "modApprovals": "الاعتمادات",
-    "recNew": "نظام أعمال جديد",
-    "recTransfer": "تحويل مخزني بين المستودعات",
-    "recPurchase": "اعتماد أمر شراء",
-    "consoleFrom": "مقدّم الطلب",
-    "consoleYou": "أنت"
+    "showing": "يُعرض {v} من {t}"
   }
 }

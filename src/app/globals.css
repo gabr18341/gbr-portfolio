@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./journey.css";
 
 /*
  * Design tokens — "The Traveling Record" direction.
@@ -127,85 +128,6 @@ html.js:not(.reduced-motion) :is([data-reveal], [data-reveal-item]):not([data-re
   margin-block: -0.1em;
 }
 
-/* Hero entrance (phase 4.2): pure CSS, runs before hydration. Starts at opacity 0.1
-   so the LCP element is painted (and counted) on the first frame. */
-@keyframes hero-in {
-  from {
-    opacity: 0.1;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-html.js:not(.reduced-motion) [data-hero-in] {
-  animation: hero-in 0.9s var(--ease-out-4) both;
-  animation-delay: calc(var(--i, 0) * 80ms + 60ms);
-}
-
-/* Hero console (2026-12-16): a soft lift off the page, a warm edge on the new record,
-   and a slow caret on the "next stage" line. The caret holds still under reduced motion. */
-.console-window {
-  box-shadow:
-    0 1px 0 0 color-mix(in oklab, var(--color-fg) 6%, transparent) inset,
-    0 40px 80px -30px #000c,
-    0 0 0 1px color-mix(in oklab, var(--color-ink-700) 20%, transparent);
-  transform-style: preserve-3d;
-}
-.console-record {
-  box-shadow: 0 0 32px -8px color-mix(in oklab, var(--color-signal) 45%, transparent);
-}
-.console-card {
-  box-shadow:
-    0 30px 60px -20px #000e,
-    0 0 48px -12px color-mix(in oklab, var(--color-signal) 55%, transparent);
-}
-@keyframes console-caret {
-  50% {
-    opacity: 0;
-  }
-}
-html.js:not(.reduced-motion) .console-caret {
-  animation: console-caret 1.1s steps(1) infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .console-caret {
-    animation: none !important;
-  }
-}
-
-/* Typed role (phase 4.4): the typed line replaces the visible list only when motion runs;
-   the list stays available to screen readers. */
-.typed-line {
-  display: none;
-}
-html.js:not(.reduced-motion) .typed-line {
-  display: flex;
-}
-html.js:not(.reduced-motion) [data-roles] {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
-  }
-}
-.typed-caret {
-  display: inline-block;
-  width: 2px;
-  height: 1.1em;
-  margin-inline-start: 3px;
-  vertical-align: -0.2em;
-  background: var(--color-signal);
-  animation: caret-blink 1s steps(1) infinite;
-}
-
 /* Reading progress (phase 4.5): CSS scroll-driven, no JS. Hidden under reduced motion. */
 .scroll-progress {
   display: none;
@@ -273,19 +195,6 @@ a:focus-visible .link-underline {
   white-space: pre;
 }
 
-/* Pinned-scene decorations: only when JS runs with full motion. */
-html:not(.js) .scene-only,
-html.reduced-motion .scene-only {
-  display: none !important;
-}
-
-/* Case-study card stack (phase 6.2). CardStack sets [data-stacked] only when every card
-   fits on screen below the header, so a stuck card never hides its own last lines. */
-[data-stacked] > [data-stack-card] {
-  position: sticky;
-  inset-block-start: calc(var(--header-height) + 1.5rem + var(--i, 0) * 1rem);
-}
-
 /* Skill modules: a light along the card edge under a fine pointer (phase 6.7). */
 [data-spotlight-on] [data-spotlight]::before {
   content: "";
@@ -326,6 +235,28 @@ html:not(.js) .js-only {
 }
 html:not(.js) .nav-list {
   display: flex !important;
+}
+/* On a phone the list cannot be closed without JS: it takes a row of its own under the
+   name and scrolls away with the page, so it never covers the words. */
+@media (max-width: 47.99rem) {
+  html:not(.js) header:has(.nav-list) {
+    position: static;
+  }
+  html:not(.js) header:has(.nav-list) > div:first-child {
+    flex-wrap: wrap;
+    block-size: auto;
+  }
+  html:not(.js) nav:has(.nav-list) {
+    order: 9;
+    flex-basis: 100%;
+  }
+  html:not(.js) .nav-list {
+    position: static;
+    flex-flow: row wrap;
+    padding: 0 0 0.5rem;
+    border: 0;
+    box-shadow: none;
+  }
 }
 
 /* Reduced motion. `html.reduced-motion` follows the system setting unless the on-site

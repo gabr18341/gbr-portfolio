@@ -1,5 +1,4 @@
 import { useContent } from "@/content/use-content";
-import { RecordStation } from "@/components/motion/record-station";
 import { SectionHeading } from "@/components/ui/primitives";
 import { Icon } from "@/components/icons/icons";
 import { RevealBatch } from "@/components/motion/reveal-batch";
@@ -14,11 +13,10 @@ export function Skills() {
       aria-labelledby="skills-title"
       className="relative border-t border-ink-800 px-5 py-24 md:px-8 md:py-36"
     >
-      <RecordStation status="Delivered" />
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           id="skills-title"
-          index="04"
+          index="02"
           eyebrow={skills.eyebrow}
           title={skills.title}
         />

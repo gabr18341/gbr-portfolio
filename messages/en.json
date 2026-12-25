@@ -39,19 +39,11 @@
     "otherLocale": "ar"
   },
   "UI": {
-    "requestReceived": "Request received",
     "email": "Email",
     "phone": "Phone",
     "letsTalk": "Let’s Talk",
     "viewWork": "View Selected Work",
     "socialProfiles": "Social profiles",
-    "diagramTitle": "A request arriving in a business system, with its route through workflow, data, interface and review",
-    "nodeRequest": "Request",
-    "nodeWorkflow": "Workflow",
-    "nodeData": "Data",
-    "nodeInterface": "Interface",
-    "nodeReview": "Review",
-    "challenge": "The challenge",
     "openCase": "Open the case study page",
     "filterProjects": "Filter selected projects",
     "privateSource": "Private source code",
@@ -71,20 +63,6 @@
     "mailName": "Name",
     "mailEmail": "Email",
     "showingSelected": "Showing {v} of {t} selected projects",
-    "showing": "Showing {v} of {t}",
-    "consoleWorkspace": "Operations",
-    "consoleInbox": "Incoming requests",
-    "consoleRoute": "Route",
-    "consoleNext": "Next: {stage}",
-    "modSales": "Sales",
-    "modPurchasing": "Purchasing",
-    "modInventory": "Inventory",
-    "modManufacturing": "Manufacturing",
-    "modApprovals": "Approvals",
-    "recNew": "New business system",
-    "recTransfer": "Stock transfer between warehouses",
-    "recPurchase": "Purchase order approval",
-    "consoleFrom": "Requested by",
-    "consoleYou": "You"
+    "showing": "Showing {v} of {t}"
   }
 }

@@ -1,7 +1,7 @@
 /**
  * Phase 8.3 — WCAG 2.2 AA checks that axe cannot make on its own:
  * a full keyboard walk (2.4.3 order, 2.4.7 visible focus, 2.4.11 focus not hidden by
- * the fixed header, including inside the pinned Approach scene) and target size
+ * the fixed header, including inside the journey) and target size
  * (2.5.8) for every control on both pages.
  */
 import { test, expect, type Page } from "@playwright/test";
@@ -14,7 +14,7 @@ const tabKey = (browserName: string) => (browserName === "webkit" ? "Alt+Tab" : 
 async function settle(page: Page, path: string) {
   await page.goto(path);
   await page.evaluate(() => document.fonts.ready);
-  // GSAP arrives after hydration and the setups run in slices: wait for the pin.
+  // GSAP arrives after hydration and the setups run in slices.
   await waitForMotion(page);
 }
 
@@ -100,20 +100,18 @@ for (const path of PAGES) {
   });
 }
 
-test("focus moved into the pinned scene lands inside the viewport", async ({ page }, info) => {
-  test.skip(!["desktop-1440", "laptop-1024", "desktop-webkit"].includes(info.project.name), "the pin runs on desktop widths");
+test("focus moved into a chapter lands inside the viewport, on a visible slip", async ({ page }) => {
   await settle(page, "/en");
-  const links = page.locator("#approach a, #approach button");
-  const count = await links.count();
-  test.skip(count === 0, "no focusable content in the scene");
-  for (let i = 0; i < count; i++) {
-    await links.nth(i).focus();
+  for (const link of await page.locator("[data-chapter] a").all()) {
+    await link.focus();
     await page.waitForTimeout(150);
-    const r = await links.nth(i).evaluate((el) => {
+    const r = await link.evaluate((el) => {
       const b = el.getBoundingClientRect();
-      return { top: b.top, bottom: b.bottom, header: document.querySelector("header")!.getBoundingClientRect().bottom, vh: innerHeight };
+      const header = document.querySelector("header")!.getBoundingClientRect().bottom;
+      return { top: b.top, bottom: b.bottom, header, vh: innerHeight, opacity: getComputedStyle(el.closest(".chapter-pin")!).opacity };
     });
     expect(r.top).toBeGreaterThanOrEqual(r.header - 1);
     expect(r.bottom).toBeLessThanOrEqual(r.vh + 1);
+    expect(r.opacity).toBe("1");
   }
 });

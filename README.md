@@ -1,6 +1,6 @@
 # Gaber Ahmed — Portfolio (Next.js rebuild)
 
-This is a rebuild of the portfolio with Next.js 16 (App Router), GSAP 3.15 + ScrollTrigger, Lenis, and next-intl. The previous static site is kept in [`legacy/`](legacy) as the content reference until content parity (phase 2).
+This is a rebuild of the portfolio with Next.js 16 (App Router), three.js, GSAP 3.15 + ScrollTrigger, Lenis, and next-intl. The home page is a 3D journey (`src/components/journey/`, `src/lib/journey/`; see phase 10 in [`docs/decisions.md`](docs/decisions.md)). The previous static site is kept in [`legacy/`](legacy) as the content reference until content parity (phase 2).
 
 ## Develop
 
@@ -33,7 +33,8 @@ npm run test:e2e       # Playwright (installed Chrome), 320–1440px, touch, red
 - `src/proxy.ts`: locale redirect (Next 16's renamed middleware).
 - `src/lib/motion/`: GSAP registration, motion tokens, `useMotion` (scoped, responsive, reduced-motion aware) and direction helpers.
 - `src/providers/smooth-scroll.tsx`: a single root Lenis instance driven by the GSAP ticker. It is not mounted when motion is reduced.
-- `src/components/`: layout, motion primitives and (later) sections.
+- `src/components/`: journey, layout, motion primitives and sections.
+- `src/lib/journey/`: the 3D road (three.js, in a worker) and its baked scenes in `public/journey/`.
 - `src/content/en/`, `src/content/ar/`: evidence-backed content (see `docs/content-evidence.md`). `src/content/types.ts` makes the Arabic files match the English shape, keeping ids, statuses, links and slugs fixed; components read the current language through `useContent()`.
 - `src/lib/motion/status-labels.ts`: the record's statuses and their Arabic words.
 - `messages/`: UI strings.
@@ -46,7 +47,7 @@ Content lives in `src/content/en/` (verbatim from the legacy site, bounded by `d
 - Animate only `transform`, `opacity` and short `clip-path`. Eases are `power3/4.out` and `expo.out`; never bounce or elastic.
 - Content is server-rendered and visible without JS. `[data-reveal]` is hidden only when JS runs and motion is allowed, with a 3s CSS safety net.
 - The on-site "Reduce motion" toggle and the system setting both remove Lenis and all scroll-driven motion.
-- At most one pinned scene per page.
+- At most one pinned scene per page (home: the journey).
 - Every horizontal motion value is multiplied by `dirSign()` so it mirrors in RTL.
 
 See [`docs/decisions.md`](docs/decisions.md), [content evidence](docs/content-evidence.md) and [image provenance](docs/image-provenance.md).

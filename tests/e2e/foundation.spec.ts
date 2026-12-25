@@ -1,8 +1,9 @@
 import { test, expect, type Page } from "@playwright/test";
-import { waitForHeroConsole, waitForMotion } from "./helpers";
+import { waitForMotion } from "./helpers";
 import AxeBuilder from "@axe-core/playwright";
 
-const SECTION_IDS = ["home", "approach", "prsso-case-study", "portfolio", "skills", "contact"];
+const CHAPTERS = ["home", "approach", "prsso-case-study", "mizan", "company-websites", "delivery"];
+const SECTION_IDS = [...CHAPTERS, "about", "portfolio", "skills", "contact"];
 
 function collectConsole(page: Page) {
   const problems: string[] = [];
@@ -29,8 +30,7 @@ test("root redirects to the default locale", async ({ page }) => {
 
 test("all sections render in order with one h1", async ({ page }) => {
   await open(page);
-  // The pinned Approach scene sits inside GSAP's pin-spacer.
-  expect(await page.locator("main > section, main > .pin-spacer > section").evaluateAll((xs) => xs.map((x) => x.id))).toEqual(SECTION_IDS);
+  expect(await page.locator("main section").evaluateAll((xs) => xs.map((x) => x.id))).toEqual(SECTION_IDS);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("h1")).toBeVisible();
 });
@@ -88,7 +88,8 @@ test("reveals finish: every section heading becomes visible", async ({ page }) =
   await open(page);
   for (const id of SECTION_IDS.slice(1)) {
     const heading = page.locator(`#${id}-title`);
-    await heading.scrollIntoViewIfNeeded();
+    // To the middle, where it is read: at the very bottom edge a reveal has not started yet.
+    await heading.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await expect(heading).toBeVisible();
     // Visible, and every split line (if any) has slid fully out of its mask.
     await expect
@@ -141,16 +142,6 @@ test("interactive targets are at least 24×24px", async ({ page }) => {
 
 test("no critical or serious axe violations", async ({ page }) => {
   await open(page);
-  // Measure the settled page, not the hero mid-entrance (it fades up from opacity 0.1).
-  await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter((a) => (a as CSSAnimation).animationName === "hero-in")
-        .map((a) => a.finished),
-    ),
-  );
-  await waitForHeroConsole(page);
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
   const serious = results.violations.filter((v) => v.impact === "critical" || v.impact === "serious");
   expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);

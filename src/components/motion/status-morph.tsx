@@ -12,7 +12,7 @@
  * - Reduced motion: the text swaps with no animation.
  */
 import { useLayoutEffect, useRef } from "react";
-import { gsap } from "@/lib/motion/gsap";
+import { gsap, motionLibReady } from "@/lib/motion/gsap";
 import { useReducedMotion } from "@/lib/motion/motion-prefs";
 import { ease } from "@/lib/motion/tokens";
 
@@ -64,6 +64,8 @@ export function StatusMorph({
     const liveEl = live.current;
     const ghostEl = ghost.current;
     if (!liveEl || !ghostEl || from === value || reduced) return;
+    // The status can change before GSAP arrives (a page opened at an anchor): just swap.
+    if (!motionLibReady()) return;
 
     const letters = Array.from(liveEl.children) as HTMLElement[];
     gsap.killTweensOf(letters);

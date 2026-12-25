@@ -1,7 +1,7 @@
 /**
  * Phase 5 — the signature motion: the Traveling Record.
- * Hero diagram opening, StatusMorph, the single Approach pin, flow segments,
- * and the phone header strip. Each has its reduced-motion and no-JS counterpart.
+ * StatusMorph, the last flow segment and the phone header strip (the journey itself is in
+ * journey.spec.ts). Each has its reduced-motion and no-JS counterpart.
  */
 import { test, expect, type Page } from "@playwright/test";
 import { waitForMotion } from "./helpers";
@@ -26,47 +26,9 @@ async function scrollThrough(page: Page, to: number) {
 }
 
 async function scrollToSection(page: Page, id: string, offset = 0) {
-  const target = id === "gate" ? "[data-gate]" : `#${id}`;
-  const y = await page.locator(target).evaluate((el, o) => el.getBoundingClientRect().top + scrollY + o, offset);
+  const y = await page.locator(`#${id}`).evaluate((el, o) => el.getBoundingClientRect().top + scrollY + o, offset);
   await scrollThrough(page, y);
 }
-
-test("hero console: shown from tablet up, absent on phones, readable, opening ends within 1.6s of LCP", async ({ page }, info) => {
-  await open(page);
-  const full = page.locator("[data-console]");
-  if (isPhone(page)) {
-    // Owner decision: no hero visual on phones.
-    await expect(full).toBeHidden();
-    return;
-  }
-  await expect(full).toBeVisible();
-  await expect(full.locator("[data-stage]")).toHaveCount(5);
-  await expect(full.locator("[data-record]")).toContainText("REC-001");
-  await expect(page.getByRole("img", { name: /A request arriving in a business system/ })).toHaveCount(1);
-
-  const motion = page.locator("[data-console-motion]");
-  if (isReduced(info.project.name)) {
-    await page.waitForTimeout(1800);
-    await expect(motion).not.toHaveAttribute("data-opened");
-    return;
-  }
-  await expect(motion).toHaveAttribute("data-opened", "", { timeout: 4000 });
-  const { opened, lcp } = await page.evaluate(async () => {
-    const lcpEntry = await new Promise<number>((resolve) =>
-      new PerformanceObserver((l) => resolve(l.getEntries().at(-1)!.startTime)).observe({
-        type: "largest-contentful-paint",
-        buffered: true,
-      }),
-    );
-    const mark = performance.getEntriesByName("hero-opened")[0];
-    return { opened: mark?.startTime ?? -1, lcp: lcpEntry };
-  });
-  expect(opened).toBeGreaterThan(0);
-  test.info().annotations.push({ type: "opening", description: `LCP ${Math.round(lcp)}ms, opened ${Math.round(opened)}ms` });
-  // Budget 1.6s after LCP, with 0.25s allowance for a loaded test machine. A shared
-  // 2-core CI runner adds more; Lighthouse CI guards real-world timing there.
-  expect(opened - lcp).toBeLessThanOrEqual(process.env.CI ? 2600 : 1850);
-});
 
 test("status morph keeps a fixed width and one readable copy of the status", async ({ page }) => {
   test.skip(!isPhone(page), "the phone strip shows the live status");
@@ -79,77 +41,41 @@ test("status morph keeps a fixed width and one readable copy of the status", asy
   const first = await width();
   await expect(strip.locator(".sr-only")).toHaveText("Request");
 
-  const seen = new Set<string>();
-  for (const status of ["In review", "Reviewed", "Delivered", "Ready to discuss"] as const) {
-    // Put the element the station watches just past its trigger line (60% down), measured
-    // from the live layout: a fixed offset from the section top missed it on a slow
-    // WebKit runner, where text wraps differently.
+  // The six chapters stamp the record in turn; the contact form is its last station.
+  for (const status of ["Understood", "Connected", "Validated", "Reviewed", "Delivered", "Ready to discuss"]) {
     const y = await page
-      .locator(`[data-station="${status}"]`)
-      .first()
-      .evaluate((el) => el.parentElement!.getBoundingClientRect().top + scrollY - innerHeight * 0.5);
+      .locator(status === "Ready to discuss" ? "#contact" : `[data-chapter="${status}"]`)
+      .evaluate((el) => el.getBoundingClientRect().top + scrollY - innerHeight * 0.4);
     await scrollThrough(page, y);
     await expect(strip.locator(".sr-only")).toHaveText(status);
     await page.waitForTimeout(700); // morph settles
     expect(await width()).toBe(first);
-    seen.add(status);
   }
-  expect(seen.size).toBe(4);
 });
 
-test("approach: one pin on desktop with no jump on release; none on phones or reduced motion", async ({ page }, info) => {
-  await open(page);
-  const spacers = page.locator(".pin-spacer");
-  const steps = page.locator("[data-step]");
-
-  if (isReduced(info.project.name)) {
-    await expect(spacers).toHaveCount(0);
-    for (const s of await steps.all()) await expect(s).toHaveAttribute("data-on", "");
-    return;
-  }
-  if (isPhone(page)) {
-    await expect(spacers).toHaveCount(0);
-    await scrollToSection(page, "approach", 0);
-    await expect(steps.nth(2)).not.toHaveAttribute("data-on");
-    await steps.nth(2).scrollIntoViewIfNeeded();
-    await scrollToSection(page, "prsso-case-study", 0);
-    for (const s of await steps.all()) await expect(s).toHaveAttribute("data-on", "");
-    return;
-  }
-
-  // Desktop: exactly one pinned scene, the Approach section.
-  await expect(spacers).toHaveCount(1);
-  await expect(spacers.locator("> #approach")).toHaveCount(1);
-
-  const spacer = spacers.first();
-  const { start, end } = await spacer.evaluate((el) => {
-    const top = el.getBoundingClientRect().top + scrollY;
-    const section = el.firstElementChild as HTMLElement;
-    const pinFrom = section.offsetHeight > innerHeight ? top + section.offsetHeight - innerHeight : top;
-    return { start: pinFrom, end: pinFrom + innerHeight * 2 };
+test("the status may change before GSAP arrives: the page still opens at its anchor", async ({ page }) => {
+  // Hold back every script that carries GSAP, as a slow connection would.
+  let held = 0;
+  await page.route("**/_next/static/chunks/*.js", async (route) => {
+    const response = await route.fetch();
+    const body = await response.text();
+    if (body.includes("GreenSock")) {
+      held++;
+      await new Promise((done) => setTimeout(done, 2500));
+    }
+    await route.fulfill({ response, body });
   });
-
-  await scrollThrough(page, start + 20);
-  await expect(steps.nth(0)).not.toHaveAttribute("data-on");
-
-  await scrollThrough(page, end - 10);
-  for (const s of await steps.all()) await expect(s).toHaveAttribute("data-on", "", { timeout: 4000 });
-  await expect(page.locator("[data-scene-token] .sr-only")).toHaveText("Validated");
-
-  // Release: the section moves exactly with the scroll, no jump.
-  const topAt = async (y: number) => {
-    await page.evaluate((v) => window.scrollTo({ top: v, behavior: "instant" }), y);
-    await page.waitForTimeout(80);
-    // ScrollTrigger applies the pin state on the next frame; WebKit can deliver it late.
-    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-    return page.locator("#approach").evaluate((el) => el.getBoundingClientRect().top);
-  };
-  const before = await topAt(end - 2);
-  const after = await topAt(end + 40);
-  expect(Math.abs(before - after - 42)).toBeLessThanOrEqual(2);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/en#contact");
+  await page.waitForTimeout(1500);
+  await expect(page.locator("#contact h2")).toBeVisible();
+  await expect.poll(() => page.locator("#contact").evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBeLessThan(200);
+  expect(errors).toEqual([]);
+  test.info().annotations.push({ type: "held", description: `${held} GSAP scripts` });
 });
 
-test("opening the page at a hash below the pin lands on that section", async ({ page }) => {
+test("opening the page at a hash below the journey lands on that section", async ({ page }) => {
   await page.goto("/en#skills");
   await page.evaluate(() => document.fonts.ready);
   await expect
@@ -164,7 +90,7 @@ test("flow segments finish drawn with the next status, also after a resize", asy
   test.slow(browserName === "webkit", "eight smooth scrolls through the page take longer in WebKit");
   await open(page);
   const segments = page.locator("[data-flow-segment]");
-  await expect(segments).toHaveCount(4);
+  await expect(segments).toHaveCount(1);
 
   const check = async () => {
     for (const seg of await segments.all()) {
@@ -211,7 +137,7 @@ test("phone strip: present only on phones with JS, and focus never hides behind 
   await expect(strip).toBeVisible();
   // Move focus upward onto a link that sits above the viewport.
   await scrollToSection(page, "skills", 0);
-  await page.locator('#approach a[href="#portfolio"]').focus();
+  await page.locator('#about a[href="#portfolio"]').focus();
   const headerBottom = await page.locator("header").evaluate((el) => el.getBoundingClientRect().bottom);
   const focusTop = await page.evaluate(() => document.activeElement!.getBoundingClientRect().top);
   expect(focusTop).toBeGreaterThanOrEqual(headerBottom);
@@ -222,12 +148,11 @@ test.describe("without JavaScript", () => {
   test("the record's story is complete and static", async ({ page }) => {
     await page.goto("/en");
     await expect(page.locator("[data-header-record]")).toBeHidden();
-    for (const s of await page.locator("[data-step]").all()) await expect(s).toHaveAttribute("data-on", "");
-    await expect(page.locator(".scene-only")).toBeHidden();
+    for (const stamp of await page.locator("[data-stamp]").all()) await expect(stamp).toHaveCSS("opacity", "1");
+    for (const picture of await page.locator(".chapter-still img").all()) await expect(picture).toBeVisible();
     for (const seg of await page.locator("[data-flow-segment]").all()) {
       const [, to] = (await seg.getAttribute("data-flow-segment"))!.split("->");
       await expect(seg.locator("[data-record-token] .sr-only")).toHaveText(to);
     }
-    await expect(page.locator("[data-console] [data-stage]").first()).toBeAttached();
   });
 });
